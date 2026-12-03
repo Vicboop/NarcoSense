@@ -36,7 +36,9 @@ android {
 
 // Automatically sync shared web/ UI into Android assets/web before compiling APK
 val syncWebAssets by tasks.registering(Copy::class) {
-    from("../../web")
+    from("../../web") {
+        exclude("downloads/**", "materiais/**", "materiais.html")
+    }
     into("src/main/assets/web")
 }
 
