@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0F17">
+  <title>NarcoSense — Todos os Materiais do Projeto</title>
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090E16;
+      --surface: #111927;
+      --surface-2: #162133;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --teal: #14B8A6;
+      --teal-dark: #0D9488;
+      --amber: #F59E0B;
+      --blue: #38BDF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    header.hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5EEAD4;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.highlight {
+      border-color: rgba(20, 184, 166, 0.45);
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.09), var(--surface));
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #042F2E;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-row .btn { flex: 1; min-width: 130px; }
+    .img-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .img-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #0D1420;
+      padding: 10px;
+      cursor: zoom-in;
+    }
+    .img-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .img-card-body h3 { font-size: 0.96rem; }
+    .img-card-body p { font-size: 0.84rem; color: var(--muted); }
+    .reader-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5EEAD4;
+      border-color: rgba(20, 184, 166, 0.5);
+    }
+    .doc-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 0.93rem;
+    }
+    .doc-panel.active { display: block; }
+    .doc-panel h2 { font-size: 1.3rem; margin: 14px 0 8px; color: #5EEAD4; }
+    .doc-panel h3 { font-size: 1.08rem; margin: 18px 0 8px; color: #F8FAFC; }
+    .doc-panel h4 { font-size: 0.98rem; margin: 14px 0 6px; color: #CBD5E1; }
+    .doc-panel p { margin: 8px 0; color: #CBD5E1; }
+    .doc-panel ul, .doc-panel ol { margin: 8px 0 12px 20px; color: #CBD5E1; }
+    .doc-panel li { margin: 5px 0; }
+    .doc-panel blockquote {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: rgba(20, 184, 166, 0.08);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      color: #E2E8F0;
+    }
+    .doc-panel hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 18px 0;
+    }
+    .doc-panel code {
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: #7DD3FC;
+    }
+    .doc-panel pre {
+      background: #060A10;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+    .doc-panel pre code { background: none; padding: 0; }
+    .doc-panel a { color: #38BDF8; word-break: break-word; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: #5EEAD4; background: rgba(15, 23, 42, 0.6); }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    @media (max-width: 560px) {
+      header.hero { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="./materiais/narcosense_logo.png" alt="Logótipo NarcoSense">
+      <div>
+        <span class="badge">Biologia 12.º CT4 · Escola Secundária Gago Coutinho</span>
+        <h1>NarcoSense — Pasta do Projeto</h1>
+        <p>Todos os ficheiros, aplicação, guião da apresentação e imagens para o Canva num só sítio — basta tocar nos botões abaixo (não precisa de conta nem de saber programação).</p>
+      </div>
+    </header>
+
+    <h2 class="section-title">1. Aplicação NarcoSense (Testar e Instalar)</h2>
+    <div class="grid">
+      <div class="card highlight">
+        <h2>Abrir a Aplicação Agora</h2>
+        <p>Funciona diretamente no telemóvel (iPhone ou Android) e no computador, sem instalar nada. Ideal para testar e para projetar no quadro a 11 de dezembro.</p>
+        <a class="btn btn-primary" href="./index.html">Abrir NarcoSense</a>
+      </div>
+
+      <div class="card">
+        <h2>Instalar no Telemóvel Android</h2>
+        <p>Aplicação Android pronta a instalar no telemóvel para ligar ao relógio <strong>Amazfit GTR 2</strong> (recebe vibração e alertas no pulso).</p>
+        <a class="btn btn-secondary" href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/NarcoSense.apk" download>Descarregar App Android (.apk)</a>
+      </div>
+
+      <div class="card">
+        <h2>Versão Offline (Sem Internet)</h2>
+        <p>Ficheiro único para guardar no computador da apresentação — abre no Chrome ou Edge mesmo que a internet da escola falhe.</p>
+        <a class="btn btn-secondary" href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/NarcoSense_Demo_Standalone.html" download>Descarregar Demo Offline</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">2. Documentos Word Revistos (Prontos a Descarregar)</h2>
+    <div class="grid">
+      <div class="card">
+        <h2>Fase 0.3 Revista (2 páginas exatas)</h2>
+        <p>Corrigidos todos os erros ortográficos e científicos, bibliografia normalizada e ajustada para exatamente 2 páginas como pede o enunciado.</p>
+        <a class="btn btn-secondary" href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/Fase_0.3_-_Projeto_de_Investigacao_Revisto.docx" download>Descarregar Fase 0.3 (.docx)</a>
+      </div>
+
+      <div class="card">
+        <h2>Fases 0.1 e 0.2 Revistas</h2>
+        <p>Corrigidos os órgãos dos sentidos (incluindo ouvidos), “monitorização” (em vez de monetarização), sensores e revisão integral em PT-PT.</p>
+        <a class="btn btn-secondary" href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/Projeto_de_Investigacao_-_Biologia_12CT4_-_Fases_0.1_e_0.2_Revisto.docx" download>Descarregar Fases 0.1 e 0.2 (.docx)</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">3. Imagens e Esquemas para o Canva (Alta Definição 300 DPI)</h2>
+    <div style="margin-bottom: 12px;">
+      <a class="btn btn-primary" href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/Esquemas_e_Logotipo_Canva.zip" download>Descarregar TODAS as imagens num só ficheiro (.zip)</a>
+    </div>
+    <div class="grid">
+      <div class="img-card">
+        <a href="./materiais/narcosense_logo.png" target="_blank"><img src="./materiais/narcosense_logo.png" alt="Logótipo NarcoSense"></a>
+        <div class="img-card-body">
+          <h3>Logótipo Oficial NarcoSense</h3>
+          <p>Fundo transparente (PNG) e vetor (SVG) prontos a colocar nos slides e documentos.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="./materiais/narcosense_logo.png" download="narcosense_logo.png">Guardar PNG</a>
+            <a class="btn btn-secondary" href="./materiais/narcosense_icon.svg" download="narcosense_icon.svg">Guardar SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-card">
+        <a href="./materiais/01_narcolepsia_tipo1_vs_tipo2.png" target="_blank"><img src="./materiais/01_narcolepsia_tipo1_vs_tipo2.png" alt="Esquema Narcolepsia Tipo 1 vs Tipo 2"></a>
+        <div class="img-card-body">
+          <h3>Esquema 1 — Tipo 1 vs Tipo 2</h3>
+          <p>Comparação científica (hipocretina, cataplexia, alelo HLA-DQB1*06:02 e Biologia 12.º ano).</p>
+          <a class="btn btn-secondary" href="./materiais/01_narcolepsia_tipo1_vs_tipo2.png" download="01_narcolepsia_tipo1_vs_tipo2.png">Guardar Imagem</a>
+        </div>
+      </div>
+
+      <div class="img-card">
+        <a href="./materiais/02_via_recetores_sensoriais_snc.png" target="_blank"><img src="./materiais/02_via_recetores_sensoriais_snc.png" alt="Esquema Via Recetores Sensoriais ao SNC"></a>
+        <div class="img-card-body">
+          <h3>Esquema 2 — Recetores → SNC</h3>
+          <p>Via neurobiológica dos estímulos vibratório, sonoro e visual até ao tronco cerebral e córtex.</p>
+          <a class="btn btn-secondary" href="./materiais/02_via_recetores_sensoriais_snc.png" download="02_via_recetores_sensoriais_snc.png">Guardar Imagem</a>
+        </div>
+      </div>
+
+      <div class="img-card">
+        <a href="./materiais/03_arquitetura_narcosense_gtr2.png" target="_blank"><img src="./materiais/03_arquitetura_narcosense_gtr2.png" alt="Esquema Arquitetura Técnica GTR 2"></a>
+        <div class="img-card-body">
+          <h3>Esquema 3 — Como Funciona o Relógio</h3>
+          <p>Fluxo visual do Amazfit GTR 2 + algoritmo anti-falsos positivos + alertas N1/N2/N3.</p>
+          <a class="btn btn-secondary" href="./materiais/03_arquitetura_narcosense_gtr2.png" download="03_arquitetura_narcosense_gtr2.png">Guardar Imagem</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">4. Guiões e Documentos para Ler Aqui Mesmo</h2>
+    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">Toca num dos separadores abaixo para ler confortavelmente no telemóvel:</p>
+
+    <div class="reader-tabs" role="tablist">
+      <button class="tab-btn active" type="button" onclick="showDoc('guiao', this)">Guião da Apresentação + 12 Perguntas</button>
+      <button class="tab-btn" type="button" onclick="showDoc('gtr2', this)">Como Ligar ao Amazfit GTR 2</button>
+      <button class="tab-btn" type="button" onclick="showDoc('revisao', this)">Erros Encontrados nos Word</button>
+    </div>
+
+    <article id="doc-guiao" class="doc-panel active"><h2>Guião da Apresentação Oral e Defesa Técnica — <em>NarcoSense</em></h2>
+<p><strong>Disciplina:</strong> Biologia 12.º ano · Turma CT4</p>
+<p><strong>Escola:</strong> Escola Secundária Gago Coutinho</p>
+<p><strong>Professora:</strong> Ana Huisman</p>
+<p><strong>Data prevista:</strong> 11 de dezembro de 2026</p>
+<p><strong>Equipa:</strong> Beatriz David (n.º 2) · Carolina Martins (n.º 3) · Diana Fernandes (n.º 7) · Nicole Oliveiros (n.º 17)</p>
+<p><strong>Duração sugerida:</strong> 12 a 15 minutos (~3 minutos por elemento) + perguntas</p>
+<hr>
+<h3>1. Divisão Equilibrada das Falas (4 Elementos)</h3>
+<blockquote><strong>Dica de ouro:</strong> Todas falam praticamente o mesmo tempo (~3 min), e cada transição liga naturalmente à colega seguinte. Não precisam de decorar texto palavra por palavra — usem estes tópicos como guião natural.</blockquote>
+<h4>Parte 1 — Beatriz David (n.º 2) · ~3 min · <em>Introdução, Narcolepsia e Problema</em></h4>
+<ul>
+<li><strong>Slide 1 (Capa + Logótipo <code>assets/logo/narcosense_logo.png</code>):</strong> Apresentar o grupo e o projeto <em>NarcoSense</em> — uma aplicação experimental para <em>smartwatches</em> que monitoriza sinais associados à sonolência e emite estímulos sensoriais.</li>
+<li><strong>Slide 2 (O que é a Narcolepsia — usar diagrama <code>01_narcolepsia_tipo1_vs_tipo2.png</code>):</strong></li>
+<li>Doença neurológica crónica em que falha o controlo do ciclo sono-vigília pelo sistema nervoso central, provocando sonolência diurna excessiva e ataques repentinos de sono.</li>
+<li><strong>Tipo 1:</strong> tem <strong>cataplexia</strong> (perda súbita de tónus muscular desencadeada por emoções fortes, mas a pessoa continua consciente) e níveis muito baixos de <strong>hipocretina/orexina</strong> no hipotálamo. <em>(Bónus Biologia 12.º ano: estudos apontam para uma destruição provavelmente <strong>autoimune</strong> destes neurónios em pessoas com o alelo genético </em><em>HLA-DQB1\</em>06:02*<em> — liga diretamente a Imunidade e Património Genético do 12.º ano!)</em></li>
+<li><strong>Tipo 2:</strong> sonolência diurna excessiva, sem cataplexia e normalmente com hipocretina normal.</li>
+<li><strong>Slide 3 (Problema e Hipótese):</strong></li>
+<li><strong>Questão-problema:</strong> <em>Será possível desenvolver uma aplicação para smartwatches que, através da monitorização de parâmetros fisiológicos e de movimento, identifique possíveis sinais associados à sonolência e emita estímulos sensoriais que contribuam para aumentar temporariamente o estado de alerta?</em></li>
+<li><strong>Hipótese:</strong> Combinar sensores (frequência cardíaca, VFC e movimento) permite detetar padrões compatíveis com quebra de alerta, e emitir estímulos sensoriais reduz o tempo de reação e aumenta temporariamente a atenção.</li>
+<li><em>Transição:</em> «Para percebermos como o relógio consegue interagir com o nosso cérebro, passo a palavra à Carolina.»</li>
+</ul>
+<hr>
+<h4>Parte 2 — Carolina Martins (n.º 3) · ~3 min · <em>Biologia do Sono, Estímulos Sensoriais e Lógica Científica</em></h4>
+<ul>
+<li><strong>Slide 4 (Sono, Vigília e Sistema Nervoso Autónomo):</strong></li>
+<li>O sono e a vigília são regulados pelo sistema nervoso central (hipotálamo e tronco cerebral) e são essenciais na Biologia e na Psicologia (memória, aprendizagem, atenção e emoções).</li>
+<li>Quando a pessoa começa a ficar sonolenta, o <strong>sistema nervoso autónomo</strong> tende a mudar para maior predomínio <strong>parassimpático</strong>: a <strong>frequência cardíaca (FC) desce ligeiramente</strong>, a <strong>variabilidade da frequência cardíaca (VFC/RMSSD)</strong> altera-se e os <strong>movimentos corporais diminuem</strong> de forma prolongada.</li>
+<li><strong>Slide 5 (Estímulos Sensoriais — usar diagrama <code>02_via_recetores_sensoriais_snc.png</code>):</strong></li>
+<li>Os nossos 5 órgãos dos sentidos (<strong>olhos, ouvidos, nariz, língua e pele</strong>) têm recetores sensoriais que convertem estímulos em impulsos nervosos até ao SNC (formação reticular e córtex), reativando temporariamente o estado de alerta.</li>
+<li>A <em>NarcoSense</em> usa <strong>3 estímulos</strong>: vibratório (pele/pulso), visual (ecrã AMOLED) e sonoro (ouvidos/altifalante) — testáveis isoladamente e todos em conjunto.</li>
+<li><strong>Slide 6 (Como evitamos Falsos Alarmes — Ponto muito valorizado!):</strong></li>
+<li><em>E se a pessoa estiver simplesmente quieta numa aula ou a estudar?</em></li>
+<li>O algoritmo da <em>NarcoSense</em> tem <strong>calibração de linha de base individual</strong> (aprende a FC normal de cada pessoa) e <strong>proteção anti-falso positivo</strong>: imobilidade sozinha <strong>nunca</strong> dispara alerta crítico; é necessária confirmação fisiológica (descida da FC/alteração da VFC) + persistência durante vários segundos!</li>
+<li><em>Transição:</em> «Agora a Diana vai explicar como construímos na prática a aplicação <em>NarcoSense</em> para o relógio que tínhamos disponível.»</li>
+</ul>
+<hr>
+<h4>Parte 3 — Diana Fernandes (n.º 7) · ~3,5 min · <em>Como Criámos a App e Demonstração ao Vivo!</em></h4>
+<ul>
+<li><strong>Slide 7 (Como criámos a app — usar diagrama <code>03_arquitetura_narcosense_gtr2.png</code>):</strong></li>
+<li><strong>Transparência técnica (a stora vai ADORAR isto!):</strong> Tínhamos disponível um <strong>Amazfit GTR 2</strong> (Xiaomi/Huami). Ao investigar, descobrimos que o GTR 2 tem ótimos sensores (sensor ótico PPG BioTracker 2, acelerómetro, ecrã AMOLED, vibração e altifalante), mas usa um sistema operativo fechado (RTOS proprietário) que não permite instalar apps diretamente dentro do relógio (só a partir do GTR 3 com Zepp OS).</li>
+<li><strong>Solução de engenharia que criámos:</strong> Construímos uma <strong>arquitetura híbrida</strong> — uma <strong>app Android (<code>NarcoSense.apk</code>, escrita em Kotlin)</strong> + <strong>interface Web/PWA (HTML, CSS e JavaScript)</strong> que corre o dia todo em segundo plano, recebe dados por <strong>Bluetooth BLE (serviço <code>0x180D</code>)</strong> e envia os alertas vibratórios, visuais e sonoros diretamente para o pulso do Amazfit GTR 2!</li>
+<li><strong>Demonstração ao Vivo (2 minutos — muito visual e segura!):</strong></li>
+</ul>
+<ol>
+<li>Abrir a app (projetada no computador Windows em <code>web/index.html</code> ou no Android espelhado + relógio no pulso!).</li>
+<li>Mostrar o <strong>Aviso Experimental</strong> e a mudança de idioma <strong>PT / EN</strong>.</li>
+<li>Clicar no cenário <strong>«Estudo Quieto»</strong> no Modo Demonstração → mostrar que o movimento cai para ~6%, mas como a FC permanece normal, o índice fica bloqueado abaixo do limiar (<strong>0 falsos alarmes!</strong>).</li>
+<li>Clicar em <strong>«Alerta Crítico»</strong> (ou <em>Testar Alerta</em>) → mostrar a descida da FC + imobilidade a disparar o <strong>Escalonamento Progressivo (Nível 1 → Nível 2 → Nível 3)</strong> (explicar que <strong>não</strong> criámos «modo silencioso para a sala de aula», porque se o doente tiver uma crise na aula precisa mesmo de acordar!).</li>
+<li>Completar o <strong>Desafio Tátil (<code>1 → 2 → 3</code>)</strong> → explicar que obriga o cérebro a confirmar atenção real (evitando desligar o alarme a dormir) e regista o tempo de resposta em milissegundos no separador <strong>Histórico</strong>.</li>
+<li>Mostrar o botão <strong>Contacto de Emergência</strong> (em <em>Modo Simulação Segura</em> para não ligar a ninguém na aula!) acionado automaticamente se não houver resposta após 35 s.</li>
+</ol>
+<ul>
+<li><em>(Plano B: gravar antes um vídeo de 60 segundos no telemóvel a mostrar exatamente estes passos, caso falhe o projetor ou Bluetooth na aula!)</em></li>
+<li><em>Transição:</em> «Para terminar, a Nicole vai apresentar a nossa metodologia de testes, limitações e conclusões.»</li>
+</ul>
+<hr>
+<h4>Parte 4 — Nicole Oliveiros (n.º 17) · ~3 min · <em>Metodologia Experimental, Gráficos, Limitações e Conclusão</em></h4>
+<ul>
+<li><strong>Slide 8 (Metodologia Experimental — Separador «Testes» da App):</strong></li>
+<li>A própria aplicação integra um <strong>Laboratório de Atenção e Tempo de Reação</strong> baseado em testes científicos validados (<strong>PVT</strong> e <strong>Go/No-Go</strong>) combinados com a <strong>Escala de Sonolência de Karolinska (KSS 1–9)</strong>.</li>
+<li><strong>Variável independente:</strong> condição do estímulo (<em>Controlo sem estímulo</em>, <em>Visual</em>, <em>Sonoro</em>, <em>Vibratório</em> e <em>Todos em conjunto</em>).</li>
+<li><strong>Variáveis dependentes:</strong> tempo de reação (ms), precisão (%) e perceção subjetiva de sonolência (KSS antes → depois).</li>
+<li>Os dados são exportados em CSV e processados automaticamente pelo nosso script Python (<code>scripts/analyze_results.py</code>), gerando gráficos comparativos. <em>(Se a equipa conseguir fazer 4–5 sessões de teste em vocês próprias antes de dia 11, mostrem os vossos gráficos reais aqui!)</em></li>
+<li><strong>Slide 9 (Limitações Honestas e Ética):</strong></li>
+<li><strong>Não testámos em pessoas com narcolepsia</strong> (não conhecemos doentes e, por ética escolar, não provocamos crises nem privação de sono; os testes decorrem em vigília).</li>
+<li><strong>Limitação do hardware (Amazfit GTR 2):</strong> firmware fechado e sensor PPG de pulso sujeito a ruído de movimento; não mede atividade elétrica cerebral (ao contrário de um eletroencefalograma/polissonografia).</li>
+<li><strong>Caráter experimental:</strong> a <em>NarcoSense</em> é uma ferramenta de apoio à monitorização e ao estado de alerta, <strong>nunca</strong> um tratamento nem substituto médico.</li>
+<li><strong>Slide 10 (Conclusão e Trabalho Futuro):</strong></li>
+<li>Conseguimos construir um protótipo funcional, bilingue, com lógica multi-sensor anti-falsos positivos, desafio tátil, escalonamento de segurança e contacto de emergência.</li>
+<li><em>Trabalho futuro:</em> portar para um <em>smartwatch</em> com sistema aberto (Wear OS / Zepp OS 3+), validar com amostra maior e, em contexto clínico supervisionado, estudar o desempenho em pessoas com narcolepsia.</li>
+</ul>
+<hr>
+<h3>2. Como Explicar à Professora Ana Huisman «Como Criámos a App» (Linguagem Simples)</h3>
+<p>Se a professora perguntar <em>«Como é que vocês fizeram a aplicação? Que partes tem o código?»</em>, respondam com tranquilidade usando esta explicação em <strong>4 peças simples</strong>:</p>
+<ol>
+<li><strong>Interface e Ecrã do Relógio (<code>web/index.html</code> e <code>web/css/styles.css</code>):</strong></li>
+</ol>
+<p>«Desenhámos uma interface limpa que funciona tanto no computador e telemóvel como dentro da nossa app Android, incluindo um mostrador circular igual ao do Amazfit GTR 2 e gráficos em tempo real.»</p>
+<ol>
+<li><strong>O «Cérebro» de Deteção (<code>web/js/engine.js</code>):</strong></li>
+</ol>
+<p>«Escrevemos um algoritmo que primeiro mede a <strong>linha de base</strong> de cada utilizador (a sua frequência cardíaca normal acordado). Depois, a cada segundo, combina 3 fatores — descida da FC, alteração da VFC e tempo de imobilidade — num <strong>Índice de Risco (0 a 100%)</strong>. Para evitar falsos alarmes quando alguém está só quieto a estudar, o código exige confirmação fisiológica da FC e vários segundos seguidos acima do limiar.»</p>
+<ol>
+<li><strong>O Sistema de Alertas e Testes (<code>web/js/alerts.js</code> e <code>web/js/reactionLab.js</code>):</strong></li>
+</ol>
+<p>«Quando o risco passa o limiar, disparam 3 níveis progressivos de alerta (vibração → ecrã vermelho → som) até o utilizador completar o <strong>desafio tátil 1-2-3</strong>. Se não responder em 35 segundos, ativa o <strong>contacto de emergência</strong>. Também incluímos um separador de <strong>Testes de Reação</strong> que mede tempos ao milissegundo e exporta para CSV.»</p>
+<ol>
+<li>*<em>A Ligação Real ao Android e ao Amazfit GTR 2 (<code>android/.../</em>.kt</code>):**</li>
+</ol>
+<p>«Criámos uma app Android em <strong>Kotlin</strong> (<code>NarcoSense.apk</code>) que corre o dia todo em segundo plano (<em>Foreground Service</em>), comunica por <strong>Bluetooth LE</strong> (serviço padrão de frequência cardíaca <code>0x180D</code>) e envia notificações urgentes com vibração e texto diretamente para o pulso do Amazfit GTR 2. No GitHub configurámos compilação automática do APK sempre que atualizamos o código.»</p>
+<hr>
+<h3>3. 12 Perguntas Prováveis da Professora (e Respostas Modelo)</h3>
+<ol>
+<li><strong>«Se não testaram em pessoas com narcolepsia, como podem tirar conclusões?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Por razões éticas e práticas, não podíamos induzir sono nem testar em doentes sem supervisão médica. Por isso, o nosso protótipo avalia duas coisas concretas em vigília: (1) se os sensores e o algoritmo funcionam e evitam falsos positivos em repouso calmo, e (2) qual o impacto comparativo dos estímulos sensoriais no tempo de reação. Assumimos claramente como limitação que estes resultados não comprovam a prevenção de crises clínicas.»</p>
+<ol>
+<li><strong>«Um smartwatch consegue mesmo saber quando alguém vai ter um ataque de sono?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Não com certeza absoluta — só um eletroencefalograma (EEG) mede diretamente as ondas cerebrais. O smartwatch mede indicadores <strong>indiretos</strong> regulados pelo sistema nervoso autónomo (descida da FC, alteração da VFC) e imobilidade motora (como na actigrafia). A nossa hipótese baseia-se em identificar padrões compatíveis com quebra de alerta, não em prever clinicamente o segundo exato do ataque.»</p>
+<ol>
+<li><strong>«Como é que isto se relaciona com a Biologia do 12.º ano?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Liga-se diretamente a vários temas: na narcolepsia tipo 1 há forte evidência de um mecanismo <strong>autoimune</strong> (Domínio <em>Imunidade e Controlo de Doenças</em>) que destrói os neurónios produtores de hipocretina no hipotálamo, fortemente associado a uma variação genética no alelo *<em>HLA-DQB1\</em>06:02*<em> (Domínio </em>Património Genético*), além do funcionamento do sistema nervoso central, autónomo e recetores sensoriais.»</p>
+<ol>
+<li><strong>«Porque não colocaram um modo silencioso para a sala de aula?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Pensámos nisso, mas concluímos que seria um erro de segurança: um aluno com narcolepsia também pode ter uma crise na sala de aula, e se o alerta estivesse silenciado ou desligado, não o acordaria. Em vez disso, usamos escalonamento progressivo: começa por uma vibração discreta no pulso (Nível 1) e só sobe para som forte (Nível 3) se a pessoa não responder.»</p>
+<ol>
+<li><strong>«Porque é que não basta um botão &quot;Desligar&quot; no alarme?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Porque uma pessoa muito sonolenta pode carregar num botão simples automaticamente e voltar a adormecer segundos depois. O <strong>desafio tátil 1 → 2 → 3</strong> em posições aleatórias exige atenção visual e coordenação motora conscientes, comprovando que o estado de alerta aumentou efetivamente.»</p>
+<ol>
+<li><strong>«E se a pessoa estiver simplesmente quieta a assistir a uma aula ou a estudar — o relógio vai estar sempre a tocar?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Não, porque criámos uma proteção anti-falso positivo em duas camadas: primeiro, imobilidade sem descida da frequência cardíaca face à linha de base pessoal fica bloqueada abaixo do limiar de alerta; segundo, se acontecer um falso alarme no Nível 1, o utilizador pode marcar &quot;Falso Alarme&quot; e o algoritmo sobe automaticamente o limiar em +3%.»</p>
+<ol>
+<li><strong>«Porque é que a app não está instalada diretamente dentro do Amazfit GTR 2?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Foi uma descoberta técnica real da investigação: o Amazfit GTR 2 usa um sistema operativo proprietário fechado que não aceita apps de terceiros (a loja Zepp OS só surgiu no GTR 3). Para resolver a custo zero com o equipamento disponível, desenvolvemos a arquitetura híbrida em que a app Android faz o processamento 24h, recebe a FC por Bluetooth BLE e dispara os alertas diretamente no pulso do GTR 2.»</p>
+<ol>
+<li><strong>«Qual é a diferença entre frequência cardíaca (FC) e variabilidade da frequência cardíaca (VFC/HRV)?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «A FC é o número de batimentos por minuto. A VFC mede as pequenas variações de milissegundos entre batimentos consecutivos (ex.: métrica RMSSD) e reflete o equilíbrio do sistema nervoso autónomo: maior atividade parassimpática (relaxamento/sonolência) tende a diminuir a FC e alterar a VFC. Como o GTR 2 não liberta intervalos RR brutos por BLE padrão, o protótipo calcula a VFC exata quando recebe intervalos RR e usa uma estimativa auxiliar no modo BLE simples — limitação que também documentámos.»</p>
+<ol>
+<li><strong>«O vosso sistema funciona também para a cataplexia?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «O foco principal da NarcoSense é a sonolência diurna excessiva (comum aos tipos 1 e 2). Na cataplexia (tipo 1), a pessoa perde o tónus muscular mas mantém-se acordada e consciente, pelo que alertas sonoros não impedem a fraqueza muscular. Contudo, em trabalho futuro, o acelerómetro e giroscópio poderiam ser treinados para detetar quedas súbitas e acionar o contacto de emergência.»</p>
+<ol>
+<li><strong>«Que variáveis controlaram na experiência de tempo de reação?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «A variável independente foi o tipo de estímulo (controlo sem estímulo, visual, sonoro, vibratório e todos juntos). As variáveis dependentes foram o tempo de reação (ms), a precisão (%) e a pontuação na Escala de Karolinska (1–9). Mantivemos constantes o dispositivo, o ambiente e registámos horas de sono e consumo de cafeína.»</p>
+<ol>
+<li><strong>«Se os participantes fizerem o mesmo teste várias vezes, não ficam mais rápidos só por prática?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Sim, esse é o efeito de aprendizagem (ou fadiga no sentido inverso). Para minimizar esse enviesamento, o protocolo prevê alternar a ordem das condições entre participantes e usar intervalos aleatórios entre sinais (1,6 a 3,8 segundos), impedindo que a pessoa adivinhe o momento do sinal.»</p>
+<ol>
+<li><strong>«Se tivessem mais tempo e orçamento, o que mudariam?»</strong></li>
+</ol>
+<p><em>Resposta:</em> «Escolheríamos um smartwatch com sistema aberto e acesso direto a PPG bruto/IBI (como Wear OS ou Zepp OS 3+), recolheríamos uma amostra maior de voluntários e procuraríamos colaboração com uma consulta de Medicina do Sono para validar os padrões fisiológicos face a polissonografia.»</p></article>
+    <article id="doc-gtr2" class="doc-panel"><h2>Guia Prático — Instalar a <em>NarcoSense</em> e Ligar ao Amazfit GTR 2</h2>
+<h3>1. Porque usamos uma Arquitetura Híbrida no Amazfit GTR 2?</h3>
+<p>O <strong>Amazfit GTR 2</strong> possui excelentes sensores (sensor ótico PPG BioTracker 2, acelerómetro de 6 eixos, ecrã 1.39&quot; AMOLED, motor de vibração e altifalante), mas utiliza um <strong>sistema operativo proprietário fechado (Amazfit RTOS)</strong> — o fabricante só abriu suporte a mini-apps de terceiros (<em>Zepp OS</em>) a partir do <strong>GTR 3</strong>.</p>
+<p>Por isso, a <strong>NarcoSense</strong> funciona de duas formas complementares (ambas com a mesma interface):</p>
+<ol>
+<li><strong>App Android (<code>NarcoSense.apk</code>)</strong> — instalada no telemóvel Android emparelhado com o Amazfit GTR 2:</li>
+</ol>
+<ul>
+<li>Corre <strong>24h em segundo plano</strong> (<em>Foreground Service</em>);</li>
+<li>Lê a frequência cardíaca real via <strong>Bluetooth BLE (<code>0x180D</code>)</strong> e o acelerómetro nativo;</li>
+<li>Dispara <strong>notificações de prioridade máxima</strong> que fazem o <strong>Amazfit GTR 2 vibrar e mostrar o alerta diretamente no ecrã do pulso</strong>!</li>
+</ul>
+<ol>
+<li><strong>Versão Web / PWA (<code>web/index.html</code>)</strong> — abre instantaneamente em <strong>Windows, iPhone ou Android</strong> para testar em grupo e projetar no quadro na apresentação de 11 de dezembro!</li>
+</ol>
+<hr>
+<h3>2. Como Instalar <code>NarcoSense.apk</code> no Android</h3>
+<ol>
+<li>Transfere o ficheiro <code>NarcoSense-latest.apk</code> (da pasta de artefactos do <strong>GitHub Actions</strong> ou do ficheiro compilado <code>NarcoSense.apk</code>) para o telemóvel Android.</li>
+<li>Toca no ficheiro <code>.apk</code> e autoriza <em>«Instalar apps de fontes desconhecidas»</em> se pedido.</li>
+<li>Ao abrir a <strong>NarcoSense</strong>, aceita as permissões de <strong>Bluetooth</strong> e <strong>Notificações</strong> (necessárias para o BLE e para o serviço 24h).</li>
+</ol>
+<hr>
+<h3>3. Como Fazer o Amazfit GTR 2 Vibrar e Mostrar Alertas da <em>NarcoSense</em></h3>
+<h4>Opção A (Mais fácil e 100% fiável — com a app oficial Zepp)</h4>
+<ol>
+<li>Garante que o Amazfit GTR 2 está emparelhado normalmente na app <strong>Zepp</strong> no Android.</li>
+<li>Na app <strong>Zepp</strong>, vai a:</li>
+</ol>
+<p><strong>Perfil → Amazfit GTR 2 → Notificações e Lembretes → Alertas de aplicações</strong>.</p>
+<ol>
+<li>Ativa os <strong>Alertas de aplicações</strong> e marca a app <strong>NarcoSense</strong> na lista!</li>
+<li>Na app <strong>Zepp → Perfil → Amazfit GTR 2 → Vibração</strong>, podes escolher um padrão de vibração forte para alertas de aplicações.</li>
+<li><strong>Testa agora:</strong> abre a <strong>NarcoSense</strong>, vai a <strong>Definições → Testar Todos</strong> (ou <strong>Monitor → Testar Alerta</strong>). O teu <strong>Amazfit GTR 2 vai vibrar e mostrar o alerta no ecrã AMOLED!</strong></li>
+</ol>
+<h4>Opção B (Para leitura de Frequência Cardíaca por Bluetooth BLE em tempo real)</h4>
+<ol>
+<li>No <strong>Amazfit GTR 2</strong> / app <strong>Zepp</strong>, ativa a opção <strong>«Detetável»</strong> e <strong>«Partilha de frequência cardíaca / Activity Heart Rate Sharing»</strong> (nas definições do dispositivo / durante uma sessão de atividade).</li>
+<li>Abre a <strong>NarcoSense</strong> e carrega em <strong>«Ligar GTR 2 (BLE)»</strong>.</li>
+<li>A app liga-se automaticamente ao serviço Bluetooth SIG <code>0x180D</code> (Heart Rate Service) e começa a receber os batimentos em tempo real!</li>
+<li><em>(Opcional avançado para Android com Root)</em>: Se usares <strong>Gadgetbridge</strong> (open-source, compatível com Amazfit GTR 2 com <em>auth key</em> extraível da pasta <code>/data/data/com.huami.watch.hmwatchmanager/</code> no Android com root), o Gadgetbridge também suporta reencaminhamento de notificações da NarcoSense sem depender da nuvem da Zepp.</li>
+</ol>
+<hr>
+<h3>4. Como Usar na Apresentação de 11 de Dezembro (Windows / Projetor)</h3>
+<ol>
+<li>No computador Windows da sala, abre <code>web/index.html</code> no Google Chrome ou Microsoft Edge (ou abre o link online caso decidam ativar GitHub Pages).</li>
+<li>Usa o painel <strong>«Modo Demonstração para Apresentação»</strong> para demonstrar em menos de 2 minutos:</li>
+</ol>
+<ul>
+<li><strong>Estudo Quieto</strong> → prova visual da proteção anti-falso positivo;</li>
+<li><strong>Alerta Crítico</strong> → escalonamento N1 → N2 → N3 + <strong>Desafio Tátil (1 → 2 → 3)</strong>;</li>
+<li><strong>Contacto de Emergência</strong> (com <em>Modo Simulação Segura</em> ligado!).</li>
+</ul>
+<ol>
+<li><em>(Plano B)</em>: Grava um vídeo curto (45–60 s) com o telemóvel a mostrar o Amazfit GTR 2 a vibrar no pulso com o alerta da NarcoSense, para colocares num slide do Canva caso haja algum contratempo técnico na aula!</li>
+</ol></article>
+    <article id="doc-revisao" class="doc-panel"><h2>Relatório de Revisão — Projeto <em>NarcoSense</em> (Biologia 12.º CT4)</h2>
+<p>Foram revistos integralmente ambos os documentos do projeto de investigação, preservando os ficheiros originais intactos e gerando novas versões revistas prontas a consultar ou entregar:</p>
+<ul>
+<li><strong>Fase 0.3 Revista (exatamente 2 páginas):</strong> <a href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/Fase_0.3_-_Projeto_de_Investigacao_Revisto.docx" target="_blank" rel="noopener">Descarregar Fase_0.3_-_Projeto_de_Investigacao_Revisto.docx</a></li>
+<li><strong>Fases 0.1 e 0.2 Revistas (5 páginas):</strong> <a href="https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/Projeto_de_Investigacao_-_Biologia_12CT4_-_Fases_0.1_e_0.2_Revisto.docx" target="_blank" rel="noopener">Descarregar Projeto_de_Investigacao_-_Biologia_12CT4_-_Fases_0.1_e_0.2_Revisto.docx</a></li>
+</ul>
+<hr>
+<h3>1. Conformidade com o Enunciado</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Fase</th>
+<th>Requisito do Enunciado</th>
+<th>Estado Antes</th>
+<th>Estado Depois</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Fase 0.1</strong></td>
+<td>Tema geral (Biologia 12.º ano), equipa (2–4 alunos) e proposta testável</td>
+<td>Cumprido, mas com pleonasmo (<em>«prever antecipadamente»</em>) e algumas gralhas</td>
+<td>Cumprido, redação coerente com testes práticos e rigor científico</td>
+</tr>
+<tr>
+<td><strong>Fase 0.2</strong></td>
+<td>Informação teórica que permita antever o problema a investigar</td>
+<td>Cumprido, mas com erro anatómico nos órgãos dos sentidos, repetições entre secções 3 e 5 e várias gralhas</td>
+<td>Cumprido, fundamentação neurobiológica reforçada e sem repetições</td>
+</tr>
+<tr>
+<td><strong>Fase 0.3</strong></td>
+<td><strong>Máximo de 2 páginas</strong></td>
+<td><strong>3 páginas</strong> (parágrafo vazio gerava 3.ª página em branco e <em>Objetivos</em> ficava partido)</td>
+<td><strong>Exatamente 2 páginas</strong> equilibradas (Secção 1 na pág. 1; Secções 2 e 3 na pág. 2)</td>
+</tr>
+<tr>
+<td><strong>Fase 0.3</strong></td>
+<td>Introdução curta com problema, hipóteses e objetivos</td>
+<td>Presente, com imprecisão (<em>«controlo de parâmetros»</em>) e gralhas</td>
+<td>Presente, alinhada com a Fase 0.2 e com enquadramento biológico conciso</td>
+</tr>
+<tr>
+<td><strong>Fase 0.3</strong></td>
+<td>Metodologia</td>
+<td>Sem definição de variáveis nem condição de controlo; ligeira contradição sobre a amostra</td>
+<td>Estruturada em 4 etapas, com variável independente, variáveis dependentes, condição de controlo e ética</td>
+</tr>
+<tr>
+<td><strong>Fase 0.3</strong></td>
+<td>Bibliografia / Webgrafia</td>
+<td>7 URLs crus sem identificação, um com parâmetro de rastreamento e outro genérico</td>
+<td>8 referências normalizadas (APA/PT-PT), ordenadas alfabeticamente e com hiperligações limpas</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>2. Principais Correções Científicas e Metodológicas</h3>
+<blockquote><strong>Nota importante:</strong> As correções abaixo têm maior peso na avaliação de Biologia (12.º ano), por incidirem diretamente no rigor biológico e no método científico.</blockquote>
+<ol>
+<li><strong>Órgãos dos sentidos (Fase 0.2, Secção 4):</strong> O texto original indicava <em>(olhos, boca, nariz, língua e pele)</em> — faltavam os <strong>ouvidos</strong> (justamente essenciais para os estímulos sonoros da aplicação) e repetia-se <em>boca</em> e <em>língua</em>. Corrigido para <strong>(olhos, ouvidos, nariz, língua e pele)</strong>.</li>
+<li><strong>Monitorização vs. controlo fisiológico (Fases 0.2 e 0.3 — Questão-problema):</strong> Corrigiu-se <em>«monitorização e controlo de parâmetros do movimento e fisiológicos»</em> para <strong>«monitorização de parâmetros fisiológicos e de movimento»</strong>, uma vez que o <em>smartwatch</em> regista parâmetros, não os controla fisiologicamente.</li>
+<li><strong>Desenho experimental explícito (Fase 0.3 — Metodologia):</strong></li>
+</ol>
+<ul>
+<li>Definição clara da <strong>variável independente</strong> (modalidade de estímulo sensorial: vibratório, sonoro e visual), das <strong>variáveis dependentes</strong> (tempo de reação em milissegundos e precisão das respostas) e da <strong>condição de controlo</strong> (ensaios sem emissão de estímulo, sob condições padronizadas).</li>
+<li>Resolução da contradição sobre a amostra: explicita-se que os testes práticos decorrem com <strong>participantes voluntários acordados</strong>, mediante consentimento informado e anonimização dos dados, distinguindo claramente o alcance experimental da validação clínica em doentes com narcolepsia.</li>
+</ul>
+<ol>
+<li><strong>Precisão nos sensores (Fase 0.2, Secção 5):</strong> Substituiu-se o tópico redundante e incorreto <em>«Os movimentos que monitorizam a atividade física»</em> por uma distinção rigorosa entre <strong>sensor ótico de frequência cardíaca (fotopletismografia)</strong>, <strong>acelerómetro</strong> (ligado ao conceito de actigrafia) e <strong>giroscópio</strong>.</li>
+<li><strong>Enquadramento neurobiológico (Fases 0.2 e 0.3):</strong> Clarificou-se o papel do hipotálamo, da hipocretina/orexina, da alternância sono não-REM / sono REM, do sistema nervoso autónomo (predomínio parassimpático na transição para a sonolência) e da transdução sensorial até ao sistema nervoso central.</li>
+</ol>
+<hr>
+<h3>3. Correções Ortográficas, Lexicais e de Português Europeu</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Documento</th>
+<th>Original</th>
+<th>Corrigido</th>
+<th>Motivo</th>
+</tr></thead><tbody>
+<tr>
+<td>Fase 0.3</td>
+<td><code>2. Metedologia:</code></td>
+<td><code>2. Metodologia</code></td>
+<td>Erro ortográfico no título</td>
+</tr>
+<tr>
+<td>Fase 0.3</td>
+<td><code>apareciemento</code></td>
+<td><code>aparecimento</code></td>
+<td>Gralha tipográfica</td>
+</tr>
+<tr>
+<td>Fase 0.3</td>
+<td><code>influenciam na atenção</code></td>
+<td><code>impacto ... na atenção</code> / transitivo direto</td>
+<td>Regência verbal em PT-PT</td>
+</tr>
+<tr>
+<td>Fase 0.3</td>
+<td><code>serão realizados testes ... e comparar</code></td>
+<td><code>... comparando</code> / reformulado</td>
+<td>Paralelismo sintático</td>
+</tr>
+<tr>
+<td>Fase 0.2</td>
+<td><code>apoio à monetarização</code></td>
+<td><code>apoio à monitorização</code></td>
+<td>Troca semântica grave (<em>monetarização</em> = dinheiro)</td>
+</tr>
+<tr>
+<td>Fase 0.2</td>
+<td><code>smartwach</code></td>
+<td><em><code>smartwatch</code></em></td>
+<td>Gralha tipográfica + itálico em estrangeirismos</td>
+</tr>
+<tr>
+<td>Fase 0.2</td>
+<td><code>permite uma melhor a recolha</code></td>
+<td><code>permitindo uma recolha e análise mais abrangentes</code></td>
+<td>Artigo repetido (<em>uma ... a</em>)</td>
+</tr>
+<tr>
+<td>Fase 0.2</td>
+<td><code>notificações na tela</code> / <code>integrada ao smartwatch</code></td>
+<td><code>no ecrã</code> / <code>integrada no smartwatch</code></td>
+<td>Adequação ao português europeu (PT-PT)</td>
+</tr>
+<tr>
+<td>Fase 0.2</td>
+<td><code>a Narcosense</code></td>
+<td><em><code>NarcoSense</code></em></td>
+<td>Uniformização de maiúsculas do nome do projeto</td>
+</tr>
+<tr>
+<td>Fase 0.1</td>
+<td><code>prever antecipadamente</code></td>
+<td><code>identificar precocemente sinais associados</code></td>
+<td>Pleonasmo e rigor científico</td>
+</tr>
+<tr>
+<td>Fase 0.1</td>
+<td><code>surgiu, porque</code> / <code>onde iremos testar</code></td>
+<td><code>surgiu porque</code> / <code>no qual iremos testar</code></td>
+<td>Pontuação e uso rigoroso do pronome relativo</td>
+</tr>
+<tr>
+<td>Ambos</td>
+<td><code>12º ano</code>, <code>-Beatriz David (nº2)</code></td>
+<td><code>12.º ano</code>, <code>Beatriz David (n.º 2)</code></td>
+<td>Norma ortográfica PT-PT para ordinais e abreviaturas</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>4. Melhorias na Bibliografia / Webgrafia e Formatação</h3>
+<ul>
+<li><strong>Normalização bibliográfica:</strong> Todas as fontes foram organizadas por ordem alfabética com entidade autora, ano, título em itálico e hiperligação clicável (norma APA adaptada a PT-PT).</li>
+<li><strong>Links corrigidos e verificados:</strong></li>
+<li>Removido o parâmetro de rastreamento <code>?srsltid=...</code> no link da <code>Relogios.pt</code>.</li>
+<li>Substituído o endereço genérico <code>https://espanol.nichd.nih.gov</code> pelo artigo específico da NICHD sobre perturbações do sono (<code>.../salud/temas/sleep/informacion/trastornos</code>).</li>
+<li>Corrigido o slug do artigo da Sociedade Portuguesa de Neurologia (<code>equilibrio-fisico-e-mental/59</code>).</li>
+<li>Adicionado o guia oficial do NINDS (<em>Brain Basics: Understanding Sleep</em>) para fundamentar diretamente a secção sobre sono e vigília.</li>
+<li><strong>Apresentação visual:</strong> Mantida a identidade cromática escolhida pela equipa (verde escuro e azul-petróleo em <em>Times New Roman</em>, A4), eliminando recuos feitos com espaços manuais, uniformizando alinhamentos justificados, evitando títulos órfãos e adicionando numeração de páginas no rodapé.</li>
+</ul></article>
+
+    <footer>
+      NarcoSense · Projeto Experimental de Biologia 12.º CT4 · Beatriz, Carolina, Diana e Nicole
+    </footer>
+  </div>
+
+  <script>
+    function showDoc(id, btn) {
+      document.querySelectorAll('.doc-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('doc-' + id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
