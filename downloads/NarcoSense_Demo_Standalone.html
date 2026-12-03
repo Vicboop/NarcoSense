@@ -1,0 +1,3985 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0F17">
+  <meta name="description" content="NarcoSense — Protótipo experimental de monitorização de sinais associados à sonolência e emissão de estímulos sensoriais para smartwatches (Biologia 12.º CT4).">
+  <title>NarcoSense — Monitorização de Alerta e Estímulos Sensoriais</title>
+  
+  <link rel="icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNQdWxzZSIgeDE9IjE2IiB5MT0iNjQiIHgyPSIxMTIiIHkyPSI2NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwQjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNCZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iMTI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRjE3MkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDkwRTE2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2MiIgZmlsbD0idXJsKCNuc0JnKSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTEwIDQyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNjggMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjcyIiBjeT0iNjQiIHI9IjUuNSIgZmlsbD0iIzEwQjk4MSIvPgogIDxwYXRoIGQ9Ik0xOCA2NCBIMzUgTDQxIDUxIEw0OCA3OSBMNTUgMzggTDYxIDcwIEw2NiA2NCBINzIiIHN0cm9rZT0idXJsKCNuc1B1bHNlKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNQdWxzZSIgeDE9IjE2IiB5MT0iNjQiIHgyPSIxMTIiIHkyPSI2NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwQjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNCZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iMTI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRjE3MkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDkwRTE2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2MiIgZmlsbD0idXJsKCNuc0JnKSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTEwIDQyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNjggMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjcyIiBjeT0iNjQiIHI9IjUuNSIgZmlsbD0iIzEwQjk4MSIvPgogIDxwYXRoIGQ9Ik0xOCA2NCBIMzUgTDQxIDUxIEw0OCA3OSBMNTUgMzggTDYxIDcwIEw2NiA2NCBINzIiIHN0cm9rZT0idXJsKCNuc1B1bHNlKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   NarcoSense — Design System (Vanilla CSS)
+   Aesthetic: Tactile Medical-Tech AMOLED inspired by Amazfit GTR 2
+   Palette: Deep Obsidian Slate, Warm Matte Surfaces, Clinical Cyan-Teal & Emerald
+   ========================================================================== */
+
+:root {
+  --bg-base: #0a0f17;
+  --bg-elevated: #111823;
+  --bg-surface: #172130;
+  --bg-surface-hover: #1e2b3e;
+  --bg-inset: #0c121c;
+
+  --border-subtle: rgba(226, 232, 240, 0.08);
+  --border-medium: rgba(226, 232, 240, 0.14);
+  --border-strong: rgba(226, 232, 240, 0.24);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-teal: #0ea5b7;
+  --accent-teal-soft: rgba(14, 165, 183, 0.14);
+  --accent-emerald: #10b981;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+  --accent-red: #ef4444;
+  --accent-red-soft: rgba(239, 68, 68, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-watch: 0 18px 46px rgba(0, 0, 0, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --nav-height: 64px;
+  --header-height: 62px;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-med: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+body {
+  background-image: radial-gradient(circle at 50% -10%, rgba(14, 165, 183, 0.08), transparent 52%);
+  padding-bottom: calc(var(--nav-height) + 20px);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Top Header
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  background: rgba(10, 15, 23, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-medium);
+}
+
+.brand-text h1 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-chip.connected {
+  color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.status-chip.connected .status-dot {
+  background: var(--accent-emerald);
+}
+
+.status-chip.simulating {
+  color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+  border-color: rgba(14, 165, 183, 0.28);
+}
+
+.status-chip.simulating .status-dot {
+  background: var(--accent-teal);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.lang-btn {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-btn.active {
+  background: var(--accent-teal);
+  color: #061018;
+}
+
+/* ==========================================================================
+   Main Container & Navigation
+   ========================================================================== */
+.app-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 24px;
+}
+
+.disclaimer-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.disclaimer-strip strong {
+  color: var(--text-primary);
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeUp 220ms ease-out;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom Navigation Bar (Mobile-First, adapts cleanly on Desktop) */
+.app-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  height: var(--nav-height);
+  background: rgba(13, 19, 29, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nav-inner {
+  max-width: 720px;
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.nav-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-btn.active {
+  color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+}
+
+/* ==========================================================================
+   Shared Layout & Cards
+   ========================================================================== */
+.monitor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 880px) {
+  .monitor-grid {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.panel-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--accent-teal);
+  color: #041016;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #17b7ca;
+}
+
+.btn-emerald {
+  background: var(--accent-emerald);
+  color: #03150e;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  background: #1ec990;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+}
+
+.btn-danger {
+  background: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.btn-amber {
+  background: var(--accent-amber);
+  color: #1c1203;
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Amazfit GTR 2 Interactive Circular Watch Preview
+   ========================================================================== */
+.watch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.watch-hardware {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  padding: 13px;
+  background: linear-gradient(145deg, #273244 0%, #141b27 48%, #0d121a 100%);
+  box-shadow: var(--shadow-watch);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Physical GTR 2 side buttons */
+.watch-crown-top, .watch-crown-bottom {
+  position: absolute;
+  right: -7px;
+  width: 8px;
+  height: 28px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(180deg, #475569, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.watch-crown-top { top: 82px; }
+.watch-crown-bottom { bottom: 82px; }
+
+.watch-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #05080d;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 20px 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.watch-ring-svg {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.watch-ring-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.14);
+  stroke-width: 7;
+}
+
+.watch-ring-progress {
+  fill: none;
+  stroke: var(--accent-emerald);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms ease, stroke 300ms ease;
+}
+
+.watch-top-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.watch-clock {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+
+.watch-state-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-emerald);
+}
+
+.watch-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.watch-risk-value {
+  font-family: var(--font-mono);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.watch-risk-unit {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.watch-metrics-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 86%;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.watch-mini-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.watch-mini-val {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.watch-mini-lbl {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.watch-model-caption {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.watch-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Telemetry Metrics Strip & Live Canvas Chart
+   ========================================================================== */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .metrics-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.metric-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 13px;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--text-primary);
+}
+
+.metric-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 8px;
+}
+
+#telemetry-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Anti-False-Positive Live Indicator */
+.logic-explain {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.logic-explain strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Classroom Demo / Simulator Controls
+   ========================================================================== */
+.demo-scenarios {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 600px) {
+  .demo-scenarios {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.scenario-btn {
+  padding: 10px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.scenario-btn:hover {
+  background: var(--bg-surface-hover);
+}
+
+.scenario-btn.active {
+  background: var(--accent-teal-soft);
+  border-color: var(--accent-teal);
+}
+
+.scenario-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scenario-desc {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.sliders-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .sliders-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.slider-field {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-teal);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-teal);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Experimental Reaction-Time Lab (Tab 2)
+   ========================================================================== */
+.lab-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .lab-layout {
+    grid-template-columns: 360px 1fr;
+    align-items: start;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input, .select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.reaction-arena {
+  position: relative;
+  min-height: 290px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  user-select: none;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.reaction-arena.state-waiting {
+  background: #141c28;
+}
+
+.reaction-arena.state-go {
+  background: #0d3b2c;
+  border-color: var(--accent-emerald);
+}
+
+.reaction-arena.state-nogo {
+  background: #3d1419;
+  border-color: var(--accent-red);
+}
+
+.reaction-arena.state-early {
+  background: #3b2a0c;
+  border-color: var(--accent-amber);
+}
+
+.arena-signal {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.arena-sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 380px;
+}
+
+.arena-ms {
+  font-family: var(--font-mono);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+th {
+  background: var(--bg-inset);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+td {
+  color: var(--text-primary);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-ok { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+.badge-warn { background: var(--accent-amber-soft); color: var(--accent-amber); }
+.badge-crit { background: var(--accent-red-soft); color: var(--accent-red); }
+.badge-info { background: var(--accent-teal-soft); color: var(--accent-teal); }
+
+/* ==========================================================================
+   Settings & Toggle Switches (Tab 4)
+   ========================================================================== */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.setting-help {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(20px);
+  background: #041016;
+}
+
+.escalation-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.esc-step {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+}
+
+.esc-lvl {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Full-Screen Escalating Alert & Tactile Challenge Overlay
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 8, 13, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #090e16;
+  transition: background 180ms ease;
+}
+
+.alert-overlay.open {
+  display: flex;
+}
+
+.alert-overlay.level-1 {
+  background: radial-gradient(circle at center, #291d06 0%, #090e16 70%);
+}
+
+.alert-overlay.level-2 {
+  background: radial-gradient(circle at center, #3b1114 0%, #090e16 68%);
+}
+
+.alert-overlay.level-3.strobe-on {
+  background: #991b1b;
+}
+
+.alert-overlay.level-3 {
+  background: #2b090d;
+}
+
+.alert-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(17, 24, 35, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.alert-level-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.alert-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.alert-instruction {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 6px 0 14px;
+}
+
+/* Tactile Challenge Arena (1 -> 2 -> 3 targets) */
+.tactile-arena {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #070b12;
+  border: 2px solid var(--border-medium);
+  overflow: hidden;
+}
+
+.tactile-target {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--border-strong);
+  transition: transform 140ms ease, background 140ms ease, opacity 160ms ease;
+}
+
+.tactile-target.next-target {
+  background: var(--accent-teal);
+  color: #041016;
+  border-color: #67e8f9;
+  transform: scale(1.06);
+}
+
+.tactile-target.done-target {
+  background: var(--accent-emerald);
+  color: #03150e;
+  border-color: var(--accent-emerald);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.alert-timer-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  padding: 0 6px;
+}
+
+.emergency-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--accent-red-soft);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: none;
+}
+
+.emergency-banner.visible {
+  display: block;
+}
+
+.toast {
+  position: fixed;
+  top: calc(var(--header-height) + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  z-index: 150;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+</style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNQdWxzZSIgeDE9IjE2IiB5MT0iNjQiIHgyPSIxMTIiIHkyPSI2NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwQjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNCZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iMTI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRjE3MkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDkwRTE2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2MiIgZmlsbD0idXJsKCNuc0JnKSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTEwIDQyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNjggMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjcyIiBjeT0iNjQiIHI9IjUuNSIgZmlsbD0iIzEwQjk4MSIvPgogIDxwYXRoIGQ9Ik0xOCA2NCBIMzUgTDQxIDUxIEw0OCA3OSBMNTUgMzggTDYxIDcwIEw2NiA2NCBINzIiIHN0cm9rZT0idXJsKCNuc1B1bHNlKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Logótipo NarcoSense" class="brand-logo">
+        <div class="brand-text">
+          <h1>NarcoSense</h1>
+          <div class="brand-subtitle" data-i18n="appSubtitle">Apoio Experimental · Amazfit GTR 2</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="connection-chip" class="status-chip simulating" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="connection-label" data-i18n="statusDemo">Modo Demo</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button id="btn-lang-pt" class="lang-btn active" type="button">PT</button>
+          <button id="btn-lang-en" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- Permanent Experimental Disclaimer Strip -->
+    <aside class="disclaimer-strip" aria-label="Aviso experimental">
+      <div>
+        <strong data-i18n="disclaimerShortTitle">Protótipo Experimental (Biologia 12.º CT4):</strong>
+        <span data-i18n="disclaimerShortBody">Não é um dispositivo médico e não substitui diagnóstico ou tratamento clínico.</span>
+      </div>
+      <button id="btn-open-disclaimer" class="btn btn-secondary btn-sm" type="button" data-i18n="btnDetails">Detalhes</button>
+    </aside>
+
+    <!-- ===================================================================
+         TAB 1: MONITOR (Amazfit GTR 2 Live Watch + Telemetry + Demo)
+         =================================================================== -->
+    <section id="tab-monitor" class="tab-panel active" aria-labelledby="nav-monitor">
+      <div class="monitor-grid">
+        <!-- Left Column: Interactive Amazfit GTR 2 Circular Watch -->
+        <div class="panel watch-stage">
+          <div class="watch-hardware" aria-label="Pré-visualização Amazfit GTR 2">
+            <span class="watch-crown-top" aria-hidden="true"></span>
+            <span class="watch-crown-bottom" aria-hidden="true"></span>
+            <div class="watch-screen" id="watch-screen">
+              <svg class="watch-ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+                <circle class="watch-ring-track" cx="130" cy="130" r="120"></circle>
+                <circle id="watch-ring-progress" class="watch-ring-progress" cx="130" cy="130" r="120"
+                        stroke-dasharray="753.98" stroke-dashoffset="650"></circle>
+              </svg>
+
+              <div class="watch-top-meta">
+                <span id="watch-clock" class="watch-clock">--:--:--</span>
+                <span id="watch-state-label" class="watch-state-label" data-i18n="stateAlert">VIGILANTE</span>
+              </div>
+
+              <div class="watch-center">
+                <div id="watch-risk-value" class="watch-risk-value">14%</div>
+                <div class="watch-risk-unit" data-i18n="riskIndexLabel">Risco de Sonolência</div>
+              </div>
+
+              <div class="watch-metrics-row">
+                <div class="watch-mini-metric">
+                  <span id="watch-hr" class="watch-mini-val">74</span>
+                  <span class="watch-mini-lbl">BPM</span>
+                </div>
+                <div class="watch-mini-metric">
+                  <span id="watch-hrv" class="watch-mini-val">48</span>
+                  <span class="watch-mini-lbl">VFC ms</span>
+                </div>
+                <div class="watch-mini-metric">
+                  <span id="watch-mov" class="watch-mini-val">62%</span>
+                  <span class="watch-mini-lbl" data-i18n="lblMovShort">MOV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="watch-model-caption" id="watch-source-caption" data-i18n="watchCaptionDemo">
+            Amazfit GTR 2 (1.39" AMOLED) · Simulador + Ponte Bluetooth BLE
+          </div>
+
+          <div class="watch-actions">
+            <button id="btn-toggle-monitor" class="btn btn-emerald" type="button" data-i18n="btnStartMonitor">Iniciar 24h</button>
+            <button id="btn-connect-ble" class="btn btn-primary" type="button" data-i18n="btnConnectWatch">Ligar GTR 2 (BLE)</button>
+            <button id="btn-calibrate" class="btn btn-secondary" type="button" data-i18n="btnCalibrate">Calibrar Base</button>
+            <button id="btn-trigger-test-alert" class="btn btn-amber" type="button" data-i18n="btnTestAlert">Testar Alerta</button>
+          </div>
+          <button id="btn-manual-sos" class="btn btn-danger btn-sm btn-block" type="button" data-i18n="btnManualSos">
+            Acionar Contacto de Emergência (SOS)
+          </button>
+        </div>
+
+        <!-- Right Column: Live Telemetry, Anti-False-Positive Logic & Classroom Simulator -->
+        <div class="stack-md">
+          <!-- Metrics & Real-Time Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="telemetryTitle">Telemetria Fisiológica em Tempo Real</h2>
+                <p class="panel-subtitle" id="baseline-summary" data-i18n="baselineDefault">
+                  Linha de base: 74 BPM · VFC 46 ms · Limiar alerta: 65%
+                </p>
+              </div>
+              <span id="calibration-badge" class="badge badge-info" data-i18n="badgeReady">Pronto</span>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricHr">Freq. Cardíaca</div>
+                <div id="metric-hr" class="metric-value">74 <span style="font-size:0.75rem;color:var(--text-muted)">bpm</span></div>
+                <div id="metric-hr-delta" class="metric-meta">0% vs base</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricHrv">VFC (RMSSD)</div>
+                <div id="metric-hrv" class="metric-value">48 <span style="font-size:0.75rem;color:var(--text-muted)">ms</span></div>
+                <div id="metric-hrv-note" class="metric-meta" data-i18n="hrvAutonomic">Equilíbrio SNA</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricMov">Movimento</div>
+                <div id="metric-mov" class="metric-value">62%</div>
+                <div id="metric-immobile" class="metric-meta">Imóvel: 0s</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricRisk">Índice Risco</div>
+                <div id="metric-risk" class="metric-value">14%</div>
+                <div id="metric-risk-note" class="metric-meta" data-i18n="riskLow">Normal</div>
+              </div>
+            </div>
+
+            <div class="chart-container" style="margin-top:12px;">
+              <canvas id="telemetry-canvas"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#0ea5b7"></span> <span data-i18n="legHr">Frequência Cardíaca (BPM)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#10b981"></span> <span data-i18n="legMov">Movimento (%)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#ef4444"></span> <span data-i18n="legRisk">Risco de Sonolência (%)</span></span>
+            </div>
+
+            <div class="logic-explain" style="margin-top:12px;">
+              <div>
+                <strong data-i18n="antiFpTitle">Proteção Anti-Falso Positivo:</strong>
+                <span id="engine-decision-text" data-i18n="antiFpDefault">
+                  Imobilidade isolada (ex.: estudar sentado) não dispara alerta crítico — é exigida confirmação fisiológica (descida da FC / alteração da VFC) + persistência temporal.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classroom Demo & Live Simulation Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="demoTitle">Modo Demonstração para Apresentação</h2>
+                <p class="panel-subtitle" data-i18n="demoSubtitle">
+                  Simula cenários fisiológicos ao vivo na sala de aula ou ajusta os sensores manualmente.
+                </p>
+              </div>
+              <button id="btn-use-phone-motion" class="btn btn-secondary btn-sm" type="button" data-i18n="btnPhoneMotion">
+                Usar Acelerómetro Real
+              </button>
+            </div>
+
+            <div class="demo-scenarios">
+              <button id="scen-awake" class="scenario-btn active" type="button" data-scenario="awake">
+                <span class="scenario-title" data-i18n="scenAwake">Acordado</span>
+                <span class="scenario-desc" data-i18n="scenAwakeDesc">FC normal + atividade</span>
+              </button>
+              <button id="scen-study" class="scenario-btn" type="button" data-scenario="study">
+                <span class="scenario-title" data-i18n="scenStudy">Estudo Quieto</span>
+                <span class="scenario-desc" data-i18n="scenStudyDesc">Imóvel, mas alerta (0 FP)</span>
+              </button>
+              <button id="scen-drowsy" class="scenario-btn" type="button" data-scenario="drowsy">
+                <span class="scenario-title" data-i18n="scenDrowsy">Sonolência</span>
+                <span class="scenario-desc" data-i18n="scenDrowsyDesc">Descida gradual FC + imóvel</span>
+              </button>
+              <button id="scen-attack" class="scenario-btn" type="button" data-scenario="attack">
+                <span class="scenario-title" data-i18n="scenAttack">Alerta Crítico</span>
+                <span class="scenario-desc" data-i18n="scenAttackDesc">Disparo rápido + escalonamento</span>
+              </button>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderHr">Freq. Cardíaca</span>
+                  <span id="slider-hr-val" class="slider-val">74 bpm</span>
+                </div>
+                <input id="slider-hr" type="range" min="45" max="115" value="74">
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderHrv">VFC (RMSSD)</span>
+                  <span id="slider-hrv-val" class="slider-val">48 ms</span>
+                </div>
+                <input id="slider-hrv" type="range" min="15" max="110" value="48">
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderMov">Movimento</span>
+                  <span id="slider-mov-val" class="slider-val">62%</span>
+                </div>
+                <input id="slider-mov" type="range" min="0" max="100" value="62">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: EXPERIMENTAL REACTION & STIMULUS LAB
+         =================================================================== -->
+    <section id="tab-lab" class="tab-panel" aria-labelledby="nav-lab">
+      <div class="lab-layout">
+        <!-- Setup Card -->
+        <div class="panel stack-md">
+          <div>
+            <h2 class="panel-title" data-i18n="labConfigTitle">Protocolo Experimental de Estímulos</h2>
+            <p class="panel-subtitle" data-i18n="labConfigDesc">
+              Testa os estímulos isoladamente e todos juntos (PVT / Go-No-Go + Escala de Karolinska) e exporta para CSV.
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="lab-participant" data-i18n="labParticipant">Código Participante</label>
+              <input id="lab-participant" class="input" type="text" value="P01" maxlength="12">
+            </div>
+            <div class="field">
+              <label for="lab-sleep" data-i18n="labSleep">Horas de Sono</label>
+              <input id="lab-sleep" class="input" type="number" min="2" max="14" step="0.5" value="7.5">
+            </div>
+            <div class="field">
+              <label for="lab-caffeine" data-i18n="labCaffeine">Cafeína (últ. 4h)</label>
+              <select id="lab-caffeine" class="select">
+                <option value="nao" data-i18n="optNo">Não</option>
+                <option value="sim" data-i18n="optYes">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-kss-pre" data-i18n="labKssPre">Sonolência Pré (KSS 1-9)</label>
+              <select id="lab-kss-pre" class="select">
+                <option value="1">1 — Extremamente alerta</option>
+                <option value="2">2 — Muito alerta</option>
+                <option value="3" selected>3 — Alerta</option>
+                <option value="4">4 — Razoavelmente alerta</option>
+                <option value="5">5 — Nem alerta nem sonolento</option>
+                <option value="6">6 — Alguns sinais de sono</option>
+                <option value="7">7 — Sonolento, sem esforço</option>
+                <option value="8">8 — Sonolento, esforço p/ acordar</option>
+                <option value="9">9 — Muito sonolento</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="lab-condition" data-i18n="labCondition">Condição de Estímulo (Var. Independente)</label>
+              <select id="lab-condition" class="select">
+                <option value="controlo" data-i18n="condControl">Controlo (Sem estímulo prévio)</option>
+                <option value="vibracao" data-i18n="condVib">Estímulo Vibratório (Isolado)</option>
+                <option value="som" data-i18n="condSound">Estímulo Sonoro (Isolado)</option>
+                <option value="visual" data-i18n="condVisual">Estímulo Visual (Isolado)</option>
+                <option value="todos" data-i18n="condAll">Todos em Conjunto (Vibração + Som + Visual)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-mode" data-i18n="labTestType">Tipo de Teste</label>
+              <select id="lab-mode" class="select">
+                <option value="pvt" data-i18n="modePvt">PVT Simples (Velocidade)</option>
+                <option value="gonogo" data-i18n="modeGoNoGo">Go / No-Go (Velocidade + Precisão)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-trials" data-i18n="labTrials">N.º de Ensaios</label>
+              <select id="lab-trials" class="select">
+                <option value="5" selected>5 ensaios (~30s)</option>
+                <option value="8">8 ensaios (~50s)</option>
+                <option value="12">12 ensaios (~75s)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-start-lab" class="btn btn-primary btn-block" type="button" data-i18n="btnStartLab">
+            Iniciar Sessão Experimental
+          </button>
+        </div>
+
+        <!-- Arena + Results Comparison -->
+        <div class="stack-md">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="arenaTitle">Área de Teste de Atenção e Tempo de Reação</h2>
+                <p id="lab-progress-text" class="panel-subtitle" data-i18n="arenaReadySub">
+                  Seleciona a condição à esquerda e inicia a sessão.
+                </p>
+              </div>
+              <span id="lab-trial-badge" class="badge badge-info">0 / 5</span>
+            </div>
+
+            <div id="reaction-arena" class="reaction-arena" role="button" tabindex="0" aria-label="Área de resposta do teste de reação">
+              <div id="arena-signal" class="arena-signal" data-i18n="arenaIdle">PRONTO</div>
+              <div id="arena-ms" class="arena-ms" style="display:none;">0 ms</div>
+              <div id="arena-sub" class="arena-sub" data-i18n="arenaIdleDesc">
+                Quando aparecer o sinal verde «TOCA AGORA!», clica ou toca o mais depressa possível. Em Go/No-Go, não toques no sinal vermelho.
+              </div>
+            </div>
+
+            <!-- Post-session KSS rating strip -->
+            <div id="lab-post-kss-bar" class="row-wrap" style="margin-top:12px; display:none; justify-content:space-between; background:var(--bg-inset); padding:10px 12px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+              <label for="lab-kss-post" style="font-size:0.82rem; font-weight:600;" data-i18n="labKssPostPrompt">
+                Qual o teu nível de sonolência APÓS o estímulo (KSS 1-9)?
+              </label>
+              <div class="row-wrap">
+                <select id="lab-kss-post" class="select" style="width:auto;">
+                  <option value="1">1 — Extremamente alerta</option>
+                  <option value="2">2 — Muito alerta</option>
+                  <option value="3" selected>3 — Alerta</option>
+                  <option value="4">4 — Razoavelmente alerta</option>
+                  <option value="5">5 — Neutro</option>
+                  <option value="6">6 — Sinais de sono</option>
+                  <option value="7">7 — Sonolento</option>
+                  <option value="8">8 — Muito esforço</option>
+                  <option value="9">9 — Quase a dormir</option>
+                </select>
+                <button id="btn-save-lab-session" class="btn btn-emerald btn-sm" type="button" data-i18n="btnSaveSession">Guardar Sessão</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="labResultsTitle">Comparação por Estímulo</h2>
+                <p class="panel-subtitle" data-i18n="labResultsSub">
+                  Exporta o CSV para gerar gráficos automáticos com scripts/analyze_results.py.
+                </p>
+              </div>
+              <button id="btn-export-lab-csv" class="btn btn-secondary btn-sm" type="button" data-i18n="btnExportCsv">Exportar CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thPart">Part.</th>
+                    <th data-i18n="thCond">Estímulo</th>
+                    <th data-i18n="thMeanRt">TR Médio</th>
+                    <th data-i18n="thAccuracy">Precisão</th>
+                    <th data-i18n="thKss">KSS (Pré→Pós)</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-results-tbody">
+                  <tr><td colspan="5" class="empty-state" data-i18n="emptyLab">Ainda sem sessões registadas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: ALERT HISTORY & EXPORT
+         =================================================================== -->
+    <section id="tab-history" class="tab-panel" aria-labelledby="nav-history">
+      <div class="stack-md">
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histTotal">Alertas Totais</div>
+            <div id="hist-stat-total" class="metric-value">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histAvgRt">Tempo Resposta</div>
+            <div id="hist-stat-rt" class="metric-value">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histFalsePos">Falsos Alarmes</div>
+            <div id="hist-stat-fp" class="metric-value">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histThreshold">Limiar Adaptado</div>
+            <div id="hist-stat-thresh" class="metric-value">65%</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="histTableTitle">Registo de Episódios e Desafios Táteis</h2>
+              <p class="panel-subtitle" data-i18n="histTableSub">
+                Cada alerta guarda hora, pico de risco, nível de escalonamento e tempo no desafio tátil.
+              </p>
+            </div>
+            <div class="row-wrap">
+              <button id="btn-export-alerts-csv" class="btn btn-secondary btn-sm" type="button" data-i18n="btnExportCsv">Exportar CSV</button>
+              <button id="btn-clear-history" class="btn btn-secondary btn-sm" type="button" data-i18n="btnClear">Limpar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTime">Hora</th>
+                  <th data-i18n="thPeak">Pico Risco</th>
+                  <th data-i18n="thLevel">Nível</th>
+                  <th data-i18n="thStimuli">Estímulos</th>
+                  <th data-i18n="thChallengeRt">Desafio Tátil</th>
+                  <th data-i18n="thOutcome">Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-history-tbody">
+                <tr><td colspan="6" class="empty-state" data-i18n="emptyHistory">Nenhum episódio registado até ao momento.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: SETTINGS, STIMULI CUSTOMIZATION & EMERGENCY CONTACT
+         =================================================================== -->
+    <section id="tab-settings" class="tab-panel" aria-labelledby="nav-settings">
+      <div class="settings-grid">
+        <!-- Stimulus Personalization -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="setStimTitle">Personalização de Estímulos Sensoriais</h2>
+              <p class="panel-subtitle" data-i18n="setStimSub">
+                Ativa modalidades isoladamente ou em conjunto e testa no Amazfit GTR 2 / telemóvel.
+              </p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setVib">Estímulo Vibratório</div>
+              <div class="setting-help" data-i18n="setVibHelp">Vibração tátil no pulso (GTR 2) e telemóvel</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-vib" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setSound">Estímulo Sonoro</div>
+              <div class="setting-help" data-i18n="setSoundHelp">Sinal acústico (altifalante Bluetooth / telemóvel)</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-sound" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setVisual">Estímulo Visual</div>
+              <div class="setting-help" data-i18n="setVisualHelp">Notificação no ecrã AMOLED + alerta luminoso</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-visual" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setIntensity">Intensidade dos Estímulos</div>
+              <div class="setting-help" data-i18n="setIntensityHelp">Ajusta força da vibração, volume e contraste</div>
+            </div>
+            <select id="sel-intensity" class="select" style="width:auto;">
+              <option value="low" data-i18n="intLow">Suave</option>
+              <option value="medium" selected data-i18n="intMed">Média</option>
+              <option value="high" data-i18n="intHigh">Forte</option>
+            </select>
+          </div>
+
+          <div class="row-wrap" style="margin-top:12px;">
+            <button id="btn-test-vib" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestVib">Testar Vibração</button>
+            <button id="btn-test-sound" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestSound">Testar Som</button>
+            <button id="btn-test-visual" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestVisual">Testar Visual</button>
+            <button id="btn-test-all" class="btn btn-primary btn-sm" type="button" data-i18n="btnTestAll">Testar Todos</button>
+          </div>
+
+          <div class="escalation-steps">
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:var(--accent-amber)">N1 (0–10s)</span>
+              <span data-i18n="esc1Desc">Vibração rítmica inicial + alerta visual âmbar no ecrã.</span>
+            </div>
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:#fb923c">N2 (10–20s)</span>
+              <span data-i18n="esc2Desc">Vibração forte pulsada + ecrã vermelho + notificação urgente ao GTR 2.</span>
+            </div>
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:var(--accent-red)">N3 (&gt;20s)</span>
+              <span data-i18n="esc3Desc">Máxima intensidade (vibração + visual + som). Sem modo silencioso por segurança.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Contact & System -->
+        <div class="stack-md">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="emergTitle">Contacto de Emergência</h2>
+                <p class="panel-subtitle" data-i18n="emergSub">
+                  Acionado automaticamente se um alerta Nível 3 ficar sem resposta após 35 segundos (ou por SOS).
+                </p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="emerg-name" data-i18n="emergName">Nome do Contacto</label>
+                <input id="emerg-name" class="input" type="text" placeholder="Ex.: Mãe / Enc. Educação" value="Contacto de Confiança">
+              </div>
+              <div class="field">
+                <label for="emerg-phone" data-i18n="emergPhone">Número de Telefone</label>
+                <input id="emerg-phone" class="input" type="tel" placeholder="+351 9XX XXX XXX" value="+351900000000">
+              </div>
+              <div class="field full">
+                <label for="emerg-msg" data-i18n="emergMsg">Mensagem de Alerta</label>
+                <input id="emerg-msg" class="input" type="text" value="Alerta NarcoSense: possível episódio de sonolência sem resposta há mais de 35s. Por favor verifica se estou bem.">
+              </div>
+            </div>
+
+            <div class="setting-row" style="margin-top:8px;">
+              <div>
+                <div class="setting-name" data-i18n="emergSafeMode">Modo Simulação Segura (Apresentação)</div>
+                <div class="setting-help" data-i18n="emergSafeModeHelp">Mostra o envio simulado sem fazer chamadas/SMS reais na aula</div>
+              </div>
+              <label class="switch">
+                <input id="chk-emerg-safe" type="checkbox" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <button id="btn-save-emerg" class="btn btn-primary btn-sm" style="margin-top:10px;" type="button" data-i18n="btnSaveContact">
+              Guardar Contacto
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="sysTitle">Dispositivo, Atualizações e Equipa</h2>
+                <p class="panel-subtitle">NarcoSense v1.0.0 · Escola Secundária Gago Coutinho · 12.º CT4</p>
+              </div>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;" data-i18n="gtr2Note">
+              O Amazfit GTR 2 usa sistema proprietário fechado (sem loja de apps nativa). A NarcoSense funciona em arquitetura híbrida: recebe dados BLE do relógio (e sensores do telemóvel) e envia alertas vibratórios, visuais e sonoros diretamente para o pulso.
+            </p>
+            <div class="row-wrap">
+              <button id="btn-check-update" class="btn btn-secondary btn-sm" type="button" data-i18n="btnCheckUpdate">
+                Verificar Atualizações
+              </button>
+              <button id="btn-show-team" class="btn btn-secondary btn-sm" type="button" data-i18n="btnAboutTeam">
+                Equipa &amp; Aviso Legal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="app-nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <button id="nav-monitor" class="nav-btn active" type="button" data-tab="monitor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l2 1"/><path d="M9 2h6M9 22h6"/></svg>
+        <span data-i18n="navMonitor">Monitor</span>
+      </button>
+      <button id="nav-lab" class="nav-btn" type="button" data-tab="lab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+        <span data-i18n="navLab">Testes</span>
+      </button>
+      <button id="nav-history" class="nav-btn" type="button" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span data-i18n="navHistory">Histórico</span>
+      </button>
+      <button id="nav-settings" class="nav-btn" type="button" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navSettings">Definições</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Escalating Alert & Tactile Challenge Overlay -->
+  <div id="alert-overlay" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alert-title">
+    <div class="alert-card">
+      <div id="alert-level-tag" class="alert-level-tag badge-warn">NÍVEL 1 · AVISO INICIAL</div>
+      <h2 id="alert-title" class="alert-title" data-i18n="alertOverlayTitle">Sinais de Sonolência Detetados!</h2>
+      <p id="alert-instruction" class="alert-instruction" data-i18n="alertOverlayInstr">
+        Completa o desafio tátil por ordem (1 → 2 → 3) para confirmar que estás alerta.
+      </p>
+
+      <div class="alert-timer-row">
+        <span id="alert-elapsed">00.0 s</span>
+        <span id="alert-active-stim">Vibração · Visual</span>
+      </div>
+
+      <div id="tactile-arena" class="tactile-arena" aria-label="Desafio tátil 1 2 3"></div>
+
+      <div id="emergency-banner" class="emergency-banner"></div>
+
+      <div class="row-wrap" style="justify-content:center; margin-top:8px;">
+        <button id="btn-false-alarm" class="btn btn-secondary btn-sm" type="button" data-i18n="btnFalseAlarm">
+          Falso Alarme (Estava a estudar)
+        </button>
+        <button id="btn-alert-sos-now" class="btn btn-danger btn-sm" type="button" data-i18n="btnAlertSosNow">
+          Contactar Emergência Agora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experimental Disclaimer Modal -->
+  <div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disc-title">
+    <div class="modal-card stack-md">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNQdWxzZSIgeDE9IjE2IiB5MT0iNjQiIHgyPSIxMTIiIHkyPSI2NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzEwQjk4MSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibnNCZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iMTI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRjE3MkEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDkwRTE2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2MiIgZmlsbD0idXJsKCNuc0JnKSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUyOTNCIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTEwIDQyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjY0IiByPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25zUHVsc2UpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNjggMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjcyIiBjeT0iNjQiIHI9IjUuNSIgZmlsbD0iIzEwQjk4MSIvPgogIDxwYXRoIGQ9Ik0xOCA2NCBIMzUgTDQxIDUxIEw0OCA3OSBMNTUgMzggTDYxIDcwIEw2NiA2NCBINzIiIHN0cm9rZT0idXJsKCNuc1B1bHNlKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="NarcoSense" style="width:44px; height:44px; border-radius:50%;">
+        <div>
+          <h2 id="disc-title" class="panel-title" data-i18n="modalDiscTitle">Aviso Experimental — NarcoSense</h2>
+          <p class="panel-subtitle">Biologia 12.º CT4 · Escola Secundária Gago Coutinho</p>
+        </div>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="modalDiscBody1">
+        A NarcoSense é um protótipo académico experimental desenvolvido por Beatriz David (n.º 2), Carolina Martins (n.º 3), Diana Fernandes (n.º 7) e Nicole Oliveiros (n.º 17), orientado pela Prof.ª Ana Huisman.
+      </p>
+      <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="modalDiscBody2">
+        Esta aplicação NÃO é um dispositivo médico certificado, não prevê nem impede clinicamente ataques de narcolepsia ou cataplexia e não substitui exames médicos (como a polissonografia) nem acompanhamento especializado.
+      </p>
+      <button id="btn-accept-disclaimer" class="btn btn-primary btn-block" type="button" data-i18n="btnAcceptDisc">
+        Compreendo — Continuar para a NarcoSense
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/**
+ * NarcoSense — Módulo Bilingue (Português de Portugal / English)
+ * Permite alternar toda a interface em tempo real sem perder dados.
+ */
+window.NarcoI18n = (function () {
+  const dict = {
+    pt: {
+      appSubtitle: "Apoio Experimental · Amazfit GTR 2",
+      statusDemo: "Modo Demo",
+      statusBle: "GTR 2 Ligado",
+      statusNative: "Android 24h",
+      disclaimerShortTitle: "Protótipo Experimental (Biologia 12.º CT4):",
+      disclaimerShortBody: "Não é um dispositivo médico e não substitui diagnóstico ou tratamento clínico.",
+      btnDetails: "Detalhes",
+      stateAlert: "VIGILANTE",
+      stateWatch: "ATENÇÃO REDUZIDA",
+      stateRisk: "RISCO SONOLÊNCIA",
+      stateCritical: "ALERTA ATIVO",
+      riskIndexLabel: "Risco de Sonolência",
+      lblMovShort: "MOV",
+      watchCaptionDemo: "Amazfit GTR 2 (1.39\" AMOLED) · Simulador + Ponte Bluetooth BLE",
+      watchCaptionBle: "Ligado por Bluetooth BLE ao Amazfit GTR 2 (FC em tempo real)",
+      btnStartMonitor: "Iniciar 24h",
+      btnStopMonitor: "Pausar",
+      btnConnectWatch: "Ligar GTR 2 (BLE)",
+      btnCalibrate: "Calibrar Base",
+      btnCalibrating: "A calibrar...",
+      btnTestAlert: "Testar Alerta",
+      btnManualSos: "Acionar Contacto de Emergência (SOS)",
+      telemetryTitle: "Telemetria Fisiológica em Tempo Real",
+      badgeReady: "Pronto",
+      badgeActive: "Ativo",
+      badgeCalibrating: "Calibração",
+      metricHr: "Freq. Cardíaca",
+      metricHrv: "VFC (RMSSD)",
+      hrvAutonomic: "Equilíbrio SNA",
+      hrvParaShift: "Predomínio Parassimpático",
+      metricMov: "Movimento",
+      metricRisk: "Índice Risco",
+      riskLow: "Normal",
+      riskMed: "Atenção",
+      riskHigh: "Elevado",
+      legHr: "Frequência Cardíaca (BPM)",
+      legMov: "Movimento (%)",
+      legRisk: "Risco de Sonolência (%)",
+      antiFpTitle: "Proteção Anti-Falso Positivo:",
+      antiFpDefault: "Imobilidade isolada (ex.: estudar sentado) não dispara alerta crítico — é exigida confirmação fisiológica (descida da FC / alteração da VFC) + persistência temporal.",
+      antiFpQuietStudy: "Detetada imobilidade sem descida fisiológica relevante da FC — classificado como repouso/estudo acordado (falso positivo evitado).",
+      antiFpBuilding: "Sinais fisiológicos (descida da FC/VFC) + imobilidade prolongada em acumulação. A aguardar confirmação temporal...",
+      antiFpTriggered: "Critério multi-sensor confirmado! Alerta progressivo enviado ao pulso e ecrã.",
+      demoTitle: "Modo Demonstração para Apresentação",
+      demoSubtitle: "Simula cenários fisiológicos ao vivo na sala de aula ou ajusta os sensores manualmente.",
+      btnPhoneMotion: "Usar Acelerómetro Real",
+      btnPhoneMotionOn: "Acelerómetro Real: ON",
+      scenAwake: "Acordado",
+      scenAwakeDesc: "FC normal + atividade",
+      scenStudy: "Estudo Quieto",
+      scenStudyDesc: "Imóvel, mas alerta (0 FP)",
+      scenDrowsy: "Sonolência",
+      scenDrowsyDesc: "Descida gradual FC + imóvel",
+      scenAttack: "Alerta Crítico",
+      scenAttackDesc: "Disparo rápido + escalonamento",
+      sliderHr: "Freq. Cardíaca",
+      sliderHrv: "VFC (RMSSD)",
+      sliderMov: "Movimento",
+      labConfigTitle: "Protocolo Experimental de Estímulos",
+      labConfigDesc: "Testa os estímulos isoladamente e todos juntos (PVT / Go-No-Go + Escala de Karolinska) e exporta para CSV.",
+      labParticipant: "Código Participante",
+      labSleep: "Horas de Sono",
+      labCaffeine: "Cafeína (últ. 4h)",
+      optNo: "Não",
+      optYes: "Sim",
+      labKssPre: "Sonolência Pré (KSS 1-9)",
+      labCondition: "Condição de Estímulo (Var. Independente)",
+      condControl: "Controlo (Sem estímulo prévio)",
+      condVib: "Estímulo Vibratório (Isolado)",
+      condSound: "Estímulo Sonoro (Isolado)",
+      condVisual: "Estímulo Visual (Isolado)",
+      condAll: "Todos em Conjunto (Vibração + Som + Visual)",
+      labTestType: "Tipo de Teste",
+      modePvt: "PVT Simples (Velocidade)",
+      modeGoNoGo: "Go / No-Go (Velocidade + Precisão)",
+      labTrials: "N.º de Ensaios",
+      btnStartLab: "Iniciar Sessão Experimental",
+      btnStopLab: "Cancelar Sessão",
+      arenaTitle: "Área de Teste de Atenção e Tempo de Reação",
+      arenaReadySub: "Seleciona a condição à esquerda e inicia a sessão.",
+      arenaIdle: "PRONTO",
+      arenaIdleDesc: "Quando aparecer o sinal verde «TOCA AGORA!», clica ou toca o mais depressa possível. Em Go/No-Go, não toques no sinal vermelho.",
+      arenaWait: "AGUARDA...",
+      arenaWaitSub: "Mantém a atenção — não cliques antes do sinal.",
+      arenaGo: "TOCA AGORA!",
+      arenaNoGo: "NÃO TOQUES!",
+      arenaEarly: "DEMASIADO CEDO!",
+      arenaEarlySub: "Antecipação registada — aguarda pelo sinal verde.",
+      arenaDone: "SESSÃO CONCLUÍDA",
+      labKssPostPrompt: "Qual o teu nível de sonolência APÓS o estímulo (KSS 1-9)?",
+      btnSaveSession: "Guardar Sessão",
+      labResultsTitle: "Comparação por Estímulo",
+      labResultsSub: "Exporta o CSV para gerar gráficos automáticos com scripts/analyze_results.py.",
+      btnExportCsv: "Exportar CSV",
+      thPart: "Part.",
+      thCond: "Estímulo",
+      thMeanRt: "TR Médio",
+      thAccuracy: "Precisão",
+      thKss: "KSS (Pré→Pós)",
+      emptyLab: "Ainda sem sessões registadas.",
+      histTotal: "Alertas Totais",
+      histAvgRt: "Tempo Resposta",
+      histFalsePos: "Falsos Alarmes",
+      histThreshold: "Limiar Adaptado",
+      histTableTitle: "Registo de Episódios e Desafios Táteis",
+      histTableSub: "Cada alerta guarda hora, pico de risco, nível de escalonamento e tempo no desafio tátil.",
+      btnClear: "Limpar",
+      thTime: "Hora",
+      thPeak: "Pico Risco",
+      thLevel: "Nível",
+      thStimuli: "Estímulos",
+      thChallengeRt: "Desafio Tátil",
+      thOutcome: "Resultado",
+      emptyHistory: "Nenhum episódio registado até ao momento.",
+      setStimTitle: "Personalização de Estímulos Sensoriais",
+      setStimSub: "Ativa modalidades isoladamente ou em conjunto e testa no Amazfit GTR 2 / telemóvel.",
+      setVib: "Estímulo Vibratório",
+      setVibHelp: "Vibração tátil no pulso (GTR 2) e telemóvel",
+      setSound: "Estímulo Sonoro",
+      setSoundHelp: "Sinal acústico (altifalante Bluetooth / telemóvel)",
+      setVisual: "Estímulo Visual",
+      setVisualHelp: "Notificação no ecrã AMOLED + alerta luminoso",
+      setIntensity: "Intensidade dos Estímulos",
+      setIntensityHelp: "Ajusta força da vibração, volume e contraste",
+      intLow: "Suave",
+      intMed: "Média",
+      intHigh: "Forte",
+      btnTestVib: "Testar Vibração",
+      btnTestSound: "Testar Som",
+      btnTestVisual: "Testar Visual",
+      btnTestAll: "Testar Todos",
+      esc1Desc: "Vibração rítmica inicial + alerta visual âmbar no ecrã.",
+      esc2Desc: "Vibração forte pulsada + ecrã vermelho + notificação urgente ao GTR 2.",
+      esc3Desc: "Máxima intensidade (vibração + visual + som). Sem modo silencioso por segurança.",
+      emergTitle: "Contacto de Emergência",
+      emergSub: "Acionado automaticamente se um alerta Nível 3 ficar sem resposta após 35 segundos (ou por SOS).",
+      emergName: "Nome do Contacto",
+      emergPhone: "Número de Telefone",
+      emergMsg: "Mensagem de Alerta",
+      emergSafeMode: "Modo Simulação Segura (Apresentação)",
+      emergSafeModeHelp: "Mostra o envio simulado sem fazer chamadas/SMS reais na aula",
+      btnSaveContact: "Guardar Contacto",
+      sysTitle: "Dispositivo, Atualizações e Equipa",
+      gtr2Note: "O Amazfit GTR 2 usa sistema proprietário fechado (sem loja de apps nativa). A NarcoSense funciona em arquitetura híbrida: recebe dados BLE do relógio (e sensores do telemóvel) e envia alertas vibratórios, visuais e sonoros diretamente para o pulso.",
+      btnCheckUpdate: "Verificar Atualizações",
+      btnAboutTeam: "Equipa & Aviso Legal",
+      navMonitor: "Monitor",
+      navLab: "Testes",
+      navHistory: "Histórico",
+      navSettings: "Definições",
+      alertOverlayTitle: "Sinais de Sonolência Detetados!",
+      alertOverlayInstr: "Completa o desafio tátil por ordem (1 → 2 → 3) para confirmar que estás alerta.",
+      btnFalseAlarm: "Falso Alarme (Estava a estudar)",
+      btnAlertSosNow: "Contactar Emergência Agora",
+      modalDiscTitle: "Aviso Experimental — NarcoSense",
+      modalDiscBody1: "A NarcoSense é um protótipo académico experimental desenvolvido por Beatriz David (n.º 2), Carolina Martins (n.º 3), Diana Fernandes (n.º 7) e Nicole Oliveiros (n.º 17), orientado pela Prof.ª Ana Huisman.",
+      modalDiscBody2: "Esta aplicação NÃO é um dispositivo médico certificado, não prevê nem impede clinicamente ataques de narcolepsia ou cataplexia e não substitui exames médicos (como a polissonografia) nem acompanhamento especializado.",
+      btnAcceptDisc: "Compreendo — Continuar para a NarcoSense",
+      lvl1Tag: "NÍVEL 1 · AVISO INICIAL",
+      lvl2Tag: "NÍVEL 2 · ALERTA MODERADO",
+      lvl3Tag: "NÍVEL 3 · ALERTA CRÍTICO",
+      outcomeAwake: "Acordado (Desafio OK)",
+      outcomeFalse: "Falso Alarme (+Calibrado)",
+      outcomeEmergency: "Emergência Acionada",
+      toastSaved: "Guardado com sucesso!",
+      toastCalDone: "Linha de base calibrada com sucesso!",
+      toastNoCsv: "Sem dados para exportar ainda."
+    },
+    en: {
+      appSubtitle: "Experimental Support · Amazfit GTR 2",
+      statusDemo: "Demo Mode",
+      statusBle: "GTR 2 Connected",
+      statusNative: "Android 24h",
+      disclaimerShortTitle: "Experimental Prototype (12th Grade Biology):",
+      disclaimerShortBody: "Not a certified medical device and does not replace clinical diagnosis or treatment.",
+      btnDetails: "Details",
+      stateAlert: "ALERT",
+      stateWatch: "REDUCED FOCUS",
+      stateRisk: "DROWSINESS RISK",
+      stateCritical: "ACTIVE ALERT",
+      riskIndexLabel: "Drowsiness Risk",
+      lblMovShort: "MOV",
+      watchCaptionDemo: "Amazfit GTR 2 (1.39\" AMOLED) · Simulator + Bluetooth BLE Bridge",
+      watchCaptionBle: "Connected via Bluetooth BLE to Amazfit GTR 2 (Live HR)",
+      btnStartMonitor: "Start 24h",
+      btnStopMonitor: "Pause",
+      btnConnectWatch: "Pair GTR 2 (BLE)",
+      btnCalibrate: "Calibrate Base",
+      btnCalibrating: "Calibrating...",
+      btnTestAlert: "Test Alert",
+      btnManualSos: "Trigger Emergency Contact (SOS)",
+      telemetryTitle: "Real-Time Physiological Telemetry",
+      badgeReady: "Ready",
+      badgeActive: "Running",
+      badgeCalibrating: "Calibrating",
+      metricHr: "Heart Rate",
+      metricHrv: "HRV (RMSSD)",
+      hrvAutonomic: "ANS Balance",
+      hrvParaShift: "Parasympathetic Shift",
+      metricMov: "Movement",
+      metricRisk: "Risk Index",
+      riskLow: "Normal",
+      riskMed: "Caution",
+      riskHigh: "High",
+      legHr: "Heart Rate (BPM)",
+      legMov: "Movement (%)",
+      legRisk: "Drowsiness Risk (%)",
+      antiFpTitle: "Anti-False-Positive Guard:",
+      antiFpDefault: "Stillness alone (e.g., sitting quietly while studying) will NOT trigger a critical alert — physiological confirmation (HR drop / HRV shift) + time persistence are required.",
+      antiFpQuietStudy: "Immobility detected without meaningful HR drop — classified as calm awake studying (false positive prevented).",
+      antiFpBuilding: "Physiological shift (HR/HRV) + sustained immobility accumulating. Confirming time window...",
+      antiFpTriggered: "Multi-sensor criteria confirmed! Progressive alert dispatched to wrist and screen.",
+      demoTitle: "Classroom Presentation Demo Mode",
+      demoSubtitle: "Simulate live physiological scenarios during your presentation or adjust sensors manually.",
+      btnPhoneMotion: "Use Real Accelerometer",
+      btnPhoneMotionOn: "Real Accelerometer: ON",
+      scenAwake: "Awake",
+      scenAwakeDesc: "Normal HR + activity",
+      scenStudy: "Quiet Study",
+      scenStudyDesc: "Still but alert (0 FP)",
+      scenDrowsy: "Drowsiness",
+      scenDrowsyDesc: "Gradual HR drop + still",
+      scenAttack: "Critical Alert",
+      scenAttackDesc: "Fast trigger + escalation",
+      sliderHr: "Heart Rate",
+      sliderHrv: "HRV (RMSSD)",
+      sliderMov: "Movement",
+      labConfigTitle: "Experimental Stimulus Protocol",
+      labConfigDesc: "Test sensory stimuli individually and combined (PVT / Go-No-Go + Karolinska Scale) and export CSV.",
+      labParticipant: "Participant ID",
+      labSleep: "Sleep Hours",
+      labCaffeine: "Caffeine (last 4h)",
+      optNo: "No",
+      optYes: "Yes",
+      labKssPre: "Pre-Test Sleepiness (KSS 1-9)",
+      labCondition: "Stimulus Condition (Independent Var.)",
+      condControl: "Control (No prior stimulus)",
+      condVib: "Vibration Stimulus (Isolated)",
+      condSound: "Audio Stimulus (Isolated)",
+      condVisual: "Visual Stimulus (Isolated)",
+      condAll: "All Combined (Vibration + Sound + Visual)",
+      labTestType: "Test Type",
+      modePvt: "Simple PVT (Speed)",
+      modeGoNoGo: "Go / No-Go (Speed + Accuracy)",
+      labTrials: "Number of Trials",
+      btnStartLab: "Start Experimental Session",
+      btnStopLab: "Cancel Session",
+      arenaTitle: "Attention & Reaction Time Arena",
+      arenaReadySub: "Select the condition on the left and start the session.",
+      arenaIdle: "READY",
+      arenaIdleDesc: "When the green «TAP NOW!» signal appears, tap as fast as possible. In Go/No-Go, ignore red signals.",
+      arenaWait: "WAIT...",
+      arenaWaitSub: "Stay focused — do not tap before the signal.",
+      arenaGo: "TAP NOW!",
+      arenaNoGo: "DO NOT TAP!",
+      arenaEarly: "TOO EARLY!",
+      arenaEarlySub: "False start recorded — wait for green.",
+      arenaDone: "SESSION COMPLETE",
+      labKssPostPrompt: "How sleepy do you feel AFTER the stimulus (KSS 1-9)?",
+      btnSaveSession: "Save Session",
+      labResultsTitle: "Comparison by Stimulus",
+      labResultsSub: "Export CSV to generate publication-ready charts with scripts/analyze_results.py.",
+      btnExportCsv: "Export CSV",
+      thPart: "ID",
+      thCond: "Stimulus",
+      thMeanRt: "Mean RT",
+      thAccuracy: "Accuracy",
+      thKss: "KSS (Pre→Post)",
+      emptyLab: "No sessions recorded yet.",
+      histTotal: "Total Alerts",
+      histAvgRt: "Avg Response",
+      histFalsePos: "False Alarms",
+      histThreshold: "Adapted Threshold",
+      histTableTitle: "Episode & Tactile Challenge Log",
+      histTableSub: "Each alert logs timestamp, peak risk, escalation level, and tactile challenge reaction time.",
+      btnClear: "Clear",
+      thTime: "Time",
+      thPeak: "Peak Risk",
+      thLevel: "Level",
+      thStimuli: "Stimuli",
+      thChallengeRt: "Tactile Challenge",
+      thOutcome: "Outcome",
+      emptyHistory: "No episodes logged yet.",
+      setStimTitle: "Sensory Stimulus Customization",
+      setStimSub: "Toggle modalities individually or all together and test on Amazfit GTR 2 / phone.",
+      setVib: "Vibratory Stimulus",
+      setVibHelp: "Tactile wrist vibration (GTR 2) & phone motor",
+      setSound: "Auditory Stimulus",
+      setSoundHelp: "Acoustic alarm (Bluetooth watch speaker / phone)",
+      setVisual: "Visual Stimulus",
+      setVisualHelp: "AMOLED screen notification + visual alert",
+      setIntensity: "Stimulus Intensity",
+      setIntensityHelp: "Adjust vibration strength, audio volume & contrast",
+      intLow: "Gentle",
+      intMed: "Medium",
+      intHigh: "Strong",
+      btnTestVib: "Test Vibration",
+      btnTestSound: "Test Sound",
+      btnTestVisual: "Test Visual",
+      btnTestAll: "Test All",
+      esc1Desc: "Initial rhythmic vibration + amber screen alert.",
+      esc2Desc: "Strong pulsed vibration + red screen + urgent GTR 2 push.",
+      esc3Desc: "Maximum intensity (vibration + visual + audio). No silent mode for safety.",
+      emergTitle: "Emergency Contact",
+      emergSub: "Triggered automatically if a Level 3 alert goes unanswered for 35 seconds (or via SOS).",
+      emergName: "Contact Name",
+      emergPhone: "Phone Number",
+      emergMsg: "Alert Message",
+      emergSafeMode: "Safe Demo Mode (Presentation)",
+      emergSafeModeHelp: "Shows simulated dispatch without placing real calls/SMS in class",
+      btnSaveContact: "Save Contact",
+      sysTitle: "Device, Updates & Team",
+      gtr2Note: "Amazfit GTR 2 runs a closed proprietary RTOS (no third-party watch app store). NarcoSense uses a hybrid architecture: it reads BLE sensor data from the watch/phone and pushes vibratory, visual, and audio alerts directly to your wrist.",
+      btnCheckUpdate: "Check for Updates",
+      btnAboutTeam: "Team & Medical Notice",
+      navMonitor: "Monitor",
+      navLab: "Lab Tests",
+      navHistory: "History",
+      navSettings: "Settings",
+      alertOverlayTitle: "Drowsiness Signs Detected!",
+      alertOverlayInstr: "Complete the tactile challenge in order (1 → 2 → 3) to confirm you are alert.",
+      btnFalseAlarm: "False Alarm (I was studying)",
+      btnAlertSosNow: "Contact Emergency Now",
+      modalDiscTitle: "Experimental Notice — NarcoSense",
+      modalDiscBody1: "NarcoSense is an experimental 12th-grade Biology prototype created by Beatriz David (#2), Carolina Martins (#3), Diana Fernandes (#7), and Nicole Oliveiros (#17), advised by Prof. Ana Huisman.",
+      modalDiscBody2: "This app is NOT a certified medical device, does not clinically predict or prevent narcolepsy or cataplexy attacks, and does not replace medical diagnostics (such as polysomnography) or clinical care.",
+      btnAcceptDisc: "I Understand — Continue to NarcoSense",
+      lvl1Tag: "LEVEL 1 · INITIAL WARNING",
+      lvl2Tag: "LEVEL 2 · MODERATE ALERT",
+      lvl3Tag: "LEVEL 3 · CRITICAL ALERT",
+      outcomeAwake: "Awake (Challenge OK)",
+      outcomeFalse: "False Alarm (+Calibrated)",
+      outcomeEmergency: "Emergency Triggered",
+      toastSaved: "Saved successfully!",
+      toastCalDone: "Personal baseline calibrated!",
+      toastNoCsv: "No data to export yet."
+    }
+  };
+
+  let currentLang = localStorage.getItem("narcosense_lang") || "pt";
+
+  function t(key) {
+    return (dict[currentLang] && dict[currentLang][key]) || dict.pt[key] || key;
+  }
+
+  function setLang(lang) {
+    if (!dict[lang]) return;
+    currentLang = lang;
+    localStorage.setItem("narcosense_lang", lang);
+    document.documentElement.lang = lang === "pt" ? "pt-PT" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[lang][key]) {
+        el.textContent = dict[lang][key];
+      }
+    });
+    document.getElementById("btn-lang-pt")?.classList.toggle("active", lang === "pt");
+    document.getElementById("btn-lang-en")?.classList.toggle("active", lang === "en");
+  }
+
+  function getLang() {
+    return currentLang;
+  }
+
+  return { t, setLang, getLang };
+})();
+
+</script>
+  <script>
+/**
+ * NarcoSense — Algoritmo Multi-Sensor de Deteção de Sinais Associados à Sonolência
+ * -------------------------------------------------------------------------------
+ * Explicação científica (fácil de apresentar em Biologia 12.º ano):
+ * 1. Calibração de Linha de Base Individual: cada pessoa tem uma frequência cardíaca
+ *    (FC) e variabilidade (VFC/RMSSD) próprias. Por isso, comparamos os valores
+ *    atuais com a média basal do próprio utilizador, evitando limiares rígidos.
+ * 2. Fusão Multi-Sensor (Índice de Risco 0–100%):
+ *    - Descida sustentada da FC face à linha de base (até 42 pontos): na transição
+ *      para a sonolência aumenta o tónus parassimpático e a FC tende a descer.
+ *    - Alteração da VFC / RMSSD (até 23 pontos): desvios significativos da variabilidade
+ *      autonómica face ao basal em vigília.
+ *    - Imobilidade prolongada (até 35 pontos): redução contínua de movimento no acelerómetro.
+ * 3. Proteção Anti-Falso Positivo (ex.: estar sentado quieto a estudar):
+ *    - Se existir APENAS imobilidade sem descida fisiológica relevante da FC (< 6%),
+ *      o índice fica limitado a um teto seguro (48%), nunca disparando alerta crítico!
+ *    - Só quando há confirmação combinada (fisiologia + imobilidade) mantida durante
+ *      vários segundos (janela de persistência) é que o alerta é ativado.
+ *    - Se o utilizador marcar «Falso Alarme», o limiar adapta-se automaticamente (+3%).
+ */
+window.NarcoEngine = (function () {
+  const STORAGE_KEY = "narcosense_engine_state_v1";
+
+  const defaultState = {
+    baselineHr: 74,
+    baselineHrv: 46,
+    alertThreshold: 65,
+    falseAlarmsCount: 0,
+    calibratedAt: null
+  };
+
+  let state = loadState();
+  let immobileSeconds = 0;
+  let highRiskStreakSec = 0;
+  let smoothedRisk = 14;
+  let isCalibrating = false;
+  let calSamples = [];
+  let calRemainingSec = 0;
+
+  // Rolling telemetry history (last 60 seconds)
+  const history = [];
+  const MAX_HISTORY = 60;
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved ? { ...defaultState, ...saved } : { ...defaultState };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function startCalibration(durationSec = 10) {
+    isCalibrating = true;
+    calSamples = [];
+    calRemainingSec = durationSec;
+  }
+
+  function recordFalseAlarm() {
+    state.falseAlarmsCount += 1;
+    // Adaptive learning: slightly raise threshold (capped at 82%) to reduce future false positives
+    state.alertThreshold = Math.min(82, state.alertThreshold + 3);
+    highRiskStreakSec = 0;
+    smoothedRisk = Math.min(smoothedRisk, 40);
+    saveState();
+    return state;
+  }
+
+  function resetStreak() {
+    highRiskStreakSec = 0;
+    immobileSeconds = 0;
+    smoothedRisk = 20;
+  }
+
+  /**
+   * Process one 1-second sensor sample: { hr, hrv, movement }
+   */
+  function processSample(sample) {
+    const hr = Math.max(40, Math.min(180, Number(sample.hr) || 74));
+    const hrv = Math.max(10, Math.min(140, Number(sample.hrv) || 46));
+    const movement = Math.max(0, Math.min(100, Number(sample.movement) || 0));
+
+    // Handle active calibration window
+    let calibrationFinished = false;
+    if (isCalibrating) {
+      calSamples.push({ hr, hrv });
+      calRemainingSec = Math.max(0, calRemainingSec - 1);
+      if (calRemainingSec === 0 && calSamples.length > 0) {
+        const avgHr = calSamples.reduce((s, x) => s + x.hr, 0) / calSamples.length;
+        const avgHrv = calSamples.reduce((s, x) => s + x.hrv, 0) / calSamples.length;
+        state.baselineHr = Math.round(avgHr);
+        state.baselineHrv = Math.round(avgHrv);
+        state.calibratedAt = new Date().toISOString();
+        isCalibrating = false;
+        calibrationFinished = true;
+        saveState();
+      }
+    }
+
+    // 1. Track sustained immobility (movement < 18%)
+    if (movement < 18) {
+      immobileSeconds += 1;
+    } else if (movement > 35) {
+      immobileSeconds = Math.max(0, immobileSeconds - 3);
+    } else {
+      immobileSeconds = Math.max(0, immobileSeconds - 1);
+    }
+
+    // 2. Heart rate drop relative to personal awake baseline
+    const hrDeltaPct = ((hr - state.baselineHr) / state.baselineHr) * 100; // negative when HR drops
+    const hrDropPct = Math.max(0, -hrDeltaPct);
+    const hrScore = Math.min(42, (hrDropPct / 18) * 42);
+
+    // 3. HRV parasympathetic shift (increase in RMSSD/relaxation relative to baseline)
+    const hrvDeltaPct = ((hrv - state.baselineHrv) / Math.max(20, state.baselineHrv)) * 100;
+    const hrvShift = Math.max(0, hrvDeltaPct);
+    const hrvScore = Math.min(23, (hrvShift / 45) * 23);
+
+    // 4. Immobility score (builds up progressively over 12 seconds in demo/live responsiveness)
+    const movLowFactor = Math.max(0, (25 - movement) / 25);
+    const timeFactor = Math.min(1, immobileSeconds / 12);
+    const movScore = movLowFactor * (14 + 21 * timeFactor); // max 35 pts
+
+    let rawRisk = hrScore + hrvScore + movScore;
+
+    // 5. ANTI-FALSE-POSITIVE GUARD:
+    // If person is very still (e.g., sitting quietly studying in class) WITHOUT meaningful HR drop (< 6%)
+    // and WITHOUT parasympathetic HRV shift (< 18%), cap risk safely below alert threshold!
+    let decisionCode = "normal";
+    const physioConfirmed = hrDropPct >= 6 || (hrDropPct >= 4 && hrvShift >= 18);
+
+    if (movement < 18 && !physioConfirmed) {
+      rawRisk = Math.min(rawRisk, 46);
+      decisionCode = "quiet_study_guard";
+    }
+
+    // Exponential smoothing to ignore single-second sensor noise
+    smoothedRisk = smoothedRisk * 0.62 + rawRisk * 0.38;
+    const risk = Math.round(Math.max(0, Math.min(100, smoothedRisk)));
+
+    // 6. Persistence confirmation (needs 4 consecutive seconds above threshold to trigger alert)
+    let shouldTriggerAlert = false;
+    if (risk >= state.alertThreshold && physioConfirmed && !isCalibrating) {
+      highRiskStreakSec += 1;
+      decisionCode = highRiskStreakSec >= 4 ? "triggered" : "building";
+      if (highRiskStreakSec >= 4) {
+        shouldTriggerAlert = true;
+      }
+    } else {
+      highRiskStreakSec = Math.max(0, highRiskStreakSec - 1);
+    }
+
+    // Store point in rolling chart buffer
+    const point = {
+      t: Date.now(),
+      hr: Math.round(hr),
+      hrv: Math.round(hrv),
+      movement: Math.round(movement),
+      risk
+    };
+    history.push(point);
+    if (history.length > MAX_HISTORY) history.shift();
+
+    return {
+      ...point,
+      hrDeltaPct: Math.round(hrDeltaPct * 10) / 10,
+      immobileSeconds,
+      highRiskStreakSec,
+      decisionCode,
+      physioConfirmed,
+      shouldTriggerAlert,
+      isCalibrating,
+      calRemainingSec,
+      calibrationFinished,
+      baselineHr: state.baselineHr,
+      baselineHrv: state.baselineHrv,
+      alertThreshold: state.alertThreshold
+    };
+  }
+
+  return {
+    processSample,
+    startCalibration,
+    recordFalseAlarm,
+    resetStreak,
+    getState: () => ({ ...state }),
+    getHistory: () => history.slice(),
+    isCalibrating: () => isCalibrating
+  };
+})();
+
+</script>
+  <script>
+/**
+ * NarcoSense — Hub Unificado de Sensores (Amazfit GTR 2 BLE + Android Nativo + Simulador)
+ * ---------------------------------------------------------------------------------------
+ * Fontes suportadas por ordem de prioridade:
+ * 1. Ponte Android Nativa (window.NarcoAndroid): quando instalada como APK no Android,
+ *    lê Bluetooth BLE real (Heart Rate Service 0x180D) do Amazfit GTR 2 e acelerómetro nativo.
+ * 2. Web Bluetooth API (Chrome Android / Windows): liga diretamente a qualquer dispositivo
+ *    BLE com Heart Rate Service (0x180D), incluindo Amazfit GTR 2 com "Partilha de FC" ativa.
+ * 3. Acelerómetro real do telemóvel (DeviceMotion API) opcional.
+ * 4. Modo Demonstração / Simulador Fisiológico para a apresentação em sala de aula.
+ */
+window.NarcoSensors = (function () {
+  const HR_SERVICE_UUID = 0x180d;
+  const HR_MEASUREMENT_UUID = 0x2a37;
+
+  let mode = "demo"; // "demo" | "ble" | "native_ble"
+  let activeScenario = "awake"; // "awake" | "study" | "drowsy" | "attack" | "manual"
+  let usePhoneMotion = false;
+  let livePhoneMovement = null;
+
+  let currentSample = { hr: 74, hrv: 48, movement: 62 };
+  let bleDevice = null;
+  let rrBuffer = [];
+  let onStatusChange = () => {};
+
+  const scenarios = {
+    awake:  { hr: 76, hrv: 44, movement: 64 },
+    study:  { hr: 73, hrv: 47, movement: 6 },   // Imóvel mas FC normal -> Anti-Falso Positivo!
+    drowsy: { hr: 59, hrv: 68, movement: 5 },   // Queda gradual de FC + predomínio parassimpático + imobilidade
+    attack: { hr: 52, hrv: 82, movement: 1 }    // Crise acentuada -> disparo rápido
+  };
+
+  function hasNativeAndroid() {
+    return typeof window.NarcoAndroid !== "undefined" && window.NarcoAndroid !== null;
+  }
+
+  // Called by Kotlin Android bridge when a real BLE Heart Rate / RR packet arrives
+  window.onNativeBleHeartRate = function (bpm, rrMs) {
+    mode = "native_ble";
+    currentSample.hr = bpm;
+    if (rrMs && rrMs > 300 && rrMs < 1800) {
+      updateRmssdFromRR(rrMs);
+    }
+    onStatusChange("ble", "Amazfit GTR 2 (Android BLE)");
+  };
+
+  // Called by Kotlin Android bridge with real movement intensity (0-100)
+  window.onNativeMovement = function (movPct) {
+    livePhoneMovement = Math.max(0, Math.min(100, Math.round(movPct)));
+  };
+
+  window.onNativeBleStatus = function (connected, deviceName) {
+    if (connected) {
+      mode = "native_ble";
+      onStatusChange("ble", deviceName || "Amazfit GTR 2");
+    } else {
+      mode = "demo";
+      onStatusChange("demo", "Modo Demo");
+    }
+  };
+
+  function updateRmssdFromRR(rrMs) {
+    rrBuffer.push(rrMs);
+    if (rrBuffer.length > 15) rrBuffer.shift();
+    if (rrBuffer.length >= 3) {
+      let sumSq = 0;
+      for (let i = 1; i < rrBuffer.length; i++) {
+        const diff = rrBuffer[i] - rrBuffer[i - 1];
+        sumSq += diff * diff;
+      }
+      const rmssd = Math.sqrt(sumSq / (rrBuffer.length - 1));
+      currentSample.hrv = Math.round(Math.max(15, Math.min(130, rmssd)));
+    }
+  }
+
+  /**
+   * Parse Bluetooth GATT Heart Rate Measurement characteristic (0x2A37)
+   * Standard SIG specification: Byte 0 flags (bit 0: 16-bit HR, bit 4: RR intervals present)
+   */
+  function parseHeartRateValue(dataView) {
+    const flags = dataView.getUint8(0);
+    const is16Bit = (flags & 0x01) !== 0;
+    const hasEnergy = (flags & 0x08) !== 0;
+    const hasRR = (flags & 0x10) !== 0;
+
+    let offset = 1;
+    let bpm;
+    if (is16Bit) {
+      bpm = dataView.getUint16(offset, true);
+      offset += 2;
+    } else {
+      bpm = dataView.getUint8(offset);
+      offset += 1;
+    }
+    if (hasEnergy) offset += 2;
+
+    if (hasRR) {
+      while (offset + 1 < dataView.byteLength) {
+        const rawRR = dataView.getUint16(offset, true);
+        // Resolution is 1/1024 seconds -> convert to milliseconds
+        const rrMs = (rawRR / 1024) * 1000;
+        updateRmssdFromRR(rrMs);
+        offset += 2;
+      }
+    } else {
+      // Proxy estimation when watch doesn't expose raw RR intervals over standard BLE
+      const impliedRR = 60000 / Math.max(40, bpm);
+      updateRmssdFromRR(impliedRR);
+    }
+    return bpm;
+  }
+
+  async function connectBleWatch() {
+    // Path A: Native Android APK Bluetooth Bridge
+    if (hasNativeAndroid() && typeof window.NarcoAndroid.connectBleWatch === "function") {
+      window.NarcoAndroid.connectBleWatch();
+      return { ok: true, via: "android_native" };
+    }
+
+    // Path B: Web Bluetooth API (Chrome on Android or Windows)
+    if (!navigator.bluetooth) {
+      return {
+        ok: false,
+        error: "Web Bluetooth não disponível neste navegador (usa Chrome no Android/Windows ou a app APK Android)."
+      };
+    }
+
+    try {
+      bleDevice = await navigator.bluetooth.requestDevice({
+        filters: [
+          { services: [HR_SERVICE_UUID] },
+          { namePrefix: "Amazfit" },
+          { namePrefix: "GTR" },
+          { namePrefix: "Mi" }
+        ],
+        optionalServices: [HR_SERVICE_UUID]
+      });
+
+      bleDevice.addEventListener("gattserverdisconnected", () => {
+        mode = "demo";
+        onStatusChange("demo", "Desligado");
+      });
+
+      const server = await bleDevice.gatt.connect();
+      const service = await server.getPrimaryService(HR_SERVICE_UUID);
+      const char = await service.getCharacteristic(HR_MEASUREMENT_UUID);
+
+      await char.startNotifications();
+      char.addEventListener("characteristicvaluechanged", (e) => {
+        const bpm = parseHeartRateValue(e.target.value);
+        currentSample.hr = bpm;
+      });
+
+      mode = "ble";
+      onStatusChange("ble", bleDevice.name || "Amazfit GTR 2");
+      return { ok: true, via: "web_bluetooth", name: bleDevice.name || "Smartwatch BLE" };
+    } catch (err) {
+      return { ok: false, error: err.message || "Ligação cancelada." };
+    }
+  }
+
+  async function togglePhoneAccelerometer() {
+    if (usePhoneMotion) {
+      usePhoneMotion = false;
+      livePhoneMovement = null;
+      return false;
+    }
+
+    // iOS 13+ requires explicit permission on user gesture
+    if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+      try {
+        const perm = await DeviceMotionEvent.requestPermission();
+        if (perm !== "granted") return false;
+      } catch {
+        return false;
+      }
+    }
+
+    usePhoneMotion = true;
+    window.addEventListener("devicemotion", handleDeviceMotion);
+    return true;
+  }
+
+  function handleDeviceMotion(event) {
+    if (!usePhoneMotion) return;
+    const acc = event.accelerationIncludingGravity || event.acceleration;
+    if (!acc) return;
+    const mag = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
+    // Subtract Earth gravity (~9.81 m/s^2) and scale motion delta to 0-100%
+    const dynamicAcc = Math.abs(mag - 9.81);
+    const pct = Math.min(100, Math.round(dynamicAcc * 28));
+    livePhoneMovement = livePhoneMovement === null ? pct : Math.round(livePhoneMovement * 0.6 + pct * 0.4);
+  }
+
+  function setScenario(name) {
+    if (!scenarios[name]) return;
+    activeScenario = name;
+    mode = mode === "demo" ? "demo" : mode;
+  }
+
+  function setManualValues(partial) {
+    activeScenario = "manual";
+    currentSample = { ...currentSample, ...partial };
+  }
+
+  /**
+   * Called every 1 second by app loop to retrieve the freshest sensor reading.
+   */
+  function nextSample() {
+    if (mode === "demo" && activeScenario !== "manual") {
+      const target = scenarios[activeScenario];
+      // Smooth physiological drift + small realistic jitter
+      const jitter = (amp) => (Math.random() - 0.5) * amp;
+      const rate = activeScenario === "attack" ? 0.35 : 0.22;
+      currentSample.hr += (target.hr - currentSample.hr) * rate + jitter(1.6);
+      currentSample.hrv += (target.hrv - currentSample.hrv) * rate + jitter(2.2);
+      currentSample.movement += (target.movement - currentSample.movement) * rate + jitter(3.0);
+    }
+
+    const mov = (usePhoneMotion || mode === "native_ble") && livePhoneMovement !== null
+      ? livePhoneMovement
+      : currentSample.movement;
+
+    return {
+      hr: Math.round(Math.max(44, Math.min(130, currentSample.hr))),
+      hrv: Math.round(Math.max(15, Math.min(120, currentSample.hrv))),
+      movement: Math.round(Math.max(0, Math.min(100, mov))),
+      source: mode
+    };
+  }
+
+  return {
+    connectBleWatch,
+    togglePhoneAccelerometer,
+    setScenario,
+    setManualValues,
+    nextSample,
+    hasNativeAndroid,
+    getMode: () => mode,
+    getScenario: () => activeScenario,
+    onStatus: (cb) => { onStatusChange = cb; }
+  };
+})();
+
+</script>
+  <script>
+/**
+ * NarcoSense — Sistema de Estímulos Sensoriais, Escalonamento Progressivo,
+ * Desafio Tátil (1 -> 2 -> 3) e Contacto de Emergência
+ * -------------------------------------------------------------------------
+ * - Nível 1 (0–10s): Vibração rítmica + alerta visual âmbar (ou estímulo escolhido)
+ * - Nível 2 (10–20s): Vibração forte pulsada + ecrã vermelho + notificação urgente ao GTR 2
+ * - Nível 3 (>20s): Máxima intensidade (vibração + visual intermitente + som audível)
+ * - Emergência (>35s sem resposta): contagem decrescente e contacto de confiança
+ * Nota de segurança da equipa: sem modo silencioso em sala de aula.
+ */
+window.NarcoAlerts = (function () {
+  const SETTINGS_KEY = "narcosense_settings_v1";
+  const HISTORY_KEY = "narcosense_alert_history_v1";
+
+  const defaultSettings = {
+    vib: true,
+    sound: true,
+    visual: true,
+    intensity: "medium", // "low" | "medium" | "high"
+    emergName: "Contacto de Confiança",
+    emergPhone: "+351900000000",
+    emergMsg: "Alerta NarcoSense: possível episódio de sonolência sem resposta há mais de 35s. Por favor verifica se estou bem.",
+    emergSafeMode: true
+  };
+
+  let settings = loadSettings();
+  let alertHistory = loadHistory();
+
+  let audioCtx = null;
+  let activeAlert = null;
+  let alertLoopTimer = null;
+  let strobeTimer = null;
+  let onAlertResolved = () => {};
+
+  function loadSettings() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+      return s ? { ...defaultSettings, ...s } : { ...defaultSettings };
+    } catch {
+      return { ...defaultSettings };
+    }
+  }
+
+  function saveSettings(partial) {
+    settings = { ...settings, ...partial };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    return settings;
+  }
+
+  function loadHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function persistHistory() {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(alertHistory.slice(0, 200)));
+  }
+
+  function clearHistory() {
+    alertHistory = [];
+    persistHistory();
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function intensityGain() {
+    if (settings.intensity === "low") return 0.28;
+    if (settings.intensity === "high") return 0.9;
+    return 0.58;
+  }
+
+  function playTone(freq = 880, durationMs = 260, pulses = 2) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const gainVal = intensityGain();
+    const now = ctx.currentTime;
+    for (let i = 0; i < pulses; i++) {
+      const start = now + i * ((durationMs + 110) / 1000);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = pulses >= 3 ? "sawtooth" : "triangle";
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + durationMs / 1000);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + durationMs / 1000 + 0.02);
+    }
+  }
+
+  function triggerVibration(level = 1) {
+    const mult = settings.intensity === "high" ? 1.35 : settings.intensity === "low" ? 0.7 : 1.0;
+    const base =
+      level === 1 ? [180, 120, 180] :
+      level === 2 ? [300, 100, 300, 100, 300] :
+      [450, 90, 450, 90, 450, 90, 450];
+    const pattern = base.map((ms) => Math.round(ms * mult));
+
+    if (navigator.vibrate) {
+      navigator.vibrate(pattern);
+    }
+    if (window.NarcoAndroid && typeof window.NarcoAndroid.triggerWatchAlert === "function") {
+      window.NarcoAndroid.triggerWatchAlert(level, settings.vib, settings.sound, settings.visual);
+    }
+  }
+
+  function flashVisualQuick() {
+    const el = document.body;
+    const prev = el.style.boxShadow;
+    el.style.boxShadow = "inset 0 0 0 8px #0ea5b7";
+    setTimeout(() => { el.style.boxShadow = prev; }, 450);
+  }
+
+  /**
+   * Single-shot sensory cue (used in Settings tester & Experimental Reaction Lab)
+   */
+  function fireStimulusCue(mode) {
+    if (mode === "controlo") return;
+    if (mode === "vibracao" || mode === "todos") {
+      triggerVibration(2);
+    }
+    if (mode === "som" || mode === "todos") {
+      playTone(920, 220, 2);
+    }
+    if (mode === "visual" || mode === "todos") {
+      flashVisualQuick();
+    }
+  }
+
+  function getActiveStimuliLabel() {
+    const parts = [];
+    const pt = window.NarcoI18n.getLang() === "pt";
+    if (settings.vib) parts.push(pt ? "Vibração" : "Vibration");
+    if (settings.sound) parts.push(pt ? "Som" : "Sound");
+    if (settings.visual) parts.push("Visual");
+    return parts.length ? parts.join(" · ") : (pt ? "Vibração (Segurança)" : "Vibration (Safety)");
+  }
+
+  /**
+   * Generate 3 non-overlapping tactile challenge buttons (1 -> 2 -> 3) inside 280x280 circular arena
+   */
+  function buildTactileChallenge() {
+    const arena = document.getElementById("tactile-arena");
+    if (!arena) return;
+    arena.innerHTML = "";
+
+    // 3 well-separated angular slots around the watch circle with slight random rotation
+    const baseAngle = Math.random() * Math.PI * 2;
+    const radius = 82;
+    const center = 140;
+    const btnHalf = 33;
+
+    let expectedStep = 1;
+
+    [1, 2, 3].forEach((num, idx) => {
+      const angle = baseAngle + idx * ((2 * Math.PI) / 3) + (Math.random() - 0.5) * 0.35;
+      const x = Math.round(center + Math.cos(angle) * radius - btnHalf);
+      const y = Math.round(center + Math.sin(angle) * radius - btnHalf);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tactile-target" + (num === 1 ? " next-target" : "");
+      btn.textContent = String(num);
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+      btn.setAttribute("aria-label", `Alvo ${num}`);
+
+      btn.addEventListener("click", () => {
+        if (!activeAlert) return;
+        if (num === expectedStep) {
+          btn.classList.remove("next-target");
+          btn.classList.add("done-target");
+          expectedStep += 1;
+          playTone(580 + num * 140, 80, 1);
+
+          if (expectedStep <= 3) {
+            const nextBtn = arena.querySelectorAll(".tactile-target")[expectedStep - 1];
+            if (nextBtn) nextBtn.classList.add("next-target");
+          } else {
+            // Tactile challenge passed!
+            resolveAlert("awake");
+          }
+        } else {
+          // Wrong order feedback
+          if (navigator.vibrate) navigator.vibrate(90);
+          playTone(260, 110, 1);
+        }
+      });
+
+      arena.appendChild(btn);
+    });
+  }
+
+  function applyLevelVisuals(level) {
+    const overlay = document.getElementById("alert-overlay");
+    const tag = document.getElementById("alert-level-tag");
+    const fpBtn = document.getElementById("btn-false-alarm");
+    if (!overlay || !tag) return;
+
+    overlay.classList.remove("level-1", "level-2", "level-3", "strobe-on");
+    overlay.classList.add(`level-${level}`);
+
+    if (level === 1) {
+      tag.textContent = window.NarcoI18n.t("lvl1Tag");
+      tag.className = "alert-level-tag badge-warn";
+      if (fpBtn) fpBtn.style.display = "inline-flex";
+    } else if (level === 2) {
+      tag.textContent = window.NarcoI18n.t("lvl2Tag");
+      tag.className = "alert-level-tag badge-crit";
+      if (fpBtn) fpBtn.style.display = "none";
+    } else {
+      tag.textContent = window.NarcoI18n.t("lvl3Tag");
+      tag.className = "alert-level-tag badge-crit";
+      if (fpBtn) fpBtn.style.display = "none";
+    }
+
+    if (strobeTimer) {
+      clearInterval(strobeTimer);
+      strobeTimer = null;
+    }
+    if (level === 3 && settings.visual) {
+      strobeTimer = setInterval(() => {
+        overlay.classList.toggle("strobe-on");
+      }, 360);
+    }
+  }
+
+  function dispatchEmergencyContact(manual = false) {
+    const banner = document.getElementById("emergency-banner");
+    const pt = window.NarcoI18n.getLang() === "pt";
+    const info = `${settings.emergName} (${settings.emergPhone})`;
+
+    if (settings.emergSafeMode) {
+      const msg = pt
+        ? `SIMULAÇÃO SEGURA: SMS/Chamada de emergência preparada para ${info}. (Desativa o Modo Simulação nas Definições para envio real.)`
+        : `SAFE SIMULATION: Emergency SMS/Call prepared for ${info}. (Disable Safe Mode in Settings for live dispatch.)`;
+      if (banner) {
+        banner.textContent = msg;
+        banner.classList.add("visible");
+      }
+      if (manual) {
+        return msg;
+      }
+    } else {
+      if (window.NarcoAndroid && typeof window.NarcoAndroid.triggerEmergencyContact === "function") {
+        window.NarcoAndroid.triggerEmergencyContact(settings.emergPhone, settings.emergMsg);
+      } else {
+        // Web fallback: open SMS composer
+        const body = encodeURIComponent(settings.emergMsg);
+        window.location.href = `sms:${settings.emergPhone}?body=${body}`;
+      }
+      if (banner) {
+        banner.textContent = pt
+          ? `Contacto de emergência acionado para ${info}!`
+          : `Emergency contact triggered for ${info}!`;
+        banner.classList.add("visible");
+      }
+    }
+    return info;
+  }
+
+  function startEscalatingAlert(peakRisk = 75, reason = "Multi-sensor") {
+    if (activeAlert) return;
+
+    activeAlert = {
+      startedAt: Date.now(),
+      peakRisk: Math.round(peakRisk),
+      maxLevel: 1,
+      reason,
+      emergencyTriggered: false,
+      lastPulseSec: -1
+    };
+
+    const overlay = document.getElementById("alert-overlay");
+    const banner = document.getElementById("emergency-banner");
+    const stimLbl = document.getElementById("alert-active-stim");
+    if (banner) {
+      banner.classList.remove("visible");
+      banner.textContent = "";
+    }
+    if (stimLbl) stimLbl.textContent = getActiveStimuliLabel();
+
+    buildTactileChallenge();
+    applyLevelVisuals(1);
+    overlay?.classList.add("open");
+
+    // Immediate Level 1 stimulus
+    if (settings.vib || (!settings.sound && !settings.visual)) triggerVibration(1);
+    if (settings.sound && settings.intensity === "high") playTone(740, 200, 1);
+
+    alertLoopTimer = setInterval(() => {
+      if (!activeAlert) return;
+      const elapsedSec = (Date.now() - activeAlert.startedAt) / 1000;
+      const elTimer = document.getElementById("alert-elapsed");
+      if (elTimer) elTimer.textContent = `${elapsedSec.toFixed(1)} s`;
+
+      // Determine progressive level: N1 (0-10s), N2 (10-20s), N3 (>20s)
+      const level = elapsedSec >= 20 ? 3 : elapsedSec >= 10 ? 2 : 1;
+      if (level > activeAlert.maxLevel) {
+        activeAlert.maxLevel = level;
+        applyLevelVisuals(level);
+      }
+
+      const wholeSec = Math.floor(elapsedSec);
+      const intervalSec = level === 1 ? 3 : level === 2 ? 2 : 1;
+      if (wholeSec !== activeAlert.lastPulseSec && wholeSec % intervalSec === 0) {
+        activeAlert.lastPulseSec = wholeSec;
+        if (settings.vib || level === 3) triggerVibration(level);
+        // Safety rule: Level 3 ALWAYS engages sound even if user tried lowering stimuli, unless strictly testing isolated modes
+        if (settings.sound && level >= 2) {
+          playTone(level === 3 ? 1120 : 860, level === 3 ? 280 : 200, level === 3 ? 3 : 2);
+        } else if (level === 3 && !settings.vib && !settings.visual) {
+          playTone(1120, 280, 3);
+        }
+      }
+
+      // Emergency contact at 35 seconds unanswered
+      if (elapsedSec >= 35 && !activeAlert.emergencyTriggered) {
+        activeAlert.emergencyTriggered = true;
+        dispatchEmergencyContact(false);
+      }
+    }, 150);
+  }
+
+  function resolveAlert(outcome) {
+    if (!activeAlert) return null;
+
+    const reactionMs = Date.now() - activeAlert.startedAt;
+    const entry = {
+      timestamp: new Date().toLocaleTimeString("pt-PT", { hour12: false }),
+      isoDate: new Date().toISOString(),
+      peakRisk: activeAlert.peakRisk,
+      maxLevel: activeAlert.maxLevel,
+      stimuli: getActiveStimuliLabel(),
+      reactionMs,
+      outcome: activeAlert.emergencyTriggered && outcome !== "awake" ? "emergency" : outcome
+    };
+
+    if (alertLoopTimer) clearInterval(alertLoopTimer);
+    if (strobeTimer) clearInterval(strobeTimer);
+    alertLoopTimer = null;
+    strobeTimer = null;
+    if (navigator.vibrate) navigator.vibrate(0);
+
+    const overlay = document.getElementById("alert-overlay");
+    overlay?.classList.remove("open", "level-1", "level-2", "level-3", "strobe-on");
+
+    activeAlert = null;
+    alertHistory.unshift(entry);
+    persistHistory();
+    onAlertResolved(entry);
+    return entry;
+  }
+
+  function exportHistoryCsv() {
+    if (!alertHistory.length) return null;
+    const header = "timestamp,iso_date,peak_risk_pct,max_level,stimuli,tactile_challenge_ms,outcome";
+    const rows = alertHistory.map((r) =>
+      [r.timestamp, r.isoDate, r.peakRisk, r.maxLevel, `"${r.stimuli}"`, r.reactionMs, r.outcome].join(",")
+    );
+    return [header, ...rows].join("\n");
+  }
+
+  return {
+    getSettings: () => ({ ...settings }),
+    saveSettings,
+    getHistory: () => alertHistory.slice(),
+    clearHistory,
+    fireStimulusCue,
+    startEscalatingAlert,
+    resolveAlert,
+    dispatchEmergencyContact,
+    exportHistoryCsv,
+    isActive: () => activeAlert !== null,
+    onResolved: (cb) => { onAlertResolved = cb; }
+  };
+})();
+
+</script>
+  <script>
+/**
+ * NarcoSense — Laboratório Experimental de Atenção e Tempo de Reação
+ * ------------------------------------------------------------------
+ * Permite à equipa (e voluntários) testar os estímulos sensoriais:
+ *   - Controlo (sem estímulo)
+ *   - Vibração isolada
+ *   - Som isolado
+ *   - Visual isolado
+ *   - Todos em conjunto
+ * Modos: PVT Simples (tempo de reação em ms + lapsos >500ms) ou Go/No-Go (velocidade + precisão).
+ * Inclui Escala de Sonolência de Karolinska (KSS 1–9) pré e pós-sessão e exportação CSV.
+ */
+window.NarcoReactionLab = (function () {
+  const STORAGE_KEY = "narcosense_lab_sessions_v1";
+
+  let sessions = loadSessions();
+  let run = null;
+  let waitTimer = null;
+  let noGoTimer = null;
+  let pendingSummary = null;
+  let onSessionsUpdated = () => {};
+
+  function loadSessions() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveSessions() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    onSessionsUpdated(sessions);
+  }
+
+  function getEl(id) { return document.getElementById(id); }
+
+  function setArenaVisual(stateClass, title, sub, msText = "") {
+    const arena = getEl("reaction-arena");
+    const sig = getEl("arena-signal");
+    const subEl = getEl("arena-sub");
+    const msEl = getEl("arena-ms");
+    if (!arena) return;
+
+    arena.className = `reaction-arena ${stateClass}`;
+    if (sig) sig.textContent = title;
+    if (subEl) subEl.textContent = sub;
+    if (msEl) {
+      msEl.style.display = msText ? "block" : "none";
+      msEl.textContent = msText;
+    }
+  }
+
+  function cancelSession() {
+    if (waitTimer) clearTimeout(waitTimer);
+    if (noGoTimer) clearTimeout(noGoTimer);
+    waitTimer = null;
+    noGoTimer = null;
+    run = null;
+    pendingSummary = null;
+    const btn = getEl("btn-start-lab");
+    if (btn) btn.textContent = window.NarcoI18n.t("btnStartLab");
+    const kssBar = getEl("lab-post-kss-bar");
+    if (kssBar) kssBar.style.display = "none";
+    setArenaVisual("", window.NarcoI18n.t("arenaIdle"), window.NarcoI18n.t("arenaIdleDesc"));
+  }
+
+  function startSession(config) {
+    cancelSession();
+    run = {
+      ...config,
+      trialIndex: 0,
+      phase: "waiting", // "waiting" | "go" | "nogo" | "feedback"
+      signalShownAt: 0,
+      rts: [],
+      lapses: 0,
+      falseStarts: 0,
+      noGoErrors: 0,
+      noGoCorrect: 0
+    };
+
+    const btn = getEl("btn-start-lab");
+    if (btn) btn.textContent = window.NarcoI18n.t("btnStopLab");
+
+    // Emit pre-session sensory alert cue for non-control conditions
+    if (config.condition !== "controlo") {
+      window.NarcoAlerts.fireStimulusCue(config.condition);
+    }
+
+    scheduleNextTrial();
+  }
+
+  function scheduleNextTrial() {
+    if (!run) return;
+    if (run.trialIndex >= run.totalTrials) {
+      finishSession();
+      return;
+    }
+
+    const badge = getEl("lab-trial-badge");
+    if (badge) badge.textContent = `${run.trialIndex + 1} / ${run.totalTrials}`;
+
+    run.phase = "waiting";
+    setArenaVisual("state-waiting", window.NarcoI18n.t("arenaWait"), window.NarcoI18n.t("arenaWaitSub"));
+
+    // Random inter-stimulus interval between 1.6 s and 3.8 s (PVT standard randomization)
+    const delayMs = 1600 + Math.random() * 2200;
+    waitTimer = setTimeout(() => {
+      if (!run) return;
+
+      // In Go/No-Go mode, 25% of trials are No-Go (red distractor)
+      const isNoGo = run.mode === "gonogo" && run.trialIndex > 0 && Math.random() < 0.28;
+      run.signalShownAt = performance.now();
+
+      if (isNoGo) {
+        run.phase = "nogo";
+        setArenaVisual("state-nogo", window.NarcoI18n.t("arenaNoGo"), "No-Go");
+        noGoTimer = setTimeout(() => {
+          if (!run || run.phase !== "nogo") return;
+          run.noGoCorrect += 1;
+          run.trialIndex += 1;
+          scheduleNextTrial();
+        }, 1250);
+      } else {
+        run.phase = "go";
+        // Reinforce active sensory stimulus right on trial trigger
+        if (run.condition !== "controlo") {
+          window.NarcoAlerts.fireStimulusCue(run.condition);
+        }
+        setArenaVisual("state-go", window.NarcoI18n.t("arenaGo"), "");
+      }
+    }, delayMs);
+  }
+
+  function handleArenaTap() {
+    if (!run) return;
+
+    if (run.phase === "waiting") {
+      // False start!
+      if (waitTimer) clearTimeout(waitTimer);
+      run.falseStarts += 1;
+      run.phase = "feedback";
+      setArenaVisual("state-early", window.NarcoI18n.t("arenaEarly"), window.NarcoI18n.t("arenaEarlySub"));
+      waitTimer = setTimeout(() => scheduleNextTrial(), 900);
+      return;
+    }
+
+    if (run.phase === "nogo") {
+      // Commission error (tapped on red No-Go)
+      if (noGoTimer) clearTimeout(noGoTimer);
+      run.noGoErrors += 1;
+      run.trialIndex += 1;
+      run.phase = "feedback";
+      setArenaVisual("state-early", "ERRO NO-GO", window.NarcoI18n.t("arenaEarlySub"));
+      waitTimer = setTimeout(() => scheduleNextTrial(), 900);
+      return;
+    }
+
+    if (run.phase === "go") {
+      const rt = Math.round(performance.now() - run.signalShownAt);
+      run.rts.push(rt);
+      if (rt >= 500) run.lapses += 1;
+      run.trialIndex += 1;
+      run.phase = "feedback";
+      setArenaVisual("", `${run.trialIndex} / ${run.totalTrials}`, "", `${rt} ms`);
+      waitTimer = setTimeout(() => scheduleNextTrial(), 750);
+    }
+  }
+
+  function finishSession() {
+    if (!run) return;
+    const validRts = run.rts.length ? run.rts : [0];
+    const meanRt = Math.round(validRts.reduce((a, b) => a + b, 0) / validRts.length);
+    const minRt = Math.min(...validRts);
+    const maxRt = Math.max(...validRts);
+    const totalAttempts = run.rts.length + run.noGoCorrect + run.noGoErrors + run.falseStarts;
+    const correctAttempts = run.rts.length + run.noGoCorrect;
+    const accuracyPct = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 100;
+
+    pendingSummary = {
+      timestamp: new Date().toISOString(),
+      participant: run.participant || "P01",
+      sleepHours: run.sleepHours,
+      caffeine: run.caffeine,
+      condition: run.condition,
+      mode: run.mode,
+      trials: run.totalTrials,
+      meanRtMs: meanRt,
+      minRtMs: minRt,
+      maxRtMs: maxRt,
+      lapsesCount: run.lapses,
+      falseStarts: run.falseStarts,
+      accuracyPct,
+      kssPre: run.kssPre,
+      kssPost: run.kssPre
+    };
+
+    run = null;
+    const btn = getEl("btn-start-lab");
+    if (btn) btn.textContent = window.NarcoI18n.t("btnStartLab");
+
+    const pt = window.NarcoI18n.getLang() === "pt";
+    setArenaVisual(
+      "",
+      window.NarcoI18n.t("arenaDone"),
+      pt
+        ? `Precisão: ${accuracyPct}% · Lapsos (>500ms): ${pendingSummary.lapsesCount} · Escolhe o KSS pós-teste abaixo e guarda.`
+        : `Accuracy: ${accuracyPct}% · Lapses (>500ms): ${pendingSummary.lapsesCount} · Rate post-test KSS below and save.`,
+      `${meanRt} ms`
+    );
+
+    const kssBar = getEl("lab-post-kss-bar");
+    const kssPostSel = getEl("lab-kss-post");
+    if (kssPostSel) kssPostSel.value = String(pendingSummary.kssPre);
+    if (kssBar) kssBar.style.display = "flex";
+  }
+
+  function savePendingSession(kssPostVal) {
+    if (!pendingSummary) return null;
+    pendingSummary.kssPost = Number(kssPostVal) || pendingSummary.kssPre;
+    sessions.unshift(pendingSummary);
+    const saved = pendingSummary;
+    pendingSummary = null;
+    const kssBar = getEl("lab-post-kss-bar");
+    if (kssBar) kssBar.style.display = "none";
+    saveSessions();
+    return saved;
+  }
+
+  function exportCsv() {
+    if (!sessions.length) return null;
+    const header = [
+      "timestamp", "participant", "sleep_hours", "caffeine", "condition", "test_mode",
+      "trials", "mean_rt_ms", "min_rt_ms", "max_rt_ms", "lapses_gt_500ms",
+      "false_starts", "accuracy_pct", "kss_pre", "kss_post"
+    ].join(",");
+    const rows = sessions.map((s) => [
+      s.timestamp, s.participant, s.sleepHours, s.caffeine, s.condition, s.mode,
+      s.trials, s.meanRtMs, s.minRtMs, s.maxRtMs, s.lapsesCount,
+      s.falseStarts, s.accuracyPct, s.kssPre, s.kssPost
+    ].join(","));
+    return [header, ...rows].join("\n");
+  }
+
+  return {
+    startSession,
+    cancelSession,
+    handleArenaTap,
+    savePendingSession,
+    exportCsv,
+    isRunning: () => run !== null,
+    getSessions: () => sessions.slice(),
+    onUpdated: (cb) => { onSessionsUpdated = cb; }
+  };
+})();
+
+</script>
+  <script>
+/**
+ * NarcoSense — Controlador Principal da Interface
+ * Liga os módulos (i18n, engine, sensors, alerts, reactionLab), atualiza o mostrador
+ * circular Amazfit GTR 2 e desenha o gráfico de telemetria em tempo real.
+ */
+(function () {
+  const APP_VERSION = "1.0.0";
+  let isMonitoring = true;
+  let tickInterval = null;
+  let toastTimer = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function downloadCsv(filename, csvContent) {
+    if (!csvContent) {
+      showToast(window.NarcoI18n.t("toastNoCsv"));
+      return;
+    }
+    if (window.NarcoAndroid && typeof window.NarcoAndroid.exportCsvFile === "function") {
+      window.NarcoAndroid.exportCsvFile(filename, csvContent);
+      showToast(`CSV guardado: ${filename}`);
+      return;
+    }
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`CSV exportado: ${filename}`);
+  }
+
+  // =========================================================================
+  // Navigation Tabs
+  // =========================================================================
+  function initTabs() {
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `tab-${target}`);
+        });
+        if (target === "monitor") drawTelemetryChart();
+        if (target === "history") renderAlertHistory();
+        if (target === "lab") renderLabTable();
+      });
+    });
+  }
+
+  // =========================================================================
+  // Live Amazfit GTR 2 Circular Watch & Telemetry Chart Rendering
+  // =========================================================================
+  function updateWatchAndMetrics(res) {
+    // Watch clock
+    const nowStr = new Date().toLocaleTimeString("pt-PT", { hour12: false });
+    $("watch-clock").textContent = nowStr;
+
+    // Watch center risk + ring progress
+    $("watch-risk-value").textContent = `${res.risk}%`;
+    $("watch-hr").textContent = String(res.hr);
+    $("watch-hrv").textContent = String(res.hrv);
+    $("watch-mov").textContent = `${res.movement}%`;
+
+    const circumference = 753.98;
+    const offset = circumference * (1 - res.risk / 100);
+    const ring = $("watch-ring-progress");
+    ring.style.strokeDashoffset = offset.toFixed(1);
+
+    let ringColor = "#10b981";
+    let stateKey = "stateAlert";
+    let riskNoteKey = "riskLow";
+    if (window.NarcoAlerts.isActive() || res.risk >= res.alertThreshold) {
+      ringColor = "#ef4444";
+      stateKey = "stateCritical";
+      riskNoteKey = "riskHigh";
+    } else if (res.risk >= 45) {
+      ringColor = "#f59e0b";
+      stateKey = "stateRisk";
+      riskNoteKey = "riskMed";
+    } else if (res.risk >= 28) {
+      ringColor = "#0ea5b7";
+      stateKey = "stateWatch";
+      riskNoteKey = "riskLow";
+    }
+
+    ring.style.stroke = ringColor;
+    const stateLbl = $("watch-state-label");
+    stateLbl.textContent = window.NarcoI18n.t(stateKey);
+    stateLbl.style.color = ringColor;
+
+    // Telemetry strip
+    $("metric-hr").innerHTML = `${res.hr} <span style="font-size:0.75rem;color:var(--text-muted)">bpm</span>`;
+    const sign = res.hrDeltaPct > 0 ? "+" : "";
+    $("metric-hr-delta").textContent = `${sign}${res.hrDeltaPct}% vs base`;
+
+    $("metric-hrv").innerHTML = `${res.hrv} <span style="font-size:0.75rem;color:var(--text-muted)">ms</span>`;
+    $("metric-hrv-note").textContent =
+      res.hrv > res.baselineHrv * 1.18
+        ? window.NarcoI18n.t("hrvParaShift")
+        : window.NarcoI18n.t("hrvAutonomic");
+
+    $("metric-mov").textContent = `${res.movement}%`;
+    $("metric-immobile").textContent = `Imóvel: ${res.immobileSeconds}s`;
+
+    $("metric-risk").textContent = `${res.risk}%`;
+    $("metric-risk").style.color = ringColor;
+    $("metric-risk-note").textContent = window.NarcoI18n.t(riskNoteKey);
+
+    // Baseline summary & badge
+    const pt = window.NarcoI18n.getLang() === "pt";
+    $("baseline-summary").textContent = pt
+      ? `Linha de base: ${res.baselineHr} BPM · VFC ${res.baselineHrv} ms · Limiar alerta: ${res.alertThreshold}%`
+      : `Baseline: ${res.baselineHr} BPM · HRV ${res.baselineHrv} ms · Alert threshold: ${res.alertThreshold}%`;
+
+    const calBadge = $("calibration-badge");
+    if (res.isCalibrating) {
+      calBadge.textContent = `${window.NarcoI18n.t("badgeCalibrating")} (${res.calRemainingSec}s)`;
+      calBadge.className = "badge badge-warn";
+    } else if (isMonitoring) {
+      calBadge.textContent = window.NarcoI18n.t("badgeActive");
+      calBadge.className = "badge badge-ok";
+    } else {
+      calBadge.textContent = window.NarcoI18n.t("badgeReady");
+      calBadge.className = "badge badge-info";
+    }
+
+    if (res.calibrationFinished) {
+      $("btn-calibrate").textContent = window.NarcoI18n.t("btnCalibrate");
+      showToast(window.NarcoI18n.t("toastCalDone"));
+    }
+
+    // Anti-false-positive live explanation
+    const decEl = $("engine-decision-text");
+    if (res.decisionCode === "quiet_study_guard") {
+      decEl.textContent = window.NarcoI18n.t("antiFpQuietStudy");
+    } else if (res.decisionCode === "building") {
+      decEl.textContent = window.NarcoI18n.t("antiFpBuilding");
+    } else if (res.decisionCode === "triggered") {
+      decEl.textContent = window.NarcoI18n.t("antiFpTriggered");
+    } else {
+      decEl.textContent = window.NarcoI18n.t("antiFpDefault");
+    }
+
+    // Sync sliders visually when running automated scenario
+    if (window.NarcoSensors.getScenario() !== "manual") {
+      $("slider-hr").value = res.hr;
+      $("slider-hr-val").textContent = `${res.hr} bpm`;
+      $("slider-hrv").value = res.hrv;
+      $("slider-hrv-val").textContent = `${res.hrv} ms`;
+      $("slider-mov").value = res.movement;
+      $("slider-mov-val").textContent = `${res.movement}%`;
+    }
+
+    // Trigger escalating alert overlay if multi-sensor criteria confirmed
+    if (res.shouldTriggerAlert && !window.NarcoAlerts.isActive()) {
+      window.NarcoAlerts.startEscalatingAlert(res.risk, "Multi-sensor (FC + VFC + Imobilidade)");
+    }
+
+    drawTelemetryChart();
+  }
+
+  function drawTelemetryChart() {
+    const canvas = $("telemetry-canvas");
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width;
+    const H = rect.height;
+    const padL = 28, padR = 8, padT = 12, padB = 18;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle horizontal guide lines (0, 50, 100)
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.fillStyle = "#64748b";
+    [0, 50, 100].forEach((val) => {
+      const y = padT + plotH * (1 - val / 100);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+      ctx.fillText(String(val), 4, y + 3);
+    });
+
+    // Alert threshold dashed line
+    const st = window.NarcoEngine.getState();
+    const threshY = padT + plotH * (1 - st.alertThreshold / 100);
+    ctx.save();
+    ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, threshY);
+    ctx.lineTo(W - padR, threshY);
+    ctx.stroke();
+    ctx.restore();
+
+    const data = window.NarcoEngine.getHistory();
+    if (data.length < 2) return;
+
+    function drawSeries(getter, color, width = 2) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = "round";
+      data.forEach((pt, idx) => {
+        const x = padL + (idx / Math.max(1, data.length - 1)) * plotW;
+        const norm = Math.max(0, Math.min(100, getter(pt)));
+        const y = padT + plotH * (1 - norm / 100);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    // Scale HR 40..120 bpm to 0..100 for clean visual comparison alongside Movement & Risk
+    drawSeries((p) => ((p.hr - 40) / 80) * 100, "#0ea5b7", 2);
+    drawSeries((p) => p.movement, "#10b981", 1.8);
+    drawSeries((p) => p.risk, "#ef4444", 2.4);
+  }
+
+  // =========================================================================
+  // Tables: History & Reaction Lab
+  // =========================================================================
+  function renderAlertHistory() {
+    const list = window.NarcoAlerts.getHistory();
+    const st = window.NarcoEngine.getState();
+
+    $("hist-stat-total").textContent = String(list.length);
+    $("hist-stat-fp").textContent = String(st.falseAlarmsCount);
+    $("hist-stat-thresh").textContent = `${st.alertThreshold}%`;
+
+    const awakeRuns = list.filter((x) => x.outcome === "awake" && x.reactionMs > 0);
+    if (awakeRuns.length) {
+      const avg = Math.round(awakeRuns.reduce((s, x) => s + x.reactionMs, 0) / awakeRuns.length);
+      $("hist-stat-rt").textContent = `${(avg / 1000).toFixed(1)}s`;
+    } else {
+      $("hist-stat-rt").textContent = "--";
+    }
+
+    const tbody = $("alerts-history-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-state">${window.NarcoI18n.t("emptyHistory")}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list
+      .map((r) => {
+        const badgeCls =
+          r.outcome === "awake" ? "badge-ok" :
+          r.outcome === "false_alarm" ? "badge-warn" : "badge-crit";
+        const outTxt =
+          r.outcome === "awake" ? window.NarcoI18n.t("outcomeAwake") :
+          r.outcome === "false_alarm" ? window.NarcoI18n.t("outcomeFalse") :
+          window.NarcoI18n.t("outcomeEmergency");
+        return `
+          <tr>
+            <td class="mono">${r.timestamp}</td>
+            <td class="mono">${r.peakRisk}%</td>
+            <td class="mono">N${r.maxLevel}</td>
+            <td>${r.stimuli}</td>
+            <td class="mono">${(r.reactionMs / 1000).toFixed(2)} s</td>
+            <td><span class="badge ${badgeCls}">${outTxt}</span></td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderLabTable() {
+    const sessions = window.NarcoReactionLab.getSessions();
+    const tbody = $("lab-results-tbody");
+    if (!sessions.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${window.NarcoI18n.t("emptyLab")}</td></tr>`;
+      return;
+    }
+
+    const condNames = {
+      controlo: window.NarcoI18n.t("condControl"),
+      vibracao: window.NarcoI18n.t("condVib"),
+      som: window.NarcoI18n.t("condSound"),
+      visual: window.NarcoI18n.t("condVisual"),
+      todos: window.NarcoI18n.t("condAll")
+    };
+
+    tbody.innerHTML = sessions
+      .map((s) => `
+        <tr>
+          <td class="mono">${s.participant}</td>
+          <td>${condNames[s.condition] || s.condition}</td>
+          <td class="mono">${s.meanRtMs} ms</td>
+          <td class="mono">${s.accuracyPct}%</td>
+          <td class="mono">${s.kssPre} → ${s.kssPost}</td>
+        </tr>
+      `)
+      .join("");
+  }
+
+  // =========================================================================
+  // Wire All Controls & Events
+  // =========================================================================
+  function bindEvents() {
+    // Language toggle
+    $("btn-lang-pt").addEventListener("click", () => {
+      window.NarcoI18n.setLang("pt");
+      renderAlertHistory();
+      renderLabTable();
+    });
+    $("btn-lang-en").addEventListener("click", () => {
+      window.NarcoI18n.setLang("en");
+      renderAlertHistory();
+      renderLabTable();
+    });
+
+    // Disclaimer modal
+    const discModal = $("disclaimer-modal");
+    if (!localStorage.getItem("narcosense_disclaimer_ack")) {
+      discModal.classList.add("open");
+    }
+    $("btn-accept-disclaimer").addEventListener("click", () => {
+      localStorage.setItem("narcosense_disclaimer_ack", "1");
+      discModal.classList.remove("open");
+    });
+    $("btn-open-disclaimer").addEventListener("click", () => discModal.classList.add("open"));
+    $("btn-show-team").addEventListener("click", () => discModal.classList.add("open"));
+
+    // Monitoring start / pause (also starts Android 24h Foreground Service if installed as APK)
+    $("btn-toggle-monitor").addEventListener("click", () => {
+      isMonitoring = !isMonitoring;
+      $("btn-toggle-monitor").textContent = isMonitoring
+        ? window.NarcoI18n.t("btnStopMonitor")
+        : window.NarcoI18n.t("btnStartMonitor");
+      if (window.NarcoAndroid && typeof window.NarcoAndroid.setBackgroundMonitoring === "function") {
+        window.NarcoAndroid.setBackgroundMonitoring(isMonitoring);
+      }
+      showToast(isMonitoring ? "Monitorização contínua ativa" : "Monitorização em pausa");
+    });
+    $("btn-toggle-monitor").textContent = window.NarcoI18n.t("btnStopMonitor");
+
+    // Connect Amazfit GTR 2 BLE
+    $("btn-connect-ble").addEventListener("click", async () => {
+      const res = await window.NarcoSensors.connectBleWatch();
+      if (res.ok) {
+        showToast(`Bluetooth BLE iniciado (${res.name || "Amazfit GTR 2"})`);
+      } else {
+        showToast(res.error);
+      }
+    });
+
+    window.NarcoSensors.onStatus((status, label) => {
+      const chip = $("connection-chip");
+      const lbl = $("connection-label");
+      const cap = $("watch-source-caption");
+      if (status === "ble") {
+        chip.className = "status-chip connected";
+        lbl.textContent = label || window.NarcoI18n.t("statusBle");
+        cap.textContent = window.NarcoI18n.t("watchCaptionBle");
+      } else {
+        chip.className = "status-chip simulating";
+        lbl.textContent = window.NarcoI18n.t("statusDemo");
+        cap.textContent = window.NarcoI18n.t("watchCaptionDemo");
+      }
+    });
+
+    // Baseline Calibration
+    $("btn-calibrate").addEventListener("click", () => {
+      window.NarcoEngine.startCalibration(10);
+      $("btn-calibrate").textContent = window.NarcoI18n.t("btnCalibrating");
+      showToast("Calibração iniciada (10s em vigília calma)...");
+    });
+
+    // Immediate Test Alert
+    $("btn-trigger-test-alert").addEventListener("click", () => {
+      window.NarcoAlerts.startEscalatingAlert(82, "Teste Manual");
+    });
+
+    // Manual SOS
+    $("btn-manual-sos").addEventListener("click", () => {
+      const msg = window.NarcoAlerts.dispatchEmergencyContact(true);
+      showToast(msg || "Contacto de emergência acionado");
+    });
+
+    // Classroom Demo Scenarios
+    document.querySelectorAll(".scenario-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const scen = btn.getAttribute("data-scenario");
+        window.NarcoSensors.setScenario(scen);
+        document.querySelectorAll(".scenario-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (scen === "awake" || scen === "study") {
+          window.NarcoEngine.resetStreak();
+        }
+      });
+    });
+
+    // Manual Sliders
+    ["hr", "hrv", "mov"].forEach((key) => {
+      const slider = $(`slider-${key}`);
+      slider.addEventListener("input", () => {
+        const val = Number(slider.value);
+        const mapKey = key === "mov" ? "movement" : key;
+        window.NarcoSensors.setManualValues({ [mapKey]: val });
+        $(`slider-${key}-val`).textContent =
+          key === "hr" ? `${val} bpm` : key === "hrv" ? `${val} ms` : `${val}%`;
+        document.querySelectorAll(".scenario-btn").forEach((b) => b.classList.remove("active"));
+      });
+    });
+
+    // Real phone accelerometer toggle
+    $("btn-use-phone-motion").addEventListener("click", async () => {
+      const on = await window.NarcoSensors.togglePhoneAccelerometer();
+      $("btn-use-phone-motion").textContent = on
+        ? window.NarcoI18n.t("btnPhoneMotionOn")
+        : window.NarcoI18n.t("btnPhoneMotion");
+      showToast(on ? "Acelerómetro real ativado!" : "Acelerómetro real desativado");
+    });
+
+    // Alert Overlay actions
+    $("btn-false-alarm").addEventListener("click", () => {
+      window.NarcoEngine.recordFalseAlarm();
+      window.NarcoAlerts.resolveAlert("false_alarm");
+      showToast("Falso alarme registado — limiar adaptado (+3%)!");
+    });
+    $("btn-alert-sos-now").addEventListener("click", () => {
+      window.NarcoAlerts.dispatchEmergencyContact(false);
+    });
+    window.NarcoAlerts.onResolved((entry) => {
+      if (entry.outcome === "awake") {
+        window.NarcoEngine.resetStreak();
+        window.NarcoSensors.setScenario("awake");
+        document.querySelectorAll(".scenario-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-scenario") === "awake");
+        });
+        showToast(`Desafio tátil concluído em ${(entry.reactionMs / 1000).toFixed(2)}s!`);
+      }
+      renderAlertHistory();
+    });
+
+    // Reaction Lab events
+    $("btn-start-lab").addEventListener("click", () => {
+      if (window.NarcoReactionLab.isRunning()) {
+        window.NarcoReactionLab.cancelSession();
+        return;
+      }
+      window.NarcoReactionLab.startSession({
+        participant: $("lab-participant").value.trim() || "P01",
+        sleepHours: Number($("lab-sleep").value) || 7.5,
+        caffeine: $("lab-caffeine").value,
+        kssPre: Number($("lab-kss-pre").value) || 3,
+        condition: $("lab-condition").value,
+        mode: $("lab-mode").value,
+        totalTrials: Number($("lab-trials").value) || 5
+      });
+    });
+
+    const arena = $("reaction-arena");
+    arena.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      window.NarcoReactionLab.handleArenaTap();
+    });
+    arena.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        window.NarcoReactionLab.handleArenaTap();
+      }
+    });
+
+    $("btn-save-lab-session").addEventListener("click", () => {
+      const saved = window.NarcoReactionLab.savePendingSession($("lab-kss-post").value);
+      if (saved) showToast(window.NarcoI18n.t("toastSaved"));
+    });
+
+    $("btn-export-lab-csv").addEventListener("click", () => {
+      downloadCsv("narcosense_testes_reacao.csv", window.NarcoReactionLab.exportCsv());
+    });
+
+    window.NarcoReactionLab.onUpdated(() => renderLabTable());
+
+    // History CSV & Clear
+    $("btn-export-alerts-csv").addEventListener("click", () => {
+      downloadCsv("narcosense_alertas_historico.csv", window.NarcoAlerts.exportHistoryCsv());
+    });
+    $("btn-clear-history").addEventListener("click", () => {
+      window.NarcoAlerts.clearHistory();
+      renderAlertHistory();
+      showToast("Histórico limpo.");
+    });
+
+    // Settings Controls
+    const s = window.NarcoAlerts.getSettings();
+    $("chk-stim-vib").checked = s.vib;
+    $("chk-stim-sound").checked = s.sound;
+    $("chk-stim-visual").checked = s.visual;
+    $("sel-intensity").value = s.intensity;
+    $("emerg-name").value = s.emergName;
+    $("emerg-phone").value = s.emergPhone;
+    $("emerg-msg").value = s.emergMsg;
+    $("chk-emerg-safe").checked = s.emergSafeMode;
+
+    const persistStim = () => {
+      window.NarcoAlerts.saveSettings({
+        vib: $("chk-stim-vib").checked,
+        sound: $("chk-stim-sound").checked,
+        visual: $("chk-stim-visual").checked,
+        intensity: $("sel-intensity").value
+      });
+    };
+    $("chk-stim-vib").addEventListener("change", persistStim);
+    $("chk-stim-sound").addEventListener("change", persistStim);
+    $("chk-stim-visual").addEventListener("change", persistStim);
+    $("sel-intensity").addEventListener("change", persistStim);
+
+    $("btn-test-vib").addEventListener("click", () => { window.NarcoAlerts.fireStimulusCue("vibracao"); showToast("Teste: Vibração"); });
+    $("btn-test-sound").addEventListener("click", () => { window.NarcoAlerts.fireStimulusCue("som"); showToast("Teste: Som"); });
+    $("btn-test-visual").addEventListener("click", () => { window.NarcoAlerts.fireStimulusCue("visual"); showToast("Teste: Visual"); });
+    $("btn-test-all").addEventListener("click", () => { window.NarcoAlerts.fireStimulusCue("todos"); showToast("Teste: Todos em conjunto"); });
+
+    $("btn-save-emerg").addEventListener("click", () => {
+      window.NarcoAlerts.saveSettings({
+        emergName: $("emerg-name").value.trim() || "Contacto de Confiança",
+        emergPhone: $("emerg-phone").value.trim(),
+        emergMsg: $("emerg-msg").value.trim(),
+        emergSafeMode: $("chk-emerg-safe").checked
+      });
+      showToast(window.NarcoI18n.t("toastSaved"));
+    });
+
+    $("chk-emerg-safe").addEventListener("change", () => {
+      window.NarcoAlerts.saveSettings({ emergSafeMode: $("chk-emerg-safe").checked });
+    });
+
+    $("btn-check-update").addEventListener("click", () => {
+      if (window.NarcoAndroid && typeof window.NarcoAndroid.checkForUpdates === "function") {
+        window.NarcoAndroid.checkForUpdates();
+        showToast("A verificar nova versão no GitHub Releases...");
+      } else {
+        showToast(`NarcoSense v${APP_VERSION} — versão mais recente ativa.`);
+      }
+    });
+  }
+
+  // =========================================================================
+  // Startup
+  // =========================================================================
+  function init() {
+    window.NarcoI18n.setLang(window.NarcoI18n.getLang());
+    initTabs();
+    bindEvents();
+    renderAlertHistory();
+    renderLabTable();
+
+    // Register offline Service Worker (when served via HTTP/HTTPS)
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    // Main 1 Hz physiological monitoring loop
+    const tick = () => {
+      if (!isMonitoring) return;
+      const raw = window.NarcoSensors.nextSample();
+      const result = window.NarcoEngine.processSample(raw);
+      updateWatchAndMetrics(result);
+    };
+    tick();
+    tickInterval = setInterval(tick, 1000);
+    window.addEventListener("resize", drawTelemetryChart);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>

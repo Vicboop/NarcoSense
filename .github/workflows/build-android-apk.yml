@@ -38,9 +38,11 @@ jobs:
         run: gradle assembleDebug --no-daemon
 
       - name: Rename APK artifact
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk NarcoSense-latest.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk NarcoSense-latest.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk NarcoSense.apk
 
-      - name: Upload APK Artifact (funciona em repositório privado)
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: NarcoSense-Android-APK
@@ -51,5 +53,11 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: NarcoSense-latest.apk
+          name: "NarcoSense ${{ github.ref_name }} — Protótipo Completo e Materiais"
+          files: |
+            NarcoSense.apk
+            downloads/NarcoSense_Demo_Standalone.html
+            downloads/Fase_0.3_-_Projeto_de_Investigacao_Revisto.docx
+            downloads/Projeto_de_Investigacao_-_Biologia_12CT4_-_Fases_0.1_e_0.2_Revisto.docx
+            downloads/Esquemas_e_Logotipo_Canva.zip
           generate_release_notes: true
