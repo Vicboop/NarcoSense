@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.NarcoSense" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">#0A0F17</item>
+        <item name="android:statusBarColor">#0A0F17</item>
+        <item name="android:navigationBarColor">#0D131D</item>
+    </style>
+</resources>

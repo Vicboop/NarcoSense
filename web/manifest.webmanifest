@@ -1,0 +1,24 @@
+{
+  "name": "NarcoSense — Monitorização de Alerta",
+  "short_name": "NarcoSense",
+  "description": "Aplicação experimental de monitorização fisiológica e alertas sensoriais para apoio a pessoas com narcolepsia (Biologia 12.º CT4).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090E16",
+  "theme_color": "#090E16",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

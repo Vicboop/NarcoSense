@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0F17">
+  <meta name="description" content="NarcoSense — Protótipo experimental de monitorização de sinais associados à sonolência e emissão de estímulos sensoriais para smartwatches (Biologia 12.º CT4).">
+  <title>NarcoSense — Monitorização de Alerta e Estímulos Sensoriais</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="Logótipo NarcoSense" class="brand-logo">
+        <div class="brand-text">
+          <h1>NarcoSense</h1>
+          <div class="brand-subtitle" data-i18n="appSubtitle">Apoio Experimental · Amazfit GTR 2</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div id="connection-chip" class="status-chip simulating" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="connection-label" data-i18n="statusDemo">Modo Demo</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button id="btn-lang-pt" class="lang-btn active" type="button">PT</button>
+          <button id="btn-lang-en" class="lang-btn" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- Permanent Experimental Disclaimer Strip -->
+    <aside class="disclaimer-strip" aria-label="Aviso experimental">
+      <div>
+        <strong data-i18n="disclaimerShortTitle">Protótipo Experimental (Biologia 12.º CT4):</strong>
+        <span data-i18n="disclaimerShortBody">Não é um dispositivo médico e não substitui diagnóstico ou tratamento clínico.</span>
+      </div>
+      <button id="btn-open-disclaimer" class="btn btn-secondary btn-sm" type="button" data-i18n="btnDetails">Detalhes</button>
+    </aside>
+
+    <!-- ===================================================================
+         TAB 1: MONITOR (Amazfit GTR 2 Live Watch + Telemetry + Demo)
+         =================================================================== -->
+    <section id="tab-monitor" class="tab-panel active" aria-labelledby="nav-monitor">
+      <div class="monitor-grid">
+        <!-- Left Column: Interactive Amazfit GTR 2 Circular Watch -->
+        <div class="panel watch-stage">
+          <div class="watch-hardware" aria-label="Pré-visualização Amazfit GTR 2">
+            <span class="watch-crown-top" aria-hidden="true"></span>
+            <span class="watch-crown-bottom" aria-hidden="true"></span>
+            <div class="watch-screen" id="watch-screen">
+              <svg class="watch-ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+                <circle class="watch-ring-track" cx="130" cy="130" r="120"></circle>
+                <circle id="watch-ring-progress" class="watch-ring-progress" cx="130" cy="130" r="120"
+                        stroke-dasharray="753.98" stroke-dashoffset="650"></circle>
+              </svg>
+
+              <div class="watch-top-meta">
+                <span id="watch-clock" class="watch-clock">--:--:--</span>
+                <span id="watch-state-label" class="watch-state-label" data-i18n="stateAlert">VIGILANTE</span>
+              </div>
+
+              <div class="watch-center">
+                <div id="watch-risk-value" class="watch-risk-value">14%</div>
+                <div class="watch-risk-unit" data-i18n="riskIndexLabel">Risco de Sonolência</div>
+              </div>
+
+              <div class="watch-metrics-row">
+                <div class="watch-mini-metric">
+                  <span id="watch-hr" class="watch-mini-val">74</span>
+                  <span class="watch-mini-lbl">BPM</span>
+                </div>
+                <div class="watch-mini-metric">
+                  <span id="watch-hrv" class="watch-mini-val">48</span>
+                  <span class="watch-mini-lbl">VFC ms</span>
+                </div>
+                <div class="watch-mini-metric">
+                  <span id="watch-mov" class="watch-mini-val">62%</span>
+                  <span class="watch-mini-lbl" data-i18n="lblMovShort">MOV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="watch-model-caption" id="watch-source-caption" data-i18n="watchCaptionDemo">
+            Amazfit GTR 2 (1.39" AMOLED) · Simulador + Ponte Bluetooth BLE
+          </div>
+
+          <div class="watch-actions">
+            <button id="btn-toggle-monitor" class="btn btn-emerald" type="button" data-i18n="btnStartMonitor">Iniciar 24h</button>
+            <button id="btn-connect-ble" class="btn btn-primary" type="button" data-i18n="btnConnectWatch">Ligar GTR 2 (BLE)</button>
+            <button id="btn-calibrate" class="btn btn-secondary" type="button" data-i18n="btnCalibrate">Calibrar Base</button>
+            <button id="btn-trigger-test-alert" class="btn btn-amber" type="button" data-i18n="btnTestAlert">Testar Alerta</button>
+          </div>
+          <button id="btn-manual-sos" class="btn btn-danger btn-sm btn-block" type="button" data-i18n="btnManualSos">
+            Acionar Contacto de Emergência (SOS)
+          </button>
+        </div>
+
+        <!-- Right Column: Live Telemetry, Anti-False-Positive Logic & Classroom Simulator -->
+        <div class="stack-md">
+          <!-- Metrics & Real-Time Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="telemetryTitle">Telemetria Fisiológica em Tempo Real</h2>
+                <p class="panel-subtitle" id="baseline-summary" data-i18n="baselineDefault">
+                  Linha de base: 74 BPM · VFC 46 ms · Limiar alerta: 65%
+                </p>
+              </div>
+              <span id="calibration-badge" class="badge badge-info" data-i18n="badgeReady">Pronto</span>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricHr">Freq. Cardíaca</div>
+                <div id="metric-hr" class="metric-value">74 <span style="font-size:0.75rem;color:var(--text-muted)">bpm</span></div>
+                <div id="metric-hr-delta" class="metric-meta">0% vs base</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricHrv">VFC (RMSSD)</div>
+                <div id="metric-hrv" class="metric-value">48 <span style="font-size:0.75rem;color:var(--text-muted)">ms</span></div>
+                <div id="metric-hrv-note" class="metric-meta" data-i18n="hrvAutonomic">Equilíbrio SNA</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricMov">Movimento</div>
+                <div id="metric-mov" class="metric-value">62%</div>
+                <div id="metric-immobile" class="metric-meta">Imóvel: 0s</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label" data-i18n="metricRisk">Índice Risco</div>
+                <div id="metric-risk" class="metric-value">14%</div>
+                <div id="metric-risk-note" class="metric-meta" data-i18n="riskLow">Normal</div>
+              </div>
+            </div>
+
+            <div class="chart-container" style="margin-top:12px;">
+              <canvas id="telemetry-canvas"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#0ea5b7"></span> <span data-i18n="legHr">Frequência Cardíaca (BPM)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#10b981"></span> <span data-i18n="legMov">Movimento (%)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#ef4444"></span> <span data-i18n="legRisk">Risco de Sonolência (%)</span></span>
+            </div>
+
+            <div class="logic-explain" style="margin-top:12px;">
+              <div>
+                <strong data-i18n="antiFpTitle">Proteção Anti-Falso Positivo:</strong>
+                <span id="engine-decision-text" data-i18n="antiFpDefault">
+                  Imobilidade isolada (ex.: estudar sentado) não dispara alerta crítico — é exigida confirmação fisiológica (descida da FC / alteração da VFC) + persistência temporal.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classroom Demo & Live Simulation Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="demoTitle">Modo Demonstração para Apresentação</h2>
+                <p class="panel-subtitle" data-i18n="demoSubtitle">
+                  Simula cenários fisiológicos ao vivo na sala de aula ou ajusta os sensores manualmente.
+                </p>
+              </div>
+              <button id="btn-use-phone-motion" class="btn btn-secondary btn-sm" type="button" data-i18n="btnPhoneMotion">
+                Usar Acelerómetro Real
+              </button>
+            </div>
+
+            <div class="demo-scenarios">
+              <button id="scen-awake" class="scenario-btn active" type="button" data-scenario="awake">
+                <span class="scenario-title" data-i18n="scenAwake">Acordado</span>
+                <span class="scenario-desc" data-i18n="scenAwakeDesc">FC normal + atividade</span>
+              </button>
+              <button id="scen-study" class="scenario-btn" type="button" data-scenario="study">
+                <span class="scenario-title" data-i18n="scenStudy">Estudo Quieto</span>
+                <span class="scenario-desc" data-i18n="scenStudyDesc">Imóvel, mas alerta (0 FP)</span>
+              </button>
+              <button id="scen-drowsy" class="scenario-btn" type="button" data-scenario="drowsy">
+                <span class="scenario-title" data-i18n="scenDrowsy">Sonolência</span>
+                <span class="scenario-desc" data-i18n="scenDrowsyDesc">Descida gradual FC + imóvel</span>
+              </button>
+              <button id="scen-attack" class="scenario-btn" type="button" data-scenario="attack">
+                <span class="scenario-title" data-i18n="scenAttack">Alerta Crítico</span>
+                <span class="scenario-desc" data-i18n="scenAttackDesc">Disparo rápido + escalonamento</span>
+              </button>
+            </div>
+
+            <div class="sliders-grid">
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderHr">Freq. Cardíaca</span>
+                  <span id="slider-hr-val" class="slider-val">74 bpm</span>
+                </div>
+                <input id="slider-hr" type="range" min="45" max="115" value="74">
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderHrv">VFC (RMSSD)</span>
+                  <span id="slider-hrv-val" class="slider-val">48 ms</span>
+                </div>
+                <input id="slider-hrv" type="range" min="15" max="110" value="48">
+              </div>
+              <div class="slider-field">
+                <div class="slider-top">
+                  <span data-i18n="sliderMov">Movimento</span>
+                  <span id="slider-mov-val" class="slider-val">62%</span>
+                </div>
+                <input id="slider-mov" type="range" min="0" max="100" value="62">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: EXPERIMENTAL REACTION & STIMULUS LAB
+         =================================================================== -->
+    <section id="tab-lab" class="tab-panel" aria-labelledby="nav-lab">
+      <div class="lab-layout">
+        <!-- Setup Card -->
+        <div class="panel stack-md">
+          <div>
+            <h2 class="panel-title" data-i18n="labConfigTitle">Protocolo Experimental de Estímulos</h2>
+            <p class="panel-subtitle" data-i18n="labConfigDesc">
+              Testa os estímulos isoladamente e todos juntos (PVT / Go-No-Go + Escala de Karolinska) e exporta para CSV.
+            </p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="lab-participant" data-i18n="labParticipant">Código Participante</label>
+              <input id="lab-participant" class="input" type="text" value="P01" maxlength="12">
+            </div>
+            <div class="field">
+              <label for="lab-sleep" data-i18n="labSleep">Horas de Sono</label>
+              <input id="lab-sleep" class="input" type="number" min="2" max="14" step="0.5" value="7.5">
+            </div>
+            <div class="field">
+              <label for="lab-caffeine" data-i18n="labCaffeine">Cafeína (últ. 4h)</label>
+              <select id="lab-caffeine" class="select">
+                <option value="nao" data-i18n="optNo">Não</option>
+                <option value="sim" data-i18n="optYes">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-kss-pre" data-i18n="labKssPre">Sonolência Pré (KSS 1-9)</label>
+              <select id="lab-kss-pre" class="select">
+                <option value="1">1 — Extremamente alerta</option>
+                <option value="2">2 — Muito alerta</option>
+                <option value="3" selected>3 — Alerta</option>
+                <option value="4">4 — Razoavelmente alerta</option>
+                <option value="5">5 — Nem alerta nem sonolento</option>
+                <option value="6">6 — Alguns sinais de sono</option>
+                <option value="7">7 — Sonolento, sem esforço</option>
+                <option value="8">8 — Sonolento, esforço p/ acordar</option>
+                <option value="9">9 — Muito sonolento</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="lab-condition" data-i18n="labCondition">Condição de Estímulo (Var. Independente)</label>
+              <select id="lab-condition" class="select">
+                <option value="controlo" data-i18n="condControl">Controlo (Sem estímulo prévio)</option>
+                <option value="vibracao" data-i18n="condVib">Estímulo Vibratório (Isolado)</option>
+                <option value="som" data-i18n="condSound">Estímulo Sonoro (Isolado)</option>
+                <option value="visual" data-i18n="condVisual">Estímulo Visual (Isolado)</option>
+                <option value="todos" data-i18n="condAll">Todos em Conjunto (Vibração + Som + Visual)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-mode" data-i18n="labTestType">Tipo de Teste</label>
+              <select id="lab-mode" class="select">
+                <option value="pvt" data-i18n="modePvt">PVT Simples (Velocidade)</option>
+                <option value="gonogo" data-i18n="modeGoNoGo">Go / No-Go (Velocidade + Precisão)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lab-trials" data-i18n="labTrials">N.º de Ensaios</label>
+              <select id="lab-trials" class="select">
+                <option value="5" selected>5 ensaios (~30s)</option>
+                <option value="8">8 ensaios (~50s)</option>
+                <option value="12">12 ensaios (~75s)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-start-lab" class="btn btn-primary btn-block" type="button" data-i18n="btnStartLab">
+            Iniciar Sessão Experimental
+          </button>
+        </div>
+
+        <!-- Arena + Results Comparison -->
+        <div class="stack-md">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="arenaTitle">Área de Teste de Atenção e Tempo de Reação</h2>
+                <p id="lab-progress-text" class="panel-subtitle" data-i18n="arenaReadySub">
+                  Seleciona a condição à esquerda e inicia a sessão.
+                </p>
+              </div>
+              <span id="lab-trial-badge" class="badge badge-info">0 / 5</span>
+            </div>
+
+            <div id="reaction-arena" class="reaction-arena" role="button" tabindex="0" aria-label="Área de resposta do teste de reação">
+              <div id="arena-signal" class="arena-signal" data-i18n="arenaIdle">PRONTO</div>
+              <div id="arena-ms" class="arena-ms" style="display:none;">0 ms</div>
+              <div id="arena-sub" class="arena-sub" data-i18n="arenaIdleDesc">
+                Quando aparecer o sinal verde «TOCA AGORA!», clica ou toca o mais depressa possível. Em Go/No-Go, não toques no sinal vermelho.
+              </div>
+            </div>
+
+            <!-- Post-session KSS rating strip -->
+            <div id="lab-post-kss-bar" class="row-wrap" style="margin-top:12px; display:none; justify-content:space-between; background:var(--bg-inset); padding:10px 12px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+              <label for="lab-kss-post" style="font-size:0.82rem; font-weight:600;" data-i18n="labKssPostPrompt">
+                Qual o teu nível de sonolência APÓS o estímulo (KSS 1-9)?
+              </label>
+              <div class="row-wrap">
+                <select id="lab-kss-post" class="select" style="width:auto;">
+                  <option value="1">1 — Extremamente alerta</option>
+                  <option value="2">2 — Muito alerta</option>
+                  <option value="3" selected>3 — Alerta</option>
+                  <option value="4">4 — Razoavelmente alerta</option>
+                  <option value="5">5 — Neutro</option>
+                  <option value="6">6 — Sinais de sono</option>
+                  <option value="7">7 — Sonolento</option>
+                  <option value="8">8 — Muito esforço</option>
+                  <option value="9">9 — Quase a dormir</option>
+                </select>
+                <button id="btn-save-lab-session" class="btn btn-emerald btn-sm" type="button" data-i18n="btnSaveSession">Guardar Sessão</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="labResultsTitle">Comparação por Estímulo</h2>
+                <p class="panel-subtitle" data-i18n="labResultsSub">
+                  Exporta o CSV para gerar gráficos automáticos com scripts/analyze_results.py.
+                </p>
+              </div>
+              <button id="btn-export-lab-csv" class="btn btn-secondary btn-sm" type="button" data-i18n="btnExportCsv">Exportar CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thPart">Part.</th>
+                    <th data-i18n="thCond">Estímulo</th>
+                    <th data-i18n="thMeanRt">TR Médio</th>
+                    <th data-i18n="thAccuracy">Precisão</th>
+                    <th data-i18n="thKss">KSS (Pré→Pós)</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-results-tbody">
+                  <tr><td colspan="5" class="empty-state" data-i18n="emptyLab">Ainda sem sessões registadas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: ALERT HISTORY & EXPORT
+         =================================================================== -->
+    <section id="tab-history" class="tab-panel" aria-labelledby="nav-history">
+      <div class="stack-md">
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histTotal">Alertas Totais</div>
+            <div id="hist-stat-total" class="metric-value">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histAvgRt">Tempo Resposta</div>
+            <div id="hist-stat-rt" class="metric-value">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histFalsePos">Falsos Alarmes</div>
+            <div id="hist-stat-fp" class="metric-value">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label" data-i18n="histThreshold">Limiar Adaptado</div>
+            <div id="hist-stat-thresh" class="metric-value">65%</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="histTableTitle">Registo de Episódios e Desafios Táteis</h2>
+              <p class="panel-subtitle" data-i18n="histTableSub">
+                Cada alerta guarda hora, pico de risco, nível de escalonamento e tempo no desafio tátil.
+              </p>
+            </div>
+            <div class="row-wrap">
+              <button id="btn-export-alerts-csv" class="btn btn-secondary btn-sm" type="button" data-i18n="btnExportCsv">Exportar CSV</button>
+              <button id="btn-clear-history" class="btn btn-secondary btn-sm" type="button" data-i18n="btnClear">Limpar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTime">Hora</th>
+                  <th data-i18n="thPeak">Pico Risco</th>
+                  <th data-i18n="thLevel">Nível</th>
+                  <th data-i18n="thStimuli">Estímulos</th>
+                  <th data-i18n="thChallengeRt">Desafio Tátil</th>
+                  <th data-i18n="thOutcome">Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-history-tbody">
+                <tr><td colspan="6" class="empty-state" data-i18n="emptyHistory">Nenhum episódio registado até ao momento.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: SETTINGS, STIMULI CUSTOMIZATION & EMERGENCY CONTACT
+         =================================================================== -->
+    <section id="tab-settings" class="tab-panel" aria-labelledby="nav-settings">
+      <div class="settings-grid">
+        <!-- Stimulus Personalization -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="setStimTitle">Personalização de Estímulos Sensoriais</h2>
+              <p class="panel-subtitle" data-i18n="setStimSub">
+                Ativa modalidades isoladamente ou em conjunto e testa no Amazfit GTR 2 / telemóvel.
+              </p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setVib">Estímulo Vibratório</div>
+              <div class="setting-help" data-i18n="setVibHelp">Vibração tátil no pulso (GTR 2) e telemóvel</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-vib" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setSound">Estímulo Sonoro</div>
+              <div class="setting-help" data-i18n="setSoundHelp">Sinal acústico (altifalante Bluetooth / telemóvel)</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-sound" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setVisual">Estímulo Visual</div>
+              <div class="setting-help" data-i18n="setVisualHelp">Notificação no ecrã AMOLED + alerta luminoso</div>
+            </div>
+            <label class="switch">
+              <input id="chk-stim-visual" type="checkbox" checked>
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-name" data-i18n="setIntensity">Intensidade dos Estímulos</div>
+              <div class="setting-help" data-i18n="setIntensityHelp">Ajusta força da vibração, volume e contraste</div>
+            </div>
+            <select id="sel-intensity" class="select" style="width:auto;">
+              <option value="low" data-i18n="intLow">Suave</option>
+              <option value="medium" selected data-i18n="intMed">Média</option>
+              <option value="high" data-i18n="intHigh">Forte</option>
+            </select>
+          </div>
+
+          <div class="row-wrap" style="margin-top:12px;">
+            <button id="btn-test-vib" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestVib">Testar Vibração</button>
+            <button id="btn-test-sound" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestSound">Testar Som</button>
+            <button id="btn-test-visual" class="btn btn-secondary btn-sm" type="button" data-i18n="btnTestVisual">Testar Visual</button>
+            <button id="btn-test-all" class="btn btn-primary btn-sm" type="button" data-i18n="btnTestAll">Testar Todos</button>
+          </div>
+
+          <div class="escalation-steps">
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:var(--accent-amber)">N1 (0–10s)</span>
+              <span data-i18n="esc1Desc">Vibração rítmica inicial + alerta visual âmbar no ecrã.</span>
+            </div>
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:#fb923c">N2 (10–20s)</span>
+              <span data-i18n="esc2Desc">Vibração forte pulsada + ecrã vermelho + notificação urgente ao GTR 2.</span>
+            </div>
+            <div class="esc-step">
+              <span class="esc-lvl" style="color:var(--accent-red)">N3 (&gt;20s)</span>
+              <span data-i18n="esc3Desc">Máxima intensidade (vibração + visual + som). Sem modo silencioso por segurança.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Contact & System -->
+        <div class="stack-md">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="emergTitle">Contacto de Emergência</h2>
+                <p class="panel-subtitle" data-i18n="emergSub">
+                  Acionado automaticamente se um alerta Nível 3 ficar sem resposta após 35 segundos (ou por SOS).
+                </p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="emerg-name" data-i18n="emergName">Nome do Contacto</label>
+                <input id="emerg-name" class="input" type="text" placeholder="Ex.: Mãe / Enc. Educação" value="Contacto de Confiança">
+              </div>
+              <div class="field">
+                <label for="emerg-phone" data-i18n="emergPhone">Número de Telefone</label>
+                <input id="emerg-phone" class="input" type="tel" placeholder="+351 9XX XXX XXX" value="+351900000000">
+              </div>
+              <div class="field full">
+                <label for="emerg-msg" data-i18n="emergMsg">Mensagem de Alerta</label>
+                <input id="emerg-msg" class="input" type="text" value="Alerta NarcoSense: possível episódio de sonolência sem resposta há mais de 35s. Por favor verifica se estou bem.">
+              </div>
+            </div>
+
+            <div class="setting-row" style="margin-top:8px;">
+              <div>
+                <div class="setting-name" data-i18n="emergSafeMode">Modo Simulação Segura (Apresentação)</div>
+                <div class="setting-help" data-i18n="emergSafeModeHelp">Mostra o envio simulado sem fazer chamadas/SMS reais na aula</div>
+              </div>
+              <label class="switch">
+                <input id="chk-emerg-safe" type="checkbox" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <button id="btn-save-emerg" class="btn btn-primary btn-sm" style="margin-top:10px;" type="button" data-i18n="btnSaveContact">
+              Guardar Contacto
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="sysTitle">Dispositivo, Atualizações e Equipa</h2>
+                <p class="panel-subtitle">NarcoSense v1.0.0 · Escola Secundária Gago Coutinho · 12.º CT4</p>
+              </div>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;" data-i18n="gtr2Note">
+              O Amazfit GTR 2 usa sistema proprietário fechado (sem loja de apps nativa). A NarcoSense funciona em arquitetura híbrida: recebe dados BLE do relógio (e sensores do telemóvel) e envia alertas vibratórios, visuais e sonoros diretamente para o pulso.
+            </p>
+            <div class="row-wrap">
+              <button id="btn-check-update" class="btn btn-secondary btn-sm" type="button" data-i18n="btnCheckUpdate">
+                Verificar Atualizações
+              </button>
+              <button id="btn-show-team" class="btn btn-secondary btn-sm" type="button" data-i18n="btnAboutTeam">
+                Equipa &amp; Aviso Legal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="app-nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <button id="nav-monitor" class="nav-btn active" type="button" data-tab="monitor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l2 1"/><path d="M9 2h6M9 22h6"/></svg>
+        <span data-i18n="navMonitor">Monitor</span>
+      </button>
+      <button id="nav-lab" class="nav-btn" type="button" data-tab="lab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+        <span data-i18n="navLab">Testes</span>
+      </button>
+      <button id="nav-history" class="nav-btn" type="button" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        <span data-i18n="navHistory">Histórico</span>
+      </button>
+      <button id="nav-settings" class="nav-btn" type="button" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navSettings">Definições</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Escalating Alert & Tactile Challenge Overlay -->
+  <div id="alert-overlay" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alert-title">
+    <div class="alert-card">
+      <div id="alert-level-tag" class="alert-level-tag badge-warn">NÍVEL 1 · AVISO INICIAL</div>
+      <h2 id="alert-title" class="alert-title" data-i18n="alertOverlayTitle">Sinais de Sonolência Detetados!</h2>
+      <p id="alert-instruction" class="alert-instruction" data-i18n="alertOverlayInstr">
+        Completa o desafio tátil por ordem (1 → 2 → 3) para confirmar que estás alerta.
+      </p>
+
+      <div class="alert-timer-row">
+        <span id="alert-elapsed">00.0 s</span>
+        <span id="alert-active-stim">Vibração · Visual</span>
+      </div>
+
+      <div id="tactile-arena" class="tactile-arena" aria-label="Desafio tátil 1 2 3"></div>
+
+      <div id="emergency-banner" class="emergency-banner"></div>
+
+      <div class="row-wrap" style="justify-content:center; margin-top:8px;">
+        <button id="btn-false-alarm" class="btn btn-secondary btn-sm" type="button" data-i18n="btnFalseAlarm">
+          Falso Alarme (Estava a estudar)
+        </button>
+        <button id="btn-alert-sos-now" class="btn btn-danger btn-sm" type="button" data-i18n="btnAlertSosNow">
+          Contactar Emergência Agora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experimental Disclaimer Modal -->
+  <div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disc-title">
+    <div class="modal-card stack-md">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="./assets/icon-192.png" alt="NarcoSense" style="width:44px; height:44px; border-radius:50%;">
+        <div>
+          <h2 id="disc-title" class="panel-title" data-i18n="modalDiscTitle">Aviso Experimental — NarcoSense</h2>
+          <p class="panel-subtitle">Biologia 12.º CT4 · Escola Secundária Gago Coutinho</p>
+        </div>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="modalDiscBody1">
+        A NarcoSense é um protótipo académico experimental desenvolvido por Beatriz David (n.º 2), Carolina Martins (n.º 3), Diana Fernandes (n.º 7) e Nicole Oliveiros (n.º 17), orientado pela Prof.ª Ana Huisman.
+      </p>
+      <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="modalDiscBody2">
+        Esta aplicação NÃO é um dispositivo médico certificado, não prevê nem impede clinicamente ataques de narcolepsia ou cataplexia e não substitui exames médicos (como a polissonografia) nem acompanhamento especializado.
+      </p>
+      <button id="btn-accept-disclaimer" class="btn btn-primary btn-block" type="button" data-i18n="btnAcceptDisc">
+        Compreendo — Continuar para a NarcoSense
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/sensors.js"></script>
+  <script src="./js/alerts.js"></script>
+  <script src="./js/reactionLab.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
