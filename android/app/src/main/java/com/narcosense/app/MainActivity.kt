@@ -4,18 +4,24 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import java.io.File
 
 /**
@@ -36,7 +42,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REQ_PERMISSIONS = 101
-        private const val REPO_RELEASES_URL = "https://github.com/Vicboop/NarcoSense/releases"
+        private const val REPO_RELEASES_URL = "http://vicentemateus.me/NarcoSense/materiais.html"
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -46,8 +52,41 @@ class MainActivity : AppCompatActivity() {
         WatchAlertBridge.ensureChannels(this)
         requestRuntimePermissions()
 
-        webView = WebView(this)
-        setContentView(webView)
+        val darkBg = Color.parseColor("#0A0F17")
+        window.decorView.setBackgroundColor(darkBg)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+
+        val rootContainer = FrameLayout(this).apply {
+            setBackgroundColor(darkBg)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        webView = WebView(this).apply {
+            setBackgroundColor(darkBg)
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+        rootContainer.addView(webView)
+        setContentView(rootContainer)
+
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, windowInsets ->
+            val bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            val bottomPadding = maxOf(bars.bottom, ime.bottom)
+            view.setPadding(bars.left, bars.top, bars.right, bottomPadding)
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(rootContainer)
 
         webView.settings.apply {
             javaScriptEnabled = true
