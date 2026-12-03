@@ -114,7 +114,7 @@ class NarcoAlertManager {
 
     public function fireStimuliForLevel(lvl as Number) as Void {
         if (vibEnabled && (Attention has :vibrate)) {
-            var pattern as Array<Attention.VibeProfile>;
+            var pattern;
             if (lvl == 1) {
                 pattern = [
                     new Attention.VibeProfile(65, 220),
