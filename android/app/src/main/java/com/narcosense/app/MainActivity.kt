@@ -14,8 +14,10 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -29,16 +31,17 @@ import java.io.File
  *
  * Carrega a interface NarcoSense (offline a partir de assets/web/index.html)
  * e liga-a aos recursos nativos Android:
- *  - Bluetooth LE (Amazfit GTR 2 / 0x180D)
+ *  - Bluetooth Universal (qualquer smartwatch/pulseira BLE ou emparelhado)
  *  - Serviço 24h em segundo plano + Acelerómetro nativo
- *  - Notificações urgentes enviadas para o ecrã e motor de vibração do Amazfit GTR 2
+ *  - Notificações urgentes enviadas para o ecrã e motor de vibração do smartwatch
  *  - Exportação direta de CSV para a pasta Documentos/Downloads
- *  - Contacto de emergência (SMS) e verificação de atualizações no GitHub
+ *  - Contacto de emergência (SMS) e verificação de atualizações
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var bleManager: BleHeartRateManager
+    private var devicePickerDialog: AlertDialog? = null
 
     companion object {
         private const val REQ_PERMISSIONS = 101
@@ -103,9 +106,9 @@ class MainActivity : AppCompatActivity() {
             onHeartRate = { bpm, rrMs ->
                 evalJs("window.onNativeBleHeartRate && window.onNativeBleHeartRate($bpm, $rrMs);")
             },
-            onConnectionState = { connected, name ->
-                val safeName = name.replace("'", "\\'")
-                evalJs("window.onNativeBleStatus && window.onNativeBleStatus($connected, '$safeName');")
+            onConnectionState = { connected, name, hasLiveHr ->
+                val safeName = name.replace("\\", "\\\\").replace("'", "\\'")
+                evalJs("window.onNativeBleStatus && window.onNativeBleStatus($connected, '$safeName', $hasLiveHr);")
             }
         )
 
@@ -116,6 +119,63 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.loadUrl("file:///android_asset/web/index.html")
+    }
+
+    private fun showUniversalWatchPicker() {
+        requestRuntimePermissions()
+        devicePickerDialog?.dismiss()
+
+        val discovered = mutableListOf<BleHeartRateManager.DiscoveredWatch>()
+        val labels = mutableListOf<String>()
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, labels)
+
+        val builder = AlertDialog.Builder(this)
+            .setTitle("Escolher Relógio / Dispositivo")
+            .setAdapter(adapter) { _, which ->
+                if (which in discovered.indices) {
+                    val chosen = discovered[which]
+                    bleManager.stopScan()
+                    bleManager.connectToDevice(chosen.device, chosen.name)
+                    Toast.makeText(
+                        this,
+                        "A ligar a ${chosen.name}...",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+            .setNegativeButton("Cancelar") { dialog, _ ->
+                bleManager.stopScan()
+                dialog.dismiss()
+            }
+
+        if (bleManager.isConnected()) {
+            builder.setNeutralButton("Desligar Relógio") { dialog, _ ->
+                bleManager.disconnect()
+                dialog.dismiss()
+            }
+        }
+
+        devicePickerDialog = builder.create().apply {
+            setOnDismissListener { bleManager.stopScan() }
+            show()
+        }
+
+        bleManager.startUniversalDiscovery(
+            onDeviceDiscovered = { watch ->
+                val tag = when {
+                    watch.hasHrAdvertised -> "FC BLE"
+                    watch.isBonded -> "Emparelhado"
+                    else -> "Bluetooth"
+                }
+                discovered.add(watch)
+                labels.add("${watch.name}  [$tag]")
+                adapter.notifyDataSetChanged()
+            },
+            onError = { err ->
+                Toast.makeText(this, err, Toast.LENGTH_LONG).show()
+                devicePickerDialog?.dismiss()
+            }
+        )
     }
 
     private fun evalJs(script: String) {
@@ -144,6 +204,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        devicePickerDialog?.dismiss()
         MonitoringService.onMovementSample = null
         bleManager.disconnect()
         super.onDestroy()
@@ -153,9 +214,7 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun connectBleWatch() {
             runOnUiThread {
-                requestRuntimePermissions()
-                bleManager.startScanAndConnect()
-                Toast.makeText(this@MainActivity, "A procurar Amazfit GTR 2 (BLE)...", Toast.LENGTH_SHORT).show()
+                showUniversalWatchPicker()
             }
         }
 

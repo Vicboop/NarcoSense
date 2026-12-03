@@ -41,7 +41,6 @@ window.NarcoSensors = (function () {
     if (rrMs && rrMs > 300 && rrMs < 1800) {
       updateRmssdFromRR(rrMs);
     }
-    onStatusChange("ble", "Amazfit GTR 2 (Android BLE)");
   };
 
   // Called by Kotlin Android bridge with real movement intensity (0-100)
@@ -49,13 +48,13 @@ window.NarcoSensors = (function () {
     livePhoneMovement = Math.max(0, Math.min(100, Math.round(movPct)));
   };
 
-  window.onNativeBleStatus = function (connected, deviceName) {
+  window.onNativeBleStatus = function (connected, deviceName, hasLiveHr) {
     if (connected) {
-      mode = "native_ble";
-      onStatusChange("ble", deviceName || "Amazfit GTR 2");
+      mode = hasLiveHr ? "native_ble" : "demo";
+      onStatusChange("ble", deviceName || "Smartwatch", Boolean(hasLiveHr));
     } else {
       mode = "demo";
-      onStatusChange("demo", "Modo Demo");
+      onStatusChange("demo", "Modo Demo", false);
     }
   };
 
@@ -111,13 +110,13 @@ window.NarcoSensors = (function () {
   }
 
   async function connectBleWatch() {
-    // Path A: Native Android APK Bluetooth Bridge
+    // Path A: Native Android APK Universal Bluetooth Device Picker
     if (hasNativeAndroid() && typeof window.NarcoAndroid.connectBleWatch === "function") {
       window.NarcoAndroid.connectBleWatch();
       return { ok: true, via: "android_native" };
     }
 
-    // Path B: Web Bluetooth API (Chrome on Android or Windows)
+    // Path B: Web Bluetooth API (Chrome/Edge on Android or Windows) — accepts ANY smartwatch/band
     if (!navigator.bluetooth) {
       return {
         ok: false,
@@ -127,33 +126,38 @@ window.NarcoSensors = (function () {
 
     try {
       bleDevice = await navigator.bluetooth.requestDevice({
-        filters: [
-          { services: [HR_SERVICE_UUID] },
-          { namePrefix: "Amazfit" },
-          { namePrefix: "GTR" },
-          { namePrefix: "Mi" }
-        ],
-        optionalServices: [HR_SERVICE_UUID]
+        acceptAllDevices: true,
+        optionalServices: [HR_SERVICE_UUID, 0x180f]
       });
+
+      const watchName = bleDevice.name || "Smartwatch Bluetooth";
 
       bleDevice.addEventListener("gattserverdisconnected", () => {
         mode = "demo";
-        onStatusChange("demo", "Desligado");
+        onStatusChange("demo", "Desligado", false);
       });
 
       const server = await bleDevice.gatt.connect();
-      const service = await server.getPrimaryService(HR_SERVICE_UUID);
-      const char = await service.getCharacteristic(HR_MEASUREMENT_UUID);
+      let hasLiveHr = false;
 
-      await char.startNotifications();
-      char.addEventListener("characteristicvaluechanged", (e) => {
-        const bpm = parseHeartRateValue(e.target.value);
-        currentSample.hr = bpm;
-      });
+      try {
+        const service = await server.getPrimaryService(HR_SERVICE_UUID);
+        const char = await service.getCharacteristic(HR_MEASUREMENT_UUID);
+        await char.startNotifications();
+        char.addEventListener("characteristicvaluechanged", (e) => {
+          const bpm = parseHeartRateValue(e.target.value);
+          currentSample.hr = bpm;
+        });
+        mode = "ble";
+        hasLiveHr = true;
+      } catch {
+        // Watch connected over BLE without exposing standard 0x180D Heart Rate -> universal compatibility mode
+        mode = "demo";
+        hasLiveHr = false;
+      }
 
-      mode = "ble";
-      onStatusChange("ble", bleDevice.name || "Amazfit GTR 2");
-      return { ok: true, via: "web_bluetooth", name: bleDevice.name || "Smartwatch BLE" };
+      onStatusChange("ble", watchName, hasLiveHr);
+      return { ok: true, via: "web_bluetooth", name: watchName, hasLiveHr };
     } catch (err) {
       return { ok: false, error: err.message || "Ligação cancelada." };
     }

@@ -360,24 +360,40 @@
     });
     $("btn-toggle-monitor").textContent = window.NarcoI18n.t("btnStopMonitor");
 
-    // Connect Amazfit GTR 2 BLE
+    // Connect any Bluetooth Smartwatch (Universal BLE / Android Picker)
     $("btn-connect-ble").addEventListener("click", async () => {
       const res = await window.NarcoSensors.connectBleWatch();
       if (res.ok) {
-        showToast(`Bluetooth BLE iniciado (${res.name || "Amazfit GTR 2"})`);
+        if (res.via === "android_native") {
+          return; // Native Android picker handles live toast feedback
+        }
+        const pt = window.NarcoI18n.getLang() === "pt";
+        if (res.hasLiveHr) {
+          showToast(pt ? `Ligado a ${res.name} (FC BLE em tempo real)` : `Connected to ${res.name} (Live BLE HR)`);
+        } else {
+          showToast(
+            pt
+              ? `Ligado a ${res.name} (modo compatível: alertas + simulador)`
+              : `Connected to ${res.name} (compatibility mode: alerts + simulator)`
+          );
+        }
       } else {
         showToast(res.error);
       }
     });
 
-    window.NarcoSensors.onStatus((status, label) => {
+    window.NarcoSensors.onStatus((status, label, hasLiveHr) => {
       const chip = $("connection-chip");
       const lbl = $("connection-label");
       const cap = $("watch-source-caption");
+      const pt = window.NarcoI18n.getLang() === "pt";
       if (status === "ble") {
+        const watchName = label || window.NarcoI18n.t("statusBle");
         chip.className = "status-chip connected";
-        lbl.textContent = label || window.NarcoI18n.t("statusBle");
-        cap.textContent = window.NarcoI18n.t("watchCaptionBle");
+        lbl.textContent = watchName;
+        cap.textContent = hasLiveHr
+          ? (pt ? `Ligado a ${watchName} · FC Bluetooth BLE em tempo real` : `Connected to ${watchName} · Live Bluetooth BLE HR`)
+          : (pt ? `Ligado a ${watchName} · Modo compatível (alertas no pulso)` : `Connected to ${watchName} · Compatibility mode (wrist alerts)`);
       } else {
         chip.className = "status-chip simulating";
         lbl.textContent = window.NarcoI18n.t("statusDemo");
