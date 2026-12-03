@@ -4,10 +4,25 @@
  * circular Amazfit GTR 2 e desenha o gráfico de telemetria em tempo real.
  */
 (function () {
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.0.3";
   let isMonitoring = true;
+  let activeTab = "monitor";
   let tickInterval = null;
   let toastTimer = null;
+
+  // Smooth 60 FPS telemetry & watch-ring animation state
+  const CHART_WINDOW_MS = 30000; // 30s continuously scrolling time window
+  const SAMPLE_PUSH_MS = 110;    // ~9 Hz interpolated waveform points for smooth curves
+  const chartStream = [];
+  let chartW = 0;
+  let chartH = 0;
+  let chartCtx = null;
+  let lastFrameTs = 0;
+  let lastPushTs = 0;
+  let lastTextSyncTs = 0;
+
+  let targetMetrics = { hr: 74, hrv: 46, movement: 62, risk: 12, alertThreshold: 65 };
+  let smoothMetrics = { hr: 74, hrv: 46, movement: 62, risk: 12 };
 
   const $ = (id) => document.getElementById(id);
 
@@ -49,11 +64,15 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-tab");
+        activeTab = target;
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
         document.querySelectorAll(".tab-panel").forEach((p) => {
           p.classList.toggle("active", p.id === `tab-${target}`);
         });
-        if (target === "monitor") drawTelemetryChart();
+        if (target === "monitor") {
+          resizeTelemetryCanvas();
+          renderTelemetryFrame(performance.now());
+        }
         if (target === "history") renderAlertHistory();
         if (target === "lab") renderLabTable();
       });
@@ -61,23 +80,54 @@
   }
 
   // =========================================================================
-  // Live Amazfit GTR 2 Circular Watch & Telemetry Chart Rendering
+  // Live Circular Watch & Smooth 60 FPS Telemetry Chart Rendering
   // =========================================================================
+  function seedChartStream() {
+    if (chartStream.length > 0) return;
+    const now = performance.now();
+    const steps = 60;
+    for (let i = steps; i >= 0; i--) {
+      const t = now - (i / steps) * CHART_WINDOW_MS;
+      const wave = Math.sin(i * 0.35) * 1.1;
+      chartStream.push({
+        t,
+        hr: 74 + wave,
+        movement: 62 + Math.cos(i * 0.25) * 2.5,
+        risk: 12 + Math.sin(i * 0.2) * 0.8
+      });
+    }
+    lastPushTs = now;
+  }
+
+  function resizeTelemetryCanvas() {
+    const canvas = $("telemetry-canvas");
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    chartW = rect.width;
+    chartH = rect.height;
+    chartCtx = canvas.getContext("2d");
+    chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
   function updateWatchAndMetrics(res) {
+    // Feed targets to the 60 FPS interpolator
+    targetMetrics.hr = res.hr;
+    targetMetrics.hrv = res.hrv;
+    targetMetrics.movement = res.movement;
+    targetMetrics.risk = res.risk;
+    targetMetrics.alertThreshold = res.alertThreshold;
+
     // Watch clock
     const nowStr = new Date().toLocaleTimeString("pt-PT", { hour12: false });
     $("watch-clock").textContent = nowStr;
-
-    // Watch center risk + ring progress
-    $("watch-risk-value").textContent = `${res.risk}%`;
-    $("watch-hr").textContent = String(res.hr);
-    $("watch-hrv").textContent = String(res.hrv);
-    $("watch-mov").textContent = `${res.movement}%`;
-
-    const circumference = 753.98;
-    const offset = circumference * (1 - res.risk / 100);
-    const ring = $("watch-ring-progress");
-    ring.style.strokeDashoffset = offset.toFixed(1);
 
     let ringColor = "#10b981";
     let stateKey = "stateAlert";
@@ -96,26 +146,21 @@
       riskNoteKey = "riskLow";
     }
 
-    ring.style.stroke = ringColor;
+    $("watch-ring-progress").style.stroke = ringColor;
     const stateLbl = $("watch-state-label");
     stateLbl.textContent = window.NarcoI18n.t(stateKey);
     stateLbl.style.color = ringColor;
 
-    // Telemetry strip
-    $("metric-hr").innerHTML = `${res.hr} <span style="font-size:0.75rem;color:var(--text-muted)">bpm</span>`;
+    // Telemetry strip metadata (avoiding expensive innerHTML rebuilds)
     const sign = res.hrDeltaPct > 0 ? "+" : "";
     $("metric-hr-delta").textContent = `${sign}${res.hrDeltaPct}% vs base`;
 
-    $("metric-hrv").innerHTML = `${res.hrv} <span style="font-size:0.75rem;color:var(--text-muted)">ms</span>`;
     $("metric-hrv-note").textContent =
       res.hrv > res.baselineHrv * 1.18
         ? window.NarcoI18n.t("hrvParaShift")
         : window.NarcoI18n.t("hrvAutonomic");
 
-    $("metric-mov").textContent = `${res.movement}%`;
     $("metric-immobile").textContent = `Imóvel: ${res.immobileSeconds}s`;
-
-    $("metric-risk").textContent = `${res.risk}%`;
     $("metric-risk").style.color = ringColor;
     $("metric-risk-note").textContent = window.NarcoI18n.t(riskNoteKey);
 
@@ -168,37 +213,142 @@
     if (res.shouldTriggerAlert && !window.NarcoAlerts.isActive()) {
       window.NarcoAlerts.startEscalatingAlert(res.risk, "Multi-sensor (FC + VFC + Imobilidade)");
     }
-
-    drawTelemetryChart();
   }
 
-  function drawTelemetryChart() {
-    const canvas = $("telemetry-canvas");
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
+  function drawSmoothSpline(ctx, pts, color, lineWidth, fillGrad) {
+    if (pts.length < 2) return;
 
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    const ctx = canvas.getContext("2d");
-    ctx.scale(dpr, dpr);
+    // Optional soft vertical gradient fill underneath spline
+    if (fillGrad) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+        const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.lineTo(last.x, fillGrad.bottomY);
+      ctx.lineTo(pts[0].x, fillGrad.bottomY);
+      ctx.closePath();
+      ctx.fillStyle = fillGrad.gradient;
+      ctx.fill();
+    }
 
-    const W = rect.width;
-    const H = rect.height;
-    const padL = 28, padR = 8, padT = 12, padB = 18;
+    // Crisp smooth Bezier curve
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+      const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+    }
+    const endPt = pts[pts.length - 1];
+    ctx.lineTo(endPt.x, endPt.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    // Glowing live head marker at right edge
+    ctx.beginPath();
+    ctx.arc(endPt.x, endPt.y, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.28;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(endPt.x, endPt.y, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function renderTelemetryFrame(now) {
+    if (!lastFrameTs) lastFrameTs = now;
+    const dt = Math.min(0.1, Math.max(0.001, (now - lastFrameTs) / 1000));
+    lastFrameTs = now;
+
+    if (isMonitoring) {
+      // Smooth exponential interpolation (frame-rate independent)
+      const alpha = 1 - Math.exp(-dt * 4.2);
+      smoothMetrics.hr += (targetMetrics.hr - smoothMetrics.hr) * alpha;
+      smoothMetrics.hrv += (targetMetrics.hrv - smoothMetrics.hrv) * alpha;
+      smoothMetrics.movement += (targetMetrics.movement - smoothMetrics.movement) * alpha;
+      smoothMetrics.risk += (targetMetrics.risk - smoothMetrics.risk) * alpha;
+
+      // Push high-frequency interpolated waveform point
+      if (now - lastPushTs >= SAMPLE_PUSH_MS) {
+        const breath = Math.sin(now * 0.0024) * 0.45;
+        chartStream.push({
+          t: now,
+          hr: smoothMetrics.hr + breath,
+          movement: Math.max(0, Math.min(100, smoothMetrics.movement)),
+          risk: Math.max(0, Math.min(100, smoothMetrics.risk))
+        });
+        lastPushTs = now;
+        const cutoff = now - CHART_WINDOW_MS - 1500;
+        while (chartStream.length > 2 && chartStream[0].t < cutoff) {
+          chartStream.shift();
+        }
+      }
+    }
+
+    // Only touch DOM/Canvas when Monitor tab is visible
+    if (activeTab !== "monitor" || document.hidden) return;
+
+    // Smooth 60 FPS watch ring animation
+    const circumference = 753.98;
+    const smoothRisk = Math.max(0, Math.min(100, smoothMetrics.risk));
+    const ring = $("watch-ring-progress");
+    if (ring) {
+      ring.style.strokeDashoffset = (circumference * (1 - smoothRisk / 100)).toFixed(2);
+    }
+
+    // Update live numeric readouts smoothly (~10 Hz to avoid unnecessary text reflows)
+    if (now - lastTextSyncTs >= 100) {
+      lastTextSyncTs = now;
+      const dispRisk = Math.round(smoothRisk);
+      const dispHr = Math.round(smoothMetrics.hr);
+      const dispHrv = Math.round(smoothMetrics.hrv);
+      const dispMov = Math.round(smoothMetrics.movement);
+
+      $("watch-risk-value").textContent = `${dispRisk}%`;
+      $("watch-hr").textContent = String(dispHr);
+      $("watch-hrv").textContent = String(dispHrv);
+      $("watch-mov").textContent = `${dispMov}%`;
+
+      const hrEl = $("metric-hr");
+      if (hrEl && hrEl.firstChild) hrEl.firstChild.nodeValue = `${dispHr} `;
+      const hrvEl = $("metric-hrv");
+      if (hrvEl && hrvEl.firstChild) hrvEl.firstChild.nodeValue = `${dispHrv} `;
+      $("metric-mov").textContent = `${dispMov}%`;
+      $("metric-risk").textContent = `${dispRisk}%`;
+    }
+
+    if (!chartCtx || chartW === 0 || chartH === 0) {
+      resizeTelemetryCanvas();
+      if (!chartCtx || chartW === 0 || chartH === 0) return;
+    }
+
+    const ctx = chartCtx;
+    const W = chartW;
+    const H = chartH;
+    const padL = 28, padR = 12, padT = 12, padB = 18;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
+    const bottomY = padT + plotH;
 
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle horizontal guide lines (0, 50, 100)
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+    // Subtle horizontal grid lines (0, 25, 50, 75, 100)
     ctx.lineWidth = 1;
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.fillStyle = "#64748b";
     [0, 50, 100].forEach((val) => {
       const y = padT + plotH * (1 - val / 100);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
       ctx.beginPath();
       ctx.moveTo(padL, y);
       ctx.lineTo(W - padR, y);
@@ -207,39 +357,72 @@
     });
 
     // Alert threshold dashed line
-    const st = window.NarcoEngine.getState();
-    const threshY = padT + plotH * (1 - st.alertThreshold / 100);
+    const threshY = padT + plotH * (1 - targetMetrics.alertThreshold / 100);
     ctx.save();
     ctx.strokeStyle = "rgba(239, 68, 68, 0.45)";
-    ctx.setLineDash([4, 4]);
+    ctx.setLineDash([5, 4]);
     ctx.beginPath();
     ctx.moveTo(padL, threshY);
     ctx.lineTo(W - padR, threshY);
     ctx.stroke();
     ctx.restore();
 
-    const data = window.NarcoEngine.getHistory();
-    if (data.length < 2) return;
+    if (chartStream.length < 2) return;
 
-    function drawSeries(getter, color, width = 2) {
-      ctx.beginPath();
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineJoin = "round";
-      data.forEach((pt, idx) => {
-        const x = padL + (idx / Math.max(1, data.length - 1)) * plotW;
-        const norm = Math.max(0, Math.min(100, getter(pt)));
-        const y = padT + plotH * (1 - norm / 100);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
+    // Map stream continuously onto sliding 30s time window (60 FPS smooth scrolling!)
+    const refNow = isMonitoring ? now : chartStream[chartStream.length - 1].t;
+    const hrPts = [];
+    const movPts = [];
+    const riskPts = [];
+
+    for (let i = 0; i < chartStream.length; i++) {
+      const pt = chartStream[i];
+      const age = refNow - pt.t;
+      const frac = 1 - age / CHART_WINDOW_MS;
+      const x = padL + frac * plotW;
+
+      const hrNorm = Math.max(0, Math.min(100, ((pt.hr - 40) / 80) * 100));
+      const movNorm = Math.max(0, Math.min(100, pt.movement));
+      const riskNorm = Math.max(0, Math.min(100, pt.risk));
+
+      hrPts.push({ x, y: padT + plotH * (1 - hrNorm / 100) });
+      movPts.push({ x, y: padT + plotH * (1 - movNorm / 100) });
+      riskPts.push({ x, y: padT + plotH * (1 - riskNorm / 100) });
     }
 
-    // Scale HR 40..120 bpm to 0..100 for clean visual comparison alongside Movement & Risk
-    drawSeries((p) => ((p.hr - 40) / 80) * 100, "#0ea5b7", 2);
-    drawSeries((p) => p.movement, "#10b981", 1.8);
-    drawSeries((p) => p.risk, "#ef4444", 2.4);
+    // Clip waveforms cleanly inside plot area
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT - 4, plotW + 6, plotH + 8);
+    ctx.clip();
+
+    // Soft area fill under Risk and HR
+    const riskGrad = ctx.createLinearGradient(0, padT, 0, bottomY);
+    riskGrad.addColorStop(0, "rgba(239, 68, 68, 0.24)");
+    riskGrad.addColorStop(1, "rgba(239, 68, 68, 0.0)");
+
+    const hrGrad = ctx.createLinearGradient(0, padT, 0, bottomY);
+    hrGrad.addColorStop(0, "rgba(14, 165, 183, 0.16)");
+    hrGrad.addColorStop(1, "rgba(14, 165, 183, 0.0)");
+
+    drawSmoothSpline(ctx, movPts, "#10b981", 1.8, null);
+    drawSmoothSpline(ctx, hrPts, "#0ea5b7", 2.1, { gradient: hrGrad, bottomY });
+    drawSmoothSpline(ctx, riskPts, "#ef4444", 2.4, { gradient: riskGrad, bottomY });
+
+    ctx.restore();
+  }
+
+  function startAnimationLoop() {
+    const loop = (now) => {
+      renderTelemetryFrame(now);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  function drawTelemetryChart() {
+    resizeTelemetryCanvas();
+    renderTelemetryFrame(performance.now());
   }
 
   // =========================================================================
@@ -431,13 +614,14 @@
       });
     });
 
-    // Manual Sliders
+    // Manual Sliders (instant response on chart and watch!)
     ["hr", "hrv", "mov"].forEach((key) => {
       const slider = $(`slider-${key}`);
       slider.addEventListener("input", () => {
         const val = Number(slider.value);
         const mapKey = key === "mov" ? "movement" : key;
         window.NarcoSensors.setManualValues({ [mapKey]: val });
+        targetMetrics[mapKey] = val;
         $(`slider-${key}-val`).textContent =
           key === "hr" ? `${val} bpm` : key === "hrv" ? `${val} ms` : `${val}%`;
         document.querySelectorAll(".scenario-btn").forEach((b) => b.classList.remove("active"));
@@ -592,7 +776,16 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Main 1 Hz physiological monitoring loop
+    // Seed rolling chart and launch smooth 60 FPS animation loop
+    seedChartStream();
+    resizeTelemetryCanvas();
+    const chartBox = document.querySelector(".chart-container");
+    if (chartBox && typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => resizeTelemetryCanvas()).observe(chartBox);
+    }
+    window.addEventListener("resize", resizeTelemetryCanvas);
+
+    // Main 1 Hz physiological engine loop (exact timers & anti-false-positive logic)
     const tick = () => {
       if (!isMonitoring) return;
       const raw = window.NarcoSensors.nextSample();
@@ -601,7 +794,7 @@
     };
     tick();
     tickInterval = setInterval(tick, 1000);
-    window.addEventListener("resize", drawTelemetryChart);
+    startAnimationLoop();
   }
 
   document.addEventListener("DOMContentLoaded", init);

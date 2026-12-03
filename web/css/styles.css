@@ -94,9 +94,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   z-index: 40;
   min-height: var(--header-height);
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(10, 15, 23, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 15, 23, 0.97);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -270,9 +268,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   z-index: 45;
   height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: rgba(13, 19, 29, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(13, 19, 29, 0.98);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -535,7 +531,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   stroke: var(--accent-emerald);
   stroke-width: 7;
   stroke-linecap: round;
-  transition: stroke-dashoffset 450ms ease, stroke 300ms ease;
+  transition: stroke 260ms ease;
+  will-change: stroke-dashoffset;
 }
 
 .watch-top-meta {
