@@ -24,22 +24,31 @@ A **NarcoSense** é um protótipo académico experimental. **Não é um disposit
 | [`assets/diagrams/`](assets/diagrams/) | 3 esquemas científicos (300 DPI) prontos a usar na apresentação Canva: *Tipo 1 vs Tipo 2*, *Via Recetores Sensoriais → SNC* e *Arquitetura Técnica GTR 2*. |
 | [`docs/guiao_apresentacao_e_defesa.md`](docs/guiao_apresentacao_e_defesa.md) | Guião completo para a apresentação oral de 11 de dezembro (dividido igualmente pelas 4 alunas), explicação simples do código e 12 perguntas prováveis da professora. |
 | [`docs/guia_ligacao_amazfit_gtr2.md`](docs/guia_ligacao_amazfit_gtr2.md) | Passo a passo para instalar `NarcoSense.apk` no Android e emparelhar com o **Amazfit GTR 2**. |
-| [`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml) | Compilação automática do `NarcoSense-latest.apk` no **GitHub Actions** a cada alteração (funciona mesmo com o repositório **privado**!). |
+| [`docs/revisao_documentos.md`](docs/revisao_documentos.md) | Relatório dos erros encontrados e corrigidos nos documentos Word originais. |
+| [`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml) | Compilação automática do `NarcoSense-latest.apk` no **GitHub Actions** a cada alteração. |
+
+---
+
+## Ligações Públicas Diretas
+
+- **Abrir App Web / Demo ao Vivo (iPhone, Android e Windows):** https://vicboop.github.io/NarcoSense/
+- **Descarregar App Android (`NarcoSense.apk`):** https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/NarcoSense.apk
+- **Descarregar Demo Offline (ficheiro único HTML):** https://github.com/Vicboop/NarcoSense/releases/download/v1.0.0/NarcoSense_Demo_Standalone.html
+- **Todos os Ficheiros de Transferência (Release `v1.0.0`):** https://github.com/Vicboop/NarcoSense/releases/tag/v1.0.0
 
 ---
 
 ## Como usar rapidamente
 
 ### 1. Abrir a App no Computador ou Telemóvel (Web / PWA)
-- Abre `web/index.html` diretamente no navegador (Chrome / Edge / Safari), ou inicia um servidor local:
+- Abre diretamente **https://vicboop.github.io/NarcoSense/** no Chrome, Edge ou Safari (no iPhone/Android podes usar *Adicionar ao ecrã principal*), ou executa localmente:
   ```bash
   python3 -m http.server 8080 --directory web
   ```
   Depois abre `http://localhost:8080`.
 
-### 2. Obter o APK Android atualizado automaticamente (Repositório Privado)
-- Sempre que houver um `push` na branch `main`, o **GitHub Actions** compila automaticamente um novo **`NarcoSense-latest.apk`**.
-- Basta ir ao separador **Actions** deste repositório → último workflow → transferir o artefacto **`NarcoSense-Android-APK`**.
+### 2. Obter o APK Android atualizado automaticamente
+- Descarrega diretamente em [Releases (`v1.0.0`)](https://github.com/Vicboop/NarcoSense/releases/tag/v1.0.0) ou, para builds mais recentes da branch `main`, acede ao separador **Actions → Build NarcoSense Android APK → `NarcoSense-Android-APK`**.
 
 ### 3. Gerar Gráficos Automáticos dos Testes Experimentais
 ```bash
