@@ -31,7 +31,7 @@ import java.io.File
  *
  * Carrega a interface NarcoSense (offline a partir de assets/web/index.html)
  * e liga-a aos recursos nativos Android:
- *  - Bluetooth Universal (qualquer smartwatch/pulseira BLE ou emparelhado)
+ *  - Descoberta BLE universal; FC em tempo real apenas para dispositivos com perfil padrão 0x180D
  *  - Serviço 24h em segundo plano + Acelerómetro nativo
  *  - Notificações urgentes enviadas para o ecrã e motor de vibração do smartwatch
  *  - Exportação direta de CSV para a pasta Documentos/Downloads
@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var bleManager: BleHeartRateManager
     private var devicePickerDialog: AlertDialog? = null
+    private var resumeWatchPickerAfterPermission = false
 
     companion object {
         private const val REQ_PERMISSIONS = 101
@@ -53,8 +54,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         WatchAlertBridge.ensureChannels(this)
-        requestRuntimePermissions()
-
         val darkBg = Color.parseColor("#0A0F17")
         window.decorView.setBackgroundColor(darkBg)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -122,7 +121,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showUniversalWatchPicker() {
-        requestRuntimePermissions()
+        if (!hasBluetoothPermissions()) {
+            resumeWatchPickerAfterPermission = true
+            requestRuntimePermissions()
+            return
+        }
         devicePickerDialog?.dismiss()
 
         val discovered = mutableListOf<BleHeartRateManager.DiscoveredWatch>()
@@ -167,8 +170,14 @@ class MainActivity : AppCompatActivity() {
                     watch.isBonded -> "Emparelhado"
                     else -> "Bluetooth"
                 }
-                discovered.add(watch)
-                labels.add("${watch.name}  [$tag]")
+                val existingIndex = discovered.indexOfFirst { it.address == watch.address }
+                if (existingIndex >= 0) {
+                    discovered[existingIndex] = watch
+                    labels[existingIndex] = "${watch.name}  [$tag]"
+                } else {
+                    discovered.add(watch)
+                    labels.add("${watch.name}  [$tag]")
+                }
                 adapter.notifyDataSetChanged()
             },
             onError = { err ->
@@ -192,14 +201,39 @@ class MainActivity : AppCompatActivity() {
         } else {
             needed.add(Manifest.permission.ACCESS_FINE_LOCATION)
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            needed.add(Manifest.permission.POST_NOTIFICATIONS)
-        }
         val missing = needed.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
         if (missing.isNotEmpty()) {
             ActivityCompat.requestPermissions(this, missing.toTypedArray(), REQ_PERMISSIONS)
+        }
+    }
+
+    private fun hasBluetoothPermissions(): Boolean {
+        val required = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+        } else {
+            listOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+        return required.all {
+            ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    @Deprecated("Deprecated in Android, retained for compatibility with the current permission flow")
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQ_PERMISSIONS || !resumeWatchPickerAfterPermission) return
+
+        resumeWatchPickerAfterPermission = false
+        if (hasBluetoothPermissions()) {
+            showUniversalWatchPicker()
+        } else {
+            Toast.makeText(this, "Permite o acesso Bluetooth para procurar o relógio.", Toast.LENGTH_LONG).show()
         }
     }
 

@@ -1,11 +1,11 @@
 /**
- * NarcoSense — Hub Unificado de Sensores (Amazfit GTR 2 BLE + Android Nativo + Simulador)
+ * NarcoSense — Sensores BLE padrão + Android nativo + simulador
  * ---------------------------------------------------------------------------------------
  * Fontes suportadas por ordem de prioridade:
  * 1. Ponte Android Nativa (window.NarcoAndroid): quando instalada como APK no Android,
- *    lê Bluetooth BLE real (Heart Rate Service 0x180D) do Amazfit GTR 2 e acelerómetro nativo.
- * 2. Web Bluetooth API (Chrome Android / Windows): liga diretamente a qualquer dispositivo
- *    BLE com Heart Rate Service (0x180D), incluindo Amazfit GTR 2 com "Partilha de FC" ativa.
+ *    lê sensores que exponham Heart Rate Service padrão 0x180D e o acelerómetro nativo.
+ * 2. Web Bluetooth API: liga a sensores que exponham Heart Rate Service padrão 0x180D.
+ *    O Amazfit GTR 2 usa protocolo próprio e não é assumido como fonte BLE padrão.
  * 3. Acelerómetro real do telemóvel (DeviceMotion API) opcional.
  * 4. Modo Demonstração / Simulador Fisiológico para a apresentação em sala de aula.
  */
@@ -54,7 +54,7 @@ window.NarcoSensors = (function () {
       onStatusChange("ble", deviceName || "Smartwatch", Boolean(hasLiveHr));
     } else {
       mode = "demo";
-      onStatusChange("demo", "Modo Demo", false);
+      onStatusChange("disconnected", deviceName || "Modo Demo", false);
     }
   };
 
@@ -116,7 +116,7 @@ window.NarcoSensors = (function () {
       return { ok: true, via: "android_native" };
     }
 
-    // Path B: Web Bluetooth API (Chrome/Edge on Android or Windows) — accepts ANY smartwatch/band
+    // Path B: Web Bluetooth API — escolhe um sensor BLE padrão compatível.
     if (!navigator.bluetooth) {
       return {
         ok: false,
@@ -151,7 +151,7 @@ window.NarcoSensors = (function () {
         mode = "ble";
         hasLiveHr = true;
       } catch {
-        // Watch connected over BLE without exposing standard 0x180D Heart Rate -> universal compatibility mode
+        // GATT ligado, mas sem perfil padrão de FC -> não há leitura cardíaca real.
         mode = "demo";
         hasLiveHr = false;
       }

@@ -1471,7 +1471,7 @@ tr:last-child td {
           </div>
 
           <div class="watch-model-caption" id="watch-source-caption" data-i18n="watchCaptionDemo">
-            Smartwatch Bluetooth · Simulador + Ponte BLE Universal
+            Demonstração · os valores apresentados não são leituras do relógio
           </div>
 
           <div class="watch-actions">
@@ -1945,7 +1945,7 @@ tr:last-child td {
               </div>
             </div>
             <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;" data-i18n="gtr2Note">
-              O Amazfit GTR 2 usa sistema proprietário fechado (sem loja de apps nativa). A NarcoSense funciona em arquitetura híbrida: recebe dados BLE do relógio (e sensores do telemóvel) e envia alertas vibratórios, visuais e sonoros diretamente para o pulso.
+              A NarcoSense lê FC em sensores que anunciem o perfil BLE padrão 0x180D. O Amazfit GTR 2 usa protocolo próprio; estar emparelhado no Zepp não garante leitura BLE direta nesta versão.
             </p>
             <div class="row-wrap">
               <button id="btn-check-update" class="btn btn-secondary btn-sm" type="button" data-i18n="btnCheckUpdate">
@@ -2048,6 +2048,8 @@ window.NarcoI18n = (function () {
       appSubtitle: "Apoio Experimental · Smartwatches",
       statusDemo: "Modo Demo",
       statusBle: "Relógio Ligado",
+      statusNoHeartRate: "Sem FC real",
+      statusDisconnected: "Sem ligação BLE",
       statusNative: "Android 24h",
       disclaimerShortTitle: "Protótipo Experimental (Biologia 12.º CT4):",
       disclaimerShortBody: "Não é um dispositivo médico e não substitui diagnóstico ou tratamento clínico.",
@@ -2058,8 +2060,10 @@ window.NarcoI18n = (function () {
       stateCritical: "ALERTA ATIVO",
       riskIndexLabel: "Risco de Sonolência",
       lblMovShort: "MOV",
-      watchCaptionDemo: "Smartwatch Bluetooth · Simulador + Ponte BLE Universal",
+      watchCaptionDemo: "Demonstração · os valores apresentados não são leituras do relógio",
       watchCaptionBle: "Ligado por Bluetooth BLE ao smartwatch (tempo real)",
+      watchCaptionNoHeartRate: "{name}: sem leitura de FC. Emparelhar não significa que o relógio transmita dados BLE.",
+      watchCaptionDisconnected: "Sem ligação ao relógio ({name}). Os valores apresentados são demonstração.",
       btnStartMonitor: "Iniciar 24h",
       btnStopMonitor: "Pausar",
       btnConnectWatch: "Ligar Relógio (BLE)",
@@ -2188,7 +2192,7 @@ window.NarcoI18n = (function () {
       emergSafeModeHelp: "Mostra o envio simulado sem fazer chamadas/SMS reais na aula",
       btnSaveContact: "Guardar Contacto",
       sysTitle: "Dispositivo, Atualizações e Equipa",
-      gtr2Note: "O Amazfit GTR 2 usa sistema proprietário fechado (sem loja de apps nativa). A NarcoSense funciona em arquitetura híbrida: recebe dados BLE do relógio (e sensores do telemóvel) e envia alertas vibratórios, visuais e sonoros diretamente para o pulso.",
+      gtr2Note: "A NarcoSense lê FC em sensores que anunciem o perfil BLE padrão 0x180D. O Amazfit GTR 2 usa protocolo próprio; estar emparelhado no Zepp não garante leitura BLE direta nesta versão.",
       btnCheckUpdate: "Verificar Atualizações",
       btnAboutTeam: "Equipa & Aviso Legal",
       navMonitor: "Monitor",
@@ -2217,6 +2221,8 @@ window.NarcoI18n = (function () {
       appSubtitle: "Experimental Support · Smartwatches",
       statusDemo: "Demo Mode",
       statusBle: "Watch Connected",
+      statusNoHeartRate: "No live HR",
+      statusDisconnected: "BLE disconnected",
       statusNative: "Android 24h",
       disclaimerShortTitle: "Experimental Prototype (12th Grade Biology):",
       disclaimerShortBody: "Not a certified medical device and does not replace clinical diagnosis or treatment.",
@@ -2227,8 +2233,10 @@ window.NarcoI18n = (function () {
       stateCritical: "ACTIVE ALERT",
       riskIndexLabel: "Drowsiness Risk",
       lblMovShort: "MOV",
-      watchCaptionDemo: "Bluetooth Smartwatch · Simulator + Universal BLE Bridge",
+      watchCaptionDemo: "Demo · displayed values are not readings from the watch",
       watchCaptionBle: "Connected via Bluetooth BLE to smartwatch (Live)",
+      watchCaptionNoHeartRate: "{name}: no HR reading. Pairing does not mean the watch broadcasts BLE data.",
+      watchCaptionDisconnected: "Could not connect to the watch ({name}). Displayed values are demo data.",
       btnStartMonitor: "Start 24h",
       btnStopMonitor: "Pause",
       btnConnectWatch: "Connect Watch (BLE)",
@@ -2357,7 +2365,7 @@ window.NarcoI18n = (function () {
       emergSafeModeHelp: "Shows simulated dispatch without placing real calls/SMS in class",
       btnSaveContact: "Save Contact",
       sysTitle: "Device, Updates & Team",
-      gtr2Note: "Amazfit GTR 2 runs a closed proprietary RTOS (no third-party watch app store). NarcoSense uses a hybrid architecture: it reads BLE sensor data from the watch/phone and pushes vibratory, visual, and audio alerts directly to your wrist.",
+      gtr2Note: "NarcoSense reads HR from sensors that expose the standard BLE 0x180D profile. Amazfit GTR 2 uses a proprietary protocol; pairing it with Zepp does not guarantee direct BLE readings in this version.",
       btnCheckUpdate: "Check for Updates",
       btnAboutTeam: "Team & Medical Notice",
       navMonitor: "Monitor",
@@ -2612,13 +2620,13 @@ window.NarcoEngine = (function () {
 </script>
   <script>
 /**
- * NarcoSense — Hub Unificado de Sensores (Amazfit GTR 2 BLE + Android Nativo + Simulador)
+ * NarcoSense — Sensores BLE padrão + Android nativo + simulador
  * ---------------------------------------------------------------------------------------
  * Fontes suportadas por ordem de prioridade:
  * 1. Ponte Android Nativa (window.NarcoAndroid): quando instalada como APK no Android,
- *    lê Bluetooth BLE real (Heart Rate Service 0x180D) do Amazfit GTR 2 e acelerómetro nativo.
- * 2. Web Bluetooth API (Chrome Android / Windows): liga diretamente a qualquer dispositivo
- *    BLE com Heart Rate Service (0x180D), incluindo Amazfit GTR 2 com "Partilha de FC" ativa.
+ *    lê sensores que exponham Heart Rate Service padrão 0x180D e o acelerómetro nativo.
+ * 2. Web Bluetooth API: liga a sensores que exponham Heart Rate Service padrão 0x180D.
+ *    O Amazfit GTR 2 usa protocolo próprio e não é assumido como fonte BLE padrão.
  * 3. Acelerómetro real do telemóvel (DeviceMotion API) opcional.
  * 4. Modo Demonstração / Simulador Fisiológico para a apresentação em sala de aula.
  */
@@ -2667,7 +2675,7 @@ window.NarcoSensors = (function () {
       onStatusChange("ble", deviceName || "Smartwatch", Boolean(hasLiveHr));
     } else {
       mode = "demo";
-      onStatusChange("demo", "Modo Demo", false);
+      onStatusChange("disconnected", deviceName || "Modo Demo", false);
     }
   };
 
@@ -2764,7 +2772,7 @@ window.NarcoSensors = (function () {
         mode = "ble";
         hasLiveHr = true;
       } catch {
-        // Watch connected over BLE without exposing standard 0x180D Heart Rate -> universal compatibility mode
+        // GATT ligado, mas sem perfil padrão de FC -> não há leitura cardíaca real.
         mode = "demo";
         hasLiveHr = false;
       }
@@ -3519,7 +3527,7 @@ window.NarcoReactionLab = (function () {
  * circular Amazfit GTR 2 e desenha o gráfico de telemetria em tempo real.
  */
 (function () {
-  const APP_VERSION = "1.0.3";
+  const APP_VERSION = "1.0.4";
   let isMonitoring = true;
   let activeTab = "monitor";
   let tickInterval = null;
@@ -4058,7 +4066,7 @@ window.NarcoReactionLab = (function () {
     });
     $("btn-toggle-monitor").textContent = window.NarcoI18n.t("btnStopMonitor");
 
-    // Connect any Bluetooth Smartwatch (Universal BLE / Android Picker)
+    // Choose a watch or BLE device; real HR requires the standard Heart Rate profile.
     $("btn-connect-ble").addEventListener("click", async () => {
       const res = await window.NarcoSensors.connectBleWatch();
       if (res.ok) {
@@ -4071,8 +4079,8 @@ window.NarcoReactionLab = (function () {
         } else {
           showToast(
             pt
-              ? `Ligado a ${res.name} (modo compatível: alertas + simulador)`
-              : `Connected to ${res.name} (compatibility mode: alerts + simulator)`
+              ? `Ligado a ${res.name}, mas sem leitura de FC real. Os valores ficam em demonstração.`
+              : `Connected to ${res.name}, but no live HR data. Values remain in demo mode.`
           );
         }
       } else {
@@ -4085,13 +4093,21 @@ window.NarcoReactionLab = (function () {
       const lbl = $("connection-label");
       const cap = $("watch-source-caption");
       const pt = window.NarcoI18n.getLang() === "pt";
-      if (status === "ble") {
+      if (status === "ble" && hasLiveHr) {
         const watchName = label || window.NarcoI18n.t("statusBle");
         chip.className = "status-chip connected";
         lbl.textContent = watchName;
-        cap.textContent = hasLiveHr
-          ? (pt ? `Ligado a ${watchName} · FC Bluetooth BLE em tempo real` : `Connected to ${watchName} · Live Bluetooth BLE HR`)
-          : (pt ? `Ligado a ${watchName} · Modo compatível (alertas no pulso)` : `Connected to ${watchName} · Compatibility mode (wrist alerts)`);
+        cap.textContent = pt ? `Ligado a ${watchName} · FC Bluetooth BLE em tempo real` : `Connected to ${watchName} · Live Bluetooth BLE HR`;
+      } else if (status === "ble") {
+        const watchName = label || window.NarcoI18n.t("statusNoHeartRate");
+        chip.className = "status-chip simulating";
+        lbl.textContent = window.NarcoI18n.t("statusNoHeartRate");
+        cap.textContent = window.NarcoI18n.t("watchCaptionNoHeartRate").replace("{name}", watchName);
+        showToast(pt ? `Ligação BLE sem leitura de FC. ${watchName}` : `BLE connected without HR data. ${watchName}`);
+      } else if (status === "disconnected") {
+        chip.className = "status-chip simulating";
+        lbl.textContent = window.NarcoI18n.t("statusDisconnected");
+        cap.textContent = window.NarcoI18n.t("watchCaptionDisconnected").replace("{name}", label || "BLE");
       } else {
         chip.className = "status-chip simulating";
         lbl.textContent = window.NarcoI18n.t("statusDemo");

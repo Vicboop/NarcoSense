@@ -17,15 +17,13 @@ import android.os.Looper
 import java.util.UUID
 
 /**
- * NarcoSense — Gestor Bluetooth Universal (BLE + Dispositivos Emparelhados)
+ * NarcoSense — Gestor BLE para sensores que expõem o perfil padrão de frequência cardíaca
  *
- * Funciona com qualquer smartwatch, pulseira desportiva ou sensor Bluetooth (Amazfit,
- * Galaxy Watch, Garmin, Huawei, Xiaomi/Redmi, Fitbit, Polar, Haylou, etc.):
- *  - Lista todos os dispositivos emparelhados e dispositivos BLE próximos sem restringir marcas;
+ *  - Lista relógios emparelhados e dispositivos BLE próximos sem restringir marcas;
  *  - Se o relógio expuser o serviço padrão Bluetooth SIG Heart Rate (0x180D / 0x2A37),
  *    subscreve frequência cardíaca (BPM) e intervalos RR (VFC/RMSSD) em tempo real;
- *  - Mesmo que o modelo não exponha 0x180D (código proprietário não adaptado), mantém ligação
- *    compatível para envio de alertas/notificações ao pulso + acelerómetro do telemóvel.
+ *  - Emparelhar um relógio não significa que exponha este serviço. Sem 0x180D, a app reporta
+ *    explicitamente que não há FC BLE; não finge que a ligação está a fornecer dados.
  */
 class BleHeartRateManager(
     private val context: Context,
@@ -77,23 +75,23 @@ class BleHeartRateManager(
         }
 
         stopScan()
-        val seenAddresses = linkedSetOf<String>()
+        val seenDevices = linkedMapOf<String, DiscoveredWatch>()
 
         // 1. Devolver todos os dispositivos já emparelhados (qualquer marca de smartwatch/band)
         adapter.bondedDevices?.forEach { dev ->
             val addr = dev.address ?: return@forEach
             val label = dev.name?.takeIf { it.isNotBlank() } ?: "Dispositivo ($addr)"
-            if (seenAddresses.add(addr)) {
+            if (addr !in seenDevices) {
+                val watch = DiscoveredWatch(
+                    address = addr,
+                    name = label,
+                    device = dev,
+                    hasHrAdvertised = false,
+                    isBonded = true
+                )
+                seenDevices[addr] = watch
                 handler.post {
-                    onDeviceDiscovered(
-                        DiscoveredWatch(
-                            address = addr,
-                            name = label,
-                            device = dev,
-                            hasHrAdvertised = false,
-                            isBonded = true
-                        )
-                    )
+                    onDeviceDiscovered(watch)
                 }
             }
         }
@@ -112,17 +110,18 @@ class BleHeartRateManager(
                 if (advName.isNullOrBlank() && !hasHr) return
 
                 val label = advName?.takeIf { it.isNotBlank() } ?: "Sensor Cardíaco BLE ($addr)"
-                if (seenAddresses.add(addr)) {
+                val watch = DiscoveredWatch(
+                    address = addr,
+                    name = label,
+                    device = dev,
+                    hasHrAdvertised = hasHr,
+                    isBonded = dev.bondState == BluetoothDevice.BOND_BONDED
+                )
+                val existing = seenDevices[addr]
+                if (existing == null || (hasHr && !existing.hasHrAdvertised)) {
+                    seenDevices[addr] = watch
                     handler.post {
-                        onDeviceDiscovered(
-                            DiscoveredWatch(
-                                address = addr,
-                                name = label,
-                                device = dev,
-                                hasHrAdvertised = hasHr,
-                                isBonded = dev.bondState == BluetoothDevice.BOND_BONDED
-                            )
-                        )
+                        onDeviceDiscovered(watch)
                     }
                 }
             }
@@ -151,9 +150,7 @@ class BleHeartRateManager(
     }
 
     /**
-     * Liga a qualquer relógio/dispositivo escolhido pelo utilizador.
-     * Tenta ligação BLE GATT para ler FC (0x180D); se o modelo usar protocolo proprietário
-     * e não expuser 0x180D, ativa automaticamente o modo compatível (alertas + notificações).
+     * Liga ao dispositivo escolhido e só declara leitura real depois de subscrever 0x2A37.
      */
     @SuppressLint("MissingPermission")
     fun connectToDevice(device: BluetoothDevice, fallbackName: String = "Smartwatch") {
@@ -162,57 +159,90 @@ class BleHeartRateManager(
         gatt = null
 
         val targetName = device.name?.takeIf { it.isNotBlank() } ?: fallbackName
-        val isAlreadyBonded = device.bondState == BluetoothDevice.BOND_BONDED
         connectedDeviceName = targetName
         connectedWithLiveHr = false
 
         try {
-            gatt = device.connectGatt(context, true, object : BluetoothGattCallback() {
+            gatt = device.connectGatt(context, false, object : BluetoothGattCallback() {
                 override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
+                    if (g !== gatt) {
+                        g.close()
+                        return
+                    }
                     val devName = g.device.name?.takeIf { it.isNotBlank() } ?: targetName
                     if (newState == BluetoothProfile.STATE_CONNECTED) {
-                        connectedDeviceName = devName
-                        handler.post { onConnectionState(true, devName, connectedWithLiveHr) }
-                        g.discoverServices()
-                    } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
-                        // Se era um relógio já emparelhado mas sem GATT BLE aberto (ex.: BT clássico),
-                        // mantém modo compatível de alertas em vez de falhar silenciosamente.
-                        if (isAlreadyBonded && !connectedWithLiveHr && status != BluetoothGatt.GATT_SUCCESS) {
+                        if (status == BluetoothGatt.GATT_SUCCESS && g.discoverServices()) {
                             connectedDeviceName = devName
-                            handler.post { onConnectionState(true, devName, false) }
                         } else {
                             connectedDeviceName = null
                             connectedWithLiveHr = false
-                            handler.post { onConnectionState(false, devName, false) }
+                            g.disconnect()
+                            g.close()
+                            handler.post { onConnectionState(false, "$devName (falha ao descobrir serviços)", false) }
                         }
+                    } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
+                        connectedDeviceName = null
+                        connectedWithLiveHr = false
+                        g.close()
+                        val detail = if (status == BluetoothGatt.GATT_SUCCESS) devName else "$devName (GATT $status)"
+                        handler.post { onConnectionState(false, detail, false) }
                     }
                 }
 
                 override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+                    if (g !== gatt) return
                     val devName = g.device.name?.takeIf { it.isNotBlank() } ?: targetName
                     if (status != BluetoothGatt.GATT_SUCCESS) {
-                        handler.post { onConnectionState(true, devName, false) }
+                        connectedWithLiveHr = false
+                        handler.post { onConnectionState(true, "$devName (serviços indisponíveis)", false) }
                         return
                     }
                     val hrService = g.getService(HR_SERVICE_UUID)
                     val hrChar = hrService?.getCharacteristic(HR_MEASUREMENT_UUID)
                     if (hrChar == null) {
-                        // Relógio ligado, mas sem serviço padrão 0x180D -> modo compatível universal
+                        // Ligação GATT possível, mas este relógio não expõe o perfil padrão de FC.
                         connectedWithLiveHr = false
-                        handler.post { onConnectionState(true, devName, false) }
+                        handler.post { onConnectionState(true, "$devName (sem serviço BLE de FC)", false) }
                         return
                     }
 
-                    g.setCharacteristicNotification(hrChar, true)
-                    val desc = hrChar.getDescriptor(CCCD_UUID)
-                    if (desc != null) {
-                        @Suppress("DEPRECATION")
-                        desc.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
-                        @Suppress("DEPRECATION")
-                        g.writeDescriptor(desc)
+                    if (!hrChar.properties.let {
+                            (it and BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0 ||
+                                (it and BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0
+                        } || !g.setCharacteristicNotification(hrChar, true)) {
+                        connectedWithLiveHr = false
+                        handler.post { onConnectionState(true, "$devName (FC BLE sem notificações)", false) }
+                        return
                     }
-                    connectedWithLiveHr = true
-                    handler.post { onConnectionState(true, devName, true) }
+                    val desc = hrChar.getDescriptor(CCCD_UUID)
+                    if (desc == null) {
+                        connectedWithLiveHr = false
+                        handler.post { onConnectionState(true, "$devName (sem descritor BLE de FC)", false) }
+                        return
+                    }
+                    @Suppress("DEPRECATION")
+                    desc.value = if ((hrChar.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) {
+                        BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
+                    } else {
+                        BluetoothGattDescriptor.ENABLE_INDICATION_VALUE
+                    }
+                    @Suppress("DEPRECATION")
+                    if (!g.writeDescriptor(desc)) {
+                        connectedWithLiveHr = false
+                        handler.post { onConnectionState(true, "$devName (não foi possível ativar FC BLE)", false) }
+                    }
+                }
+
+                override fun onDescriptorWrite(
+                    g: BluetoothGatt,
+                    descriptor: BluetoothGattDescriptor,
+                    status: Int
+                ) {
+                    if (g !== gatt || descriptor.uuid != CCCD_UUID) return
+                    val devName = g.device.name?.takeIf { it.isNotBlank() } ?: targetName
+                    connectedWithLiveHr = status == BluetoothGatt.GATT_SUCCESS
+                    val label = if (connectedWithLiveHr) devName else "$devName (falha ao ativar notificações FC)"
+                    handler.post { onConnectionState(true, label, connectedWithLiveHr) }
                 }
 
                 @Suppress("DEPRECATION")
@@ -223,14 +253,11 @@ class BleHeartRateManager(
                 }
             }, BluetoothDevice.TRANSPORT_LE)
         } catch (_: Exception) {
-            if (isAlreadyBonded) {
-                connectedDeviceName = targetName
-                connectedWithLiveHr = false
-                handler.post { onConnectionState(true, targetName, false) }
-            } else {
-                connectedDeviceName = null
-                handler.post { onConnectionState(false, targetName, false) }
-            }
+            connectedDeviceName = null
+            connectedWithLiveHr = false
+            gatt?.close()
+            gatt = null
+            handler.post { onConnectionState(false, "$targetName (falha na ligação BLE)", false) }
         }
     }
 

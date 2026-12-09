@@ -18,7 +18,7 @@ A **NarcoSense** é um protótipo académico experimental. **Não é um disposit
 | Pasta / Ficheiro | Descrição |
 | :--- | :--- |
 | [`web/`](web/) | Aplicação Web / PWA completa (funciona em **Windows, iPhone e Android**, offline e bilingue **PT-PT / EN**): mostrador circular Amazfit GTR 2, telemetria em tempo real, algoritmo anti-falsos positivos, escalonamento N1–N3, desafio tátil `1 → 2 → 3`, contacto de emergência, modo demonstração e laboratório de testes de reação (PVT / Go-No-Go + Escala de Karolinska). |
-| [`android/`](android/) | Aplicação nativa **Android (Kotlin)** que empacota a interface `web/` com serviço **24h em segundo plano**, leitura **Bluetooth LE (`0x180D`)**, acelerómetro nativo e envio de **notificações urgentes diretamente para o pulso do Amazfit GTR 2**. |
+| [`android/`](android/) | Aplicação nativa **Android (Kotlin)** que empacota a interface `web/` com serviço em segundo plano, acelerómetro nativo e leitura de sensores BLE que exponham o perfil padrão de frequência cardíaca (`0x180D`). O Amazfit GTR 2 usa um protocolo próprio e não deve ser assumido como fonte BLE padrão sem uma ponte compatível. |
 | [`scripts/analyze_results.py`](scripts/analyze_results.py) | Script Python que lê o CSV exportado pela app e gera automaticamente 3 gráficos estatísticos em 300 DPI prontos para o Canva + tabela resumo. |
 | [`assets/logo/`](assets/logo/) | Logótipo oficial *NarcoSense* em PNG transparente e vetor SVG. |
 | [`assets/diagrams/`](assets/diagrams/) | 3 esquemas científicos (300 DPI) prontos a usar na apresentação Canva: *Tipo 1 vs Tipo 2*, *Via Recetores Sensoriais → SNC* e *Arquitetura Técnica GTR 2*. |

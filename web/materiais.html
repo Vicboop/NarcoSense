@@ -472,7 +472,7 @@
 <ol>
 <li><strong>«Porque é que a app não está instalada diretamente dentro do Amazfit GTR 2?»</strong></li>
 </ol>
-<p><em>Resposta:</em> «Foi uma descoberta técnica real da investigação: o Amazfit GTR 2 usa um sistema operativo proprietário fechado que não aceita apps de terceiros (a loja Zepp OS só surgiu no GTR 3). Para resolver a custo zero com o equipamento disponível, desenvolvemos a arquitetura híbrida em que a app Android faz o processamento 24h, recebe a FC por Bluetooth BLE e dispara os alertas diretamente no pulso do GTR 2.»</p>
+<p><em>Resposta:</em> «O Amazfit GTR 2 usa um sistema operativo proprietário fechado. A versão atual da NarcoSense recebe FC de sensores BLE que exponham o perfil padrão 0x180D; o protocolo do GTR 2 ainda não está integrado. Os alertas no pulso dependem do encaminhamento de notificações pelo Zepp.»</p>
 <ol>
 <li><strong>«Qual é a diferença entre frequência cardíaca (FC) e variabilidade da frequência cardíaca (VFC/HRV)?»</strong></li>
 </ol>
@@ -528,13 +528,9 @@
 <li>Na app <strong>Zepp → Perfil → Amazfit GTR 2 → Vibração</strong>, podes escolher um padrão de vibração forte para alertas de aplicações.</li>
 <li><strong>Testa agora:</strong> abre a <strong>NarcoSense</strong>, vai a <strong>Definições → Testar Todos</strong> (ou <strong>Monitor → Testar Alerta</strong>). O teu <strong>Amazfit GTR 2 vai vibrar e mostrar o alerta no ecrã AMOLED!</strong></li>
 </ol>
-<h4>Opção B (Para leitura de Frequência Cardíaca por Bluetooth BLE em tempo real)</h4>
-<ol>
-<li>No <strong>Amazfit GTR 2</strong> / app <strong>Zepp</strong>, ativa a opção <strong>«Detetável»</strong> e <strong>«Partilha de frequência cardíaca / Activity Heart Rate Sharing»</strong> (nas definições do dispositivo / durante uma sessão de atividade).</li>
-<li>Abre a <strong>NarcoSense</strong> e carrega em <strong>«Ligar GTR 2 (BLE)»</strong>.</li>
-<li>A app liga-se automaticamente ao serviço Bluetooth SIG <code>0x180D</code> (Heart Rate Service) e começa a receber os batimentos em tempo real!</li>
-<li><em>(Opcional avançado para Android com Root)</em>: Se usares <strong>Gadgetbridge</strong> (open-source, compatível com Amazfit GTR 2 com <em>auth key</em> extraível da pasta <code>/data/data/com.huami.watch.hmwatchmanager/</code> no Android com root), o Gadgetbridge também suporta reencaminhamento de notificações da NarcoSense sem depender da nuvem da Zepp.</li>
-</ol>
+<h4>Leitura de frequência cardíaca</h4>
+<p>A NarcoSense lê sensores BLE que exponham o perfil padrão <code>0x180D</code>. O emparelhamento do <strong>Amazfit GTR 2</strong> no Zepp não garante esse perfil e a versão atual ainda não implementa o protocolo próprio da Amazfit. Se a app mostrar «Sem FC real», os valores são de demonstração.</p>
+<p>Existe uma ponte comunitária experimental, <a href="https://github.com/abliveira/AmazfitHRRelay">Amazfit HR Relay</a>, com testes parciais no GTR 2. Requer MAC, chave de autenticação e uma atividade no relógio; a saída BLE do telefone não se liga automaticamente à NarcoSense no mesmo telefone.</p>
 <hr>
 <h3>4. Como Usar na Apresentação de 11 de Dezembro (Windows / Projetor)</h3>
 <ol>

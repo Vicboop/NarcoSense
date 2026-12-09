@@ -4,7 +4,7 @@
  * circular Amazfit GTR 2 e desenha o gráfico de telemetria em tempo real.
  */
 (function () {
-  const APP_VERSION = "1.0.3";
+  const APP_VERSION = "1.0.4";
   let isMonitoring = true;
   let activeTab = "monitor";
   let tickInterval = null;
@@ -543,7 +543,7 @@
     });
     $("btn-toggle-monitor").textContent = window.NarcoI18n.t("btnStopMonitor");
 
-    // Connect any Bluetooth Smartwatch (Universal BLE / Android Picker)
+    // Choose a watch or BLE device; real HR requires the standard Heart Rate profile.
     $("btn-connect-ble").addEventListener("click", async () => {
       const res = await window.NarcoSensors.connectBleWatch();
       if (res.ok) {
@@ -556,8 +556,8 @@
         } else {
           showToast(
             pt
-              ? `Ligado a ${res.name} (modo compatível: alertas + simulador)`
-              : `Connected to ${res.name} (compatibility mode: alerts + simulator)`
+              ? `Ligado a ${res.name}, mas sem leitura de FC real. Os valores ficam em demonstração.`
+              : `Connected to ${res.name}, but no live HR data. Values remain in demo mode.`
           );
         }
       } else {
@@ -570,13 +570,23 @@
       const lbl = $("connection-label");
       const cap = $("watch-source-caption");
       const pt = window.NarcoI18n.getLang() === "pt";
-      if (status === "ble") {
+      if (status === "ble" && hasLiveHr) {
         const watchName = label || window.NarcoI18n.t("statusBle");
         chip.className = "status-chip connected";
         lbl.textContent = watchName;
-        cap.textContent = hasLiveHr
-          ? (pt ? `Ligado a ${watchName} · FC Bluetooth BLE em tempo real` : `Connected to ${watchName} · Live Bluetooth BLE HR`)
-          : (pt ? `Ligado a ${watchName} · Modo compatível (alertas no pulso)` : `Connected to ${watchName} · Compatibility mode (wrist alerts)`);
+        cap.textContent = pt ? `Ligado a ${watchName} · FC Bluetooth BLE em tempo real` : `Connected to ${watchName} · Live Bluetooth BLE HR`;
+      } else if (status === "ble") {
+        const watchName = label || window.NarcoI18n.t("statusNoHeartRate");
+        chip.className = "status-chip simulating";
+        lbl.textContent = window.NarcoI18n.t("statusNoHeartRate");
+        cap.textContent = window.NarcoI18n.t("watchCaptionNoHeartRate").replace("{name}", watchName);
+        showToast(pt
+          ? `Ligação BLE sem leitura de FC. ${watchName}`
+          : `BLE connected without HR data. ${watchName}`);
+      } else if (status === "disconnected") {
+        chip.className = "status-chip simulating";
+        lbl.textContent = window.NarcoI18n.t("statusDisconnected");
+        cap.textContent = window.NarcoI18n.t("watchCaptionDisconnected").replace("{name}", label || "BLE");
       } else {
         chip.className = "status-chip simulating";
         lbl.textContent = window.NarcoI18n.t("statusDemo");
