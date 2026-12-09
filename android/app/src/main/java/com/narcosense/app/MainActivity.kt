@@ -108,6 +108,15 @@ class MainActivity : AppCompatActivity() {
             onConnectionState = { connected, name, hasLiveHr ->
                 val safeName = name.replace("\\", "\\\\").replace("'", "\\'")
                 evalJs("window.onNativeBleStatus && window.onNativeBleStatus($connected, '$safeName', $hasLiveHr);")
+                if (connected && !hasLiveHr && Regex("amazfit|gtr\\s*2", RegexOption.IGNORE_CASE).containsMatchIn(name)) {
+                    runOnUiThread {
+                        Toast.makeText(
+                            this,
+                            "GTR 2 sem FC BLE: no Gadgetbridge ativa Ligação → 3rd party realtime HR access + Visible while connected; inicia treino ou FC todo o dia.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
             }
         )
 

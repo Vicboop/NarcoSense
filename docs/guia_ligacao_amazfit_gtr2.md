@@ -7,7 +7,7 @@ Por isso, a **NarcoSense** funciona de duas formas complementares (ambas com a m
 1. **App Android (`NarcoSense.apk`)** — instalada no telemóvel Android:
    - Pode manter a monitorização do acelerómetro do telemóvel em segundo plano;
    - Lê FC real de sensores que exponham o serviço Bluetooth padrão `0x180D`;
-   - O emparelhamento normal do **Amazfit GTR 2** com Zepp não garante esse serviço: o relógio usa comunicação própria e a versão atual da NarcoSense ainda não implementa o protocolo de autenticação Amazfit.
+   - O emparelhamento normal do **Amazfit GTR 2** com Zepp não garante esse serviço. Para a leitura direta pela NarcoSense, o relógio tem de permitir a partilha de FC com terceiros; essa opção pode ser ativada através do Gadgetbridge.
    - As notificações podem chegar ao pulso se o Zepp estiver configurado para encaminhar notificações da NarcoSense; isso não significa que a app esteja a ler FC do relógio.
 2. **Versão Web / PWA (`web/index.html`)** — abre instantaneamente em **Windows, iPhone ou Android** para testar em grupo e projetar no quadro na apresentação de 11 de dezembro!
 
@@ -31,11 +31,16 @@ Por isso, a **NarcoSense** funciona de duas formas complementares (ambas com a m
 
 ## 4. Leitura de frequência cardíaca
 
-No ecrã Monitor, **«Ligar Relógio (BLE)»** lê apenas sensores BLE que anunciem o serviço padrão `0x180D` e permitam notificações da característica `0x2A37`. Um relógio emparelhado pode aparecer na lista e, mesmo assim, não fornecer esses dados. A app agora mostra **«Sem FC real»** nesse caso; os números apresentados ficam identificados como demonstração.
+No ecrã Monitor, **«Ligar Relógio (BLE)»** lê sensores BLE que exponham o serviço padrão `0x180D` e as notificações `0x2A37`. O Gadgetbridge lista o **Amazfit GTR 2/2e** como suportado e inclui uma definição para partilhar FC em tempo real com apps de terceiros. Com essa definição ativada, a NarcoSense usa a ligação BLE direta que já tem; não é necessário copiar código do Gadgetbridge para o projeto.
 
-O **Amazfit GTR 2 não é uma cinta BLE padrão**. Uma ponte comunitária chamada [Amazfit HR Relay](https://github.com/abliveira/AmazfitHRRelay) reporta testes parciais com este relógio, mas requer MAC, chave de autenticação Zepp e uma atividade iniciada. Essa ponte anuncia a FC do telefone para outra aplicação/dispositivo; não integra automaticamente com a NarcoSense neste mesmo telefone. Para ler FC do GTR 2 dentro da NarcoSense é necessária uma integração nativa com o protocolo Amazfit (ou uma ponte local entre apps); selecionar o relógio emparelhado no seletor genérico não basta.
+### Configuração no telemóvel (Redmi com root)
+1. Instala o [Gadgetbridge](https://gadgetbridge.org/) pela fonte oficial indicada no site e mantém o relógio associado à Zepp enquanto obténs a chave de autenticação. **Não desvincules nem restaures o relógio**, pois isso invalida a chave.
+2. Segue o [guia oficial de emparelhamento Huami](https://gadgetbridge.org/basics/pairing/huami-xiaomi-server/) para obter a chave no telemóvel com root e adiciona o GTR 2 ao Gadgetbridge. A chave é privada: introdu-la apenas no Gadgetbridge e não a publiques nem a coloques neste repositório.
+3. No Gadgetbridge, abre as definições específicas do GTR 2 → **Ligação/Connection** → ativa **«3rd party realtime HR access»** e **«Visible while connected»**. Deixa o Gadgetbridge ligar ao relógio para gravar as definições; depois pode ficar fechado, pois o relógio passa a anunciar FC por BLE.
+4. Para haver valores, inicia um treino no relógio **ou** ativa **FC ao longo do dia / Whole day HR measurement** nas definições de saúde do Gadgetbridge (se disponível no firmware). Fecha a Zepp para evitar que concorra pela ligação Bluetooth; não desvincules o relógio da Zepp.
+5. Abre a NarcoSense → **Monitor → Ligar Relógio (BLE)** → escolhe o GTR 2. A etiqueta deve indicar FC em tempo real; se disser **«Sem FC real»**, confirma os dois controlos, mantém o treino ativo ou a medição ao longo do dia ligada e volta a ligar o relógio. Os números de demonstração nunca contam como leitura real.
 
-Para verificar uma cinta ou sensor BLE padrão, ativa Bluetooth, concede a permissão de procura quando pedida e seleciona o sensor. A etiqueta só passa a **«Relógio Ligado»** depois de a app conseguir ativar as notificações `0x2A37`.
+O suporte e a opção de FC de terceiros estão documentados pelo [Gadgetbridge para o GTR 2](https://gadgetbridge.org/gadgets/wearables/amazfit/) e a [integração com apps desportivas](https://gadgetbridge.org/basics/integrations/sports/). A leitura real ainda precisa de ser confirmada neste exemplar/firmware.
 
 ---
 
