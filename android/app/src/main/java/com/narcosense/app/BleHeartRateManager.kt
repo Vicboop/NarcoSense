@@ -17,7 +17,8 @@ import android.os.Looper
 import java.util.UUID
 
 /**
- * NarcoSense — Gestor BLE para sensores que expõem o perfil padrão de frequência cardíaca
+ * NarcoSense — Gestor BLE para Garmin HR Broadcast, cintas e outros sensores que expõem
+ * o perfil padrão Bluetooth SIG de frequência cardíaca.
  *
  *  - Lista relógios emparelhados e dispositivos BLE próximos sem restringir marcas;
  *  - Se o relógio expuser o serviço padrão Bluetooth SIG Heart Rate (0x180D / 0x2A37),

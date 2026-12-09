@@ -108,14 +108,16 @@ class MainActivity : AppCompatActivity() {
             onConnectionState = { connected, name, hasLiveHr ->
                 val safeName = name.replace("\\", "\\\\").replace("'", "\\'")
                 evalJs("window.onNativeBleStatus && window.onNativeBleStatus($connected, '$safeName', $hasLiveHr);")
-                if (connected && !hasLiveHr && Regex("amazfit|gtr\\s*2", RegexOption.IGNORE_CASE).containsMatchIn(name)) {
-                    runOnUiThread {
-                        Toast.makeText(
-                            this,
-                            "GTR 2 sem FC BLE: no Gadgetbridge ativa Ligação → 3rd party realtime HR access + Visible while connected; inicia treino ou FC todo o dia.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                if (connected && !hasLiveHr) {
+                    val hint = when {
+                        Regex("forerunner\\s*965|fr965", RegexOption.IGNORE_CASE).containsMatchIn(name) ->
+                            "FR965: ativa Controlos → Transmitir FC (Broadcast Heart Rate) e inicia a transmissão."
+                        Regex("amazfit|gtr\\s*2", RegexOption.IGNORE_CASE).containsMatchIn(name) ->
+                            "GTR 2: no Gadgetbridge ativa 3rd party realtime HR + Visible while connected; inicia treino ou FC todo o dia."
+                        else ->
+                            "Sensor sem FC BLE: confirma que está ligado, vestido e transmite o perfil cardíaco Bluetooth."
                     }
+                    runOnUiThread { Toast.makeText(this, hint, Toast.LENGTH_LONG).show() }
                 }
             }
         )
@@ -142,7 +144,7 @@ class MainActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, labels)
 
         val builder = AlertDialog.Builder(this)
-            .setTitle("Escolher Relógio / Dispositivo")
+            .setTitle("Escolher Sensor Cardíaco BLE")
             .setAdapter(adapter) { _, which ->
                 if (which in discovered.indices) {
                     val chosen = discovered[which]
