@@ -28,7 +28,7 @@ import java.util.UUID
  */
 class BleHeartRateManager(
     private val context: Context,
-    private val onHeartRate: (bpm: Int, rrMs: Int) -> Unit,
+    private val onHeartRate: (bpm: Int, rrMs: List<Int>) -> Unit,
     private val onConnectionState: (connected: Boolean, deviceName: String, hasLiveHr: Boolean) -> Unit
 ) {
     data class DiscoveredWatch(
@@ -294,10 +294,11 @@ class BleHeartRateManager(
 
         if (hasEnergy) offset += 2
 
-        var rrMs = if (bpm > 0) (60_000 / bpm) else 800
-        if (hasRR && offset + 1 < bytes.size) {
+        val rrMs = mutableListOf<Int>()
+        while (hasRR && offset + 1 < bytes.size) {
             val rawRR = (bytes[offset].toInt() and 0xFF) or ((bytes[offset + 1].toInt() and 0xFF) shl 8)
-            rrMs = ((rawRR / 1024.0) * 1000.0).toInt()
+            rrMs.add(((rawRR / 1024.0) * 1000.0).toInt())
+            offset += 2
         }
 
         if (bpm in 35..220) {

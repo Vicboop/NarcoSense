@@ -156,11 +156,11 @@
     $("metric-hr-delta").textContent = `${sign}${res.hrDeltaPct}% vs base`;
 
     $("metric-hrv-note").textContent =
-      res.hrv > res.baselineHrv * 1.18
+      res.hrv === null ? 'Sem intervalos RR recentes' : res.hrv > res.baselineHrv * 1.18
         ? window.NarcoI18n.t("hrvParaShift")
         : window.NarcoI18n.t("hrvAutonomic");
 
-    $("metric-immobile").textContent = `Imóvel: ${res.immobileSeconds}s`;
+    $("metric-immobile").textContent = res.movement === null ? 'Acelerómetro sem dados recentes' : `Acelerómetro do telemóvel · imóvel há ${res.immobileSeconds}s`;
     $("metric-risk").style.color = ringColor;
     $("metric-risk-note").textContent = window.NarcoI18n.t(riskNoteKey);
 
@@ -204,9 +204,9 @@
       $("slider-hr").value = res.hr;
       $("slider-hr-val").textContent = `${res.hr} bpm`;
       $("slider-hrv").value = res.hrv;
-      $("slider-hrv-val").textContent = `${res.hrv} ms`;
+      $("slider-hrv-val").textContent = `${res.hrv ?? "—"} ms`;
       $("slider-mov").value = res.movement;
-      $("slider-mov-val").textContent = `${res.movement}%`;
+      $("slider-mov-val").textContent = `${res.movement ?? "—"}%`;
     }
 
     // Trigger escalating alert overlay if multi-sensor criteria confirmed
@@ -311,19 +311,19 @@
       lastTextSyncTs = now;
       const dispRisk = Math.round(smoothRisk);
       const dispHr = Math.round(smoothMetrics.hr);
-      const dispHrv = Math.round(smoothMetrics.hrv);
-      const dispMov = Math.round(smoothMetrics.movement);
+      const dispHrv = targetMetrics.hrv === null ? '—' : Math.round(smoothMetrics.hrv);
+      const dispMov = targetMetrics.movement === null ? '—' : `${Math.round(smoothMetrics.movement)}%`;
 
       $("watch-risk-value").textContent = `${dispRisk}%`;
       $("watch-hr").textContent = String(dispHr);
       $("watch-hrv").textContent = String(dispHrv);
-      $("watch-mov").textContent = `${dispMov}%`;
+      $("watch-mov").textContent = dispMov;
 
       const hrEl = $("metric-hr");
       if (hrEl && hrEl.firstChild) hrEl.firstChild.nodeValue = `${dispHr} `;
       const hrvEl = $("metric-hrv");
       if (hrvEl && hrvEl.firstChild) hrvEl.firstChild.nodeValue = `${dispHrv} `;
-      $("metric-mov").textContent = `${dispMov}%`;
+      $("metric-mov").textContent = dispMov;
       $("metric-risk").textContent = `${dispRisk}%`;
     }
 
@@ -775,6 +775,7 @@
   // Startup
   // =========================================================================
   function init() {
+    window.NarcoAndroid?.setBackgroundMonitoring(isMonitoring);
     window.NarcoI18n.setLang(window.NarcoI18n.getLang());
     initTabs();
     bindEvents();

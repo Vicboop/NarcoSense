@@ -81,8 +81,8 @@ window.NarcoEngine = (function () {
    */
   function processSample(sample) {
     const hr = Math.max(40, Math.min(180, Number(sample.hr) || 74));
-    const hrv = Math.max(10, Math.min(140, Number(sample.hrv) || 46));
-    const movement = Math.max(0, Math.min(100, Number(sample.movement) || 0));
+    const hrv = sample.hrv;
+    const movement = sample.movement;
 
     // Handle active calibration window
     let calibrationFinished = false;
@@ -91,9 +91,9 @@ window.NarcoEngine = (function () {
       calRemainingSec = Math.max(0, calRemainingSec - 1);
       if (calRemainingSec === 0 && calSamples.length > 0) {
         const avgHr = calSamples.reduce((s, x) => s + x.hr, 0) / calSamples.length;
-        const avgHrv = calSamples.reduce((s, x) => s + x.hrv, 0) / calSamples.length;
+        const available = calSamples.filter(x => Number.isFinite(x.hrv));
         state.baselineHr = Math.round(avgHr);
-        state.baselineHrv = Math.round(avgHrv);
+        if (available.length) state.baselineHrv = Math.round(available.reduce((s, x) => s + x.hrv, 0) / available.length);
         state.calibratedAt = new Date().toISOString();
         isCalibrating = false;
         calibrationFinished = true;
@@ -102,7 +102,9 @@ window.NarcoEngine = (function () {
     }
 
     // 1. Track sustained immobility (movement < 18%)
-    if (movement < 18) {
+    if (movement === null) {
+      immobileSeconds = 0;
+    } else if (movement < 18) {
       immobileSeconds += 1;
     } else if (movement > 35) {
       immobileSeconds = Math.max(0, immobileSeconds - 3);
@@ -121,7 +123,7 @@ window.NarcoEngine = (function () {
     const hrvScore = Math.min(23, (hrvShift / 45) * 23);
 
     // 4. Immobility score (builds up progressively over 12 seconds in demo/live responsiveness)
-    const movLowFactor = Math.max(0, (25 - movement) / 25);
+    const movLowFactor = movement === null ? 0 : Math.max(0, (25 - movement) / 25);
     const timeFactor = Math.min(1, immobileSeconds / 12);
     const movScore = movLowFactor * (14 + 21 * timeFactor); // max 35 pts
 
@@ -158,8 +160,8 @@ window.NarcoEngine = (function () {
     const point = {
       t: Date.now(),
       hr: Math.round(hr),
-      hrv: Math.round(hrv),
-      movement: Math.round(movement),
+      hrv,
+      movement,
       risk
     };
     history.push(point);

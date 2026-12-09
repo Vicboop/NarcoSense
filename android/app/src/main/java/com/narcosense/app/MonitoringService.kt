@@ -53,19 +53,21 @@ class MonitoringService : Service(), SensorEventListener {
         startForeground(SERVICE_NOTIF_ID, notif)
 
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
-        accelSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        accelSensor = sensorManager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
+            ?: sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         accelSensor?.let {
             sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
         }
     }
 
     override fun onSensorChanged(event: SensorEvent?) {
-        if (event?.sensor?.type != Sensor.TYPE_ACCELEROMETER) return
+        if (event == null) return
         val x = event.values[0]
         val y = event.values[1]
         val z = event.values[2]
         val mag = sqrt((x * x + y * y + z * z).toDouble())
-        val dynamic = abs(mag - SensorManager.GRAVITY_EARTH.toDouble())
+        val dynamic = if (event.sensor.type == Sensor.TYPE_LINEAR_ACCELERATION) mag
+            else abs(mag - SensorManager.GRAVITY_EARTH.toDouble())
         val pct = (dynamic * 30.0).coerceIn(0.0, 100.0)
         smoothedMov = smoothedMov * 0.7 + pct * 0.3
 

@@ -21,6 +21,8 @@ window.NarcoSensors = (function () {
   let currentSample = { hr: 74, hrv: 48, movement: 62 };
   let bleDevice = null;
   let rrBuffer = [];
+  let lastRR = -Infinity;
+  let lastMotion = -Infinity;
   let onStatusChange = () => {};
 
   const scenarios = {
@@ -38,17 +40,20 @@ window.NarcoSensors = (function () {
   window.onNativeBleHeartRate = function (bpm, rrMs) {
     mode = "native_ble";
     currentSample.hr = bpm;
-    if (rrMs && rrMs > 300 && rrMs < 1800) {
-      updateRmssdFromRR(rrMs);
+    if (Array.isArray(rrMs)) {
+      rrMs.forEach(updateRmssdFromRR);
     }
   };
 
   // Called by Kotlin Android bridge with real movement intensity (0-100)
   window.onNativeMovement = function (movPct) {
+    lastMotion = performance.now();
     livePhoneMovement = Math.max(0, Math.min(100, Math.round(movPct)));
   };
 
   window.onNativeBleStatus = function (connected, deviceName, hasLiveHr) {
+    rrBuffer = [];
+    lastRR = -Infinity;
     if (connected) {
       mode = hasLiveHr ? "native_ble" : "demo";
       onStatusChange("ble", deviceName || "Smartwatch", Boolean(hasLiveHr));
@@ -59,6 +64,9 @@ window.NarcoSensors = (function () {
   };
 
   function updateRmssdFromRR(rrMs) {
+    if (rrMs < 250 || rrMs > 2500) return;
+    if (performance.now() - lastRR > 10000) rrBuffer = [];
+    lastRR = performance.now();
     rrBuffer.push(rrMs);
     if (rrBuffer.length > 15) rrBuffer.shift();
     if (rrBuffer.length >= 3) {
@@ -68,7 +76,7 @@ window.NarcoSensors = (function () {
         sumSq += diff * diff;
       }
       const rmssd = Math.sqrt(sumSq / (rrBuffer.length - 1));
-      currentSample.hrv = Math.round(Math.max(15, Math.min(130, rmssd)));
+      currentSample.hrv = Math.round(rmssd);
     }
   }
 
@@ -101,10 +109,7 @@ window.NarcoSensors = (function () {
         updateRmssdFromRR(rrMs);
         offset += 2;
       }
-    } else {
-      // Proxy estimation when watch doesn't expose raw RR intervals over standard BLE
-      const impliedRR = 60000 / Math.max(40, bpm);
-      updateRmssdFromRR(impliedRR);
+
     }
     return bpm;
   }
@@ -125,6 +130,8 @@ window.NarcoSensors = (function () {
     }
 
     try {
+      rrBuffer = [];
+      lastRR = -Infinity;
       bleDevice = await navigator.bluetooth.requestDevice({
         acceptAllDevices: true,
         optionalServices: [HR_SERVICE_UUID, 0x180f]
@@ -227,8 +234,8 @@ window.NarcoSensors = (function () {
 
     return {
       hr: Math.round(Math.max(44, Math.min(130, currentSample.hr))),
-      hrv: Math.round(Math.max(15, Math.min(120, currentSample.hrv))),
-      movement: Math.round(Math.max(0, Math.min(100, mov))),
+      hrv: mode !== 'demo' && (rrBuffer.length < 3 || performance.now() - lastRR > 10000) ? null : Math.round(currentSample.hrv),
+      movement: mode === 'native_ble' && performance.now() - lastMotion > 4000 ? null : Math.round(Math.max(0, Math.min(100, mov))),
       source: mode
     };
   }
