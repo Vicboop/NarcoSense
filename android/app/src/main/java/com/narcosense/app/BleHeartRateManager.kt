@@ -246,9 +246,21 @@ class BleHeartRateManager(
                     handler.post { onConnectionState(true, label, connectedWithLiveHr) }
                 }
 
+                // Android 13+ delivers notifications through the value-bearing overload.
+                // Keep the deprecated overload for Android 12 and older.
+                override fun onCharacteristicChanged(
+                    g: BluetoothGatt,
+                    characteristic: BluetoothGattCharacteristic,
+                    value: ByteArray
+                ) {
+                    if (g === gatt && characteristic.uuid == HR_MEASUREMENT_UUID) {
+                        parseAndEmitHeartRate(value)
+                    }
+                }
+
                 @Suppress("DEPRECATION")
                 override fun onCharacteristicChanged(g: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
-                    if (characteristic.uuid == HR_MEASUREMENT_UUID) {
+                    if (g === gatt && characteristic.uuid == HR_MEASUREMENT_UUID) {
                         parseAndEmitHeartRate(characteristic.value)
                     }
                 }
